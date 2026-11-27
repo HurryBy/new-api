@@ -48,6 +48,7 @@ const defaultSecuritySettings: SecuritySettings = {
   'redact_setting.mask_error_messages': true,
   'redact_setting.mask_model_names': true,
   'redact_setting.use_channel_upstream_names': true,
+  'redact_setting.unify_client_model_name': true,
 }
 
 export function SecuritySettings() {

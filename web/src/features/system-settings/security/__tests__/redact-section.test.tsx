@@ -37,6 +37,7 @@ const defaults = {
   'redact_setting.mask_error_messages': true,
   'redact_setting.mask_model_names': true,
   'redact_setting.use_channel_upstream_names': true,
+  'redact_setting.unify_client_model_name': true,
 }
 
 let queryClient: QueryClient
@@ -113,6 +114,26 @@ describe('RedactSection', () => {
 
     await waitFor(() => {
       expect(api.put).not.toHaveBeenCalled()
+    })
+  })
+
+  it('persists the requested-model switch without requiring keyword redaction', async () => {
+    const user = userEvent.setup()
+    renderSection()
+
+    const toggle = screen.getByRole('switch', {
+      name: /Keep the requested model name in responses/i,
+    })
+    expect(toggle).toBeEnabled()
+
+    await user.click(toggle)
+    await user.click(screen.getByRole('button', { name: /Save Changes/i }))
+
+    await waitFor(() => {
+      expect(api.put).toHaveBeenCalledWith('/api/option/', {
+        key: 'redact_setting.unify_client_model_name',
+        value: false,
+      })
     })
   })
 

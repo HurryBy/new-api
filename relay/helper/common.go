@@ -10,6 +10,7 @@ import (
 
 	"github.com/QuantumNous/new-api/common"
 	"github.com/QuantumNous/new-api/logger"
+	relaycommon "github.com/QuantumNous/new-api/relay/common"
 	"github.com/QuantumNous/new-api/relaykit/dto"
 	"github.com/QuantumNous/new-api/relaykit/types"
 
@@ -134,6 +135,16 @@ func (writer *streamKeepAliveWriter) keepAlive(ctx context.Context, interval tim
 	}
 }
 
+// ClientPayload rewrites the model names of one client-facing JSON payload. It
+// runs at the SSE egress so every protocol conversion, including the ones that
+// build their own DTOs, exposes the requested model instead of a channel mapping
+// or a provider alias. Payloads that declare no model, and payloads that are not
+// JSON, are returned unchanged.
+func ClientPayload(c *gin.Context, payload string) string {
+	rewritten, _ := relaycommon.ClientModelJSON(relaycommon.RequestedClientModel(c), payload)
+	return rewritten
+}
+
 func FlushWriter(c *gin.Context) (err error) {
 	defer func() {
 		if r := recover(); r != nil {
@@ -205,7 +216,7 @@ func ClaudeData(c *gin.Context, resp dto.ClaudeResponse) error {
 		common.SysError(common.LogText("error marshalling stream response: %s", err.Error()))
 	} else {
 		c.Render(-1, common.CustomEvent{Data: fmt.Sprintf("event: %s\n", resp.Type)})
-		c.Render(-1, common.CustomEvent{Data: "data: " + string(jsonData)})
+		c.Render(-1, common.CustomEvent{Data: "data: " + ClientPayload(c, string(jsonData))})
 	}
 	_ = FlushWriter(c)
 	return nil
@@ -219,7 +230,7 @@ func ClaudeChunkData(c *gin.Context, resp dto.ClaudeResponse, data string) {
 	defer ClearWriteDeadline(c)
 
 	c.Render(-1, common.CustomEvent{Data: fmt.Sprintf("event: %s\n", resp.Type)})
-	c.Render(-1, common.CustomEvent{Data: fmt.Sprintf("data: %s\n", data)})
+	c.Render(-1, common.CustomEvent{Data: fmt.Sprintf("data: %s\n", ClientPayload(c, data))})
 	_ = FlushWriter(c)
 }
 
@@ -234,7 +245,7 @@ func ResponseChunkData(c *gin.Context, resp dto.ResponsesStreamResponse, data st
 	if err := event.Render(c.Writer); err != nil {
 		return err
 	}
-	event.Data = fmt.Sprintf("data: %s", data)
+	event.Data = fmt.Sprintf("data: %s", ClientPayload(c, data))
 	if err := event.Render(c.Writer); err != nil {
 		return err
 	}
@@ -252,7 +263,7 @@ func StringData(c *gin.Context, str string) error {
 	ExtendWriteDeadline(c)
 	defer ClearWriteDeadline(c)
 
-	if _, err := c.Writer.WriteString("data: " + str + "\n\n"); err != nil {
+	if _, err := c.Writer.WriteString("data: " + ClientPayload(c, str) + "\n\n"); err != nil {
 		return err
 	}
 	return FlushWriter(c)

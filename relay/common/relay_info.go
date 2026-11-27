@@ -218,6 +218,10 @@ type RelayInfo struct {
 	PerformanceOutputTokens      int64
 	PerformanceBusinessRejection bool
 
+	// ClineUpstream is the upstream provider the Cline gateway reported using
+	// for this attempt. It is observation only and never affects routing.
+	ClineUpstream *ClineUpstreamRoute
+
 	// convOptions caches the converter settings snapshot (see ConvOptions).
 	convOptions *convmeta.Options
 	// responsesToolState is written by request conversion and read by the
@@ -267,6 +271,7 @@ func (info *RelayInfo) RequestedImageCount() int {
 
 func (info *RelayInfo) InitChannelMeta(c *gin.Context) {
 	info.ResponseModel = nil
+	info.ClineUpstream = nil
 	info.FinalRequestRelayFormat = ""
 	info.RequestConversionChain = nil
 	info.InitRequestConversionChain()

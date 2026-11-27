@@ -1,0 +1,3707 @@
+[
+  {
+    "name": "gpt-4o-unknown-default",
+    "input": {
+      "kind": "image_tokens",
+      "width": 0,
+      "height": 0,
+      "detail": "",
+      "options": {
+        "model": "gpt-4o"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 765
+      }
+    }
+  },
+  {
+    "name": "gpt-4o-negative-unknown",
+    "input": {
+      "kind": "image_tokens",
+      "width": -1,
+      "height": 1024,
+      "detail": "auto",
+      "options": {
+        "model": "gpt-4o"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 765
+      }
+    }
+  },
+  {
+    "name": "gpt-4o-tiny-low",
+    "input": {
+      "kind": "image_tokens",
+      "width": 1,
+      "height": 1,
+      "detail": "low",
+      "options": {
+        "model": "gpt-4o"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": false,
+        "tokens": 85
+      }
+    }
+  },
+  {
+    "name": "gpt-4o-square-high",
+    "input": {
+      "kind": "image_tokens",
+      "width": 1024,
+      "height": 1024,
+      "detail": "high",
+      "options": {
+        "model": "gpt-4o"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 765
+      }
+    }
+  },
+  {
+    "name": "gpt-4o-tile-boundary",
+    "input": {
+      "kind": "image_tokens",
+      "width": 513,
+      "height": 512,
+      "detail": "auto",
+      "options": {
+        "model": "gpt-4o"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 425
+      }
+    }
+  },
+  {
+    "name": "gpt-4o-short-side-boundary",
+    "input": {
+      "kind": "image_tokens",
+      "width": 769,
+      "height": 2048,
+      "detail": "high",
+      "options": {
+        "model": "gpt-4o"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 1445
+      }
+    }
+  },
+  {
+    "name": "gpt-4o-patch-boundary",
+    "input": {
+      "kind": "image_tokens",
+      "width": 33,
+      "height": 32,
+      "detail": "original",
+      "options": {
+        "model": "gpt-4o"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 255
+      }
+    }
+  },
+  {
+    "name": "gpt-4o-panoramic",
+    "input": {
+      "kind": "image_tokens",
+      "width": 65535,
+      "height": 31,
+      "detail": "original",
+      "options": {
+        "model": "gpt-4o"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 765
+      }
+    }
+  },
+  {
+    "name": "gpt-4o-oversized-clamp",
+    "input": {
+      "kind": "image_tokens",
+      "width": 1000000,
+      "height": 1000000,
+      "detail": "original",
+      "options": {
+        "model": "gpt-4o"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 765
+      }
+    }
+  },
+  {
+    "name": "gpt-4o-gemini-low",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_LOW",
+      "options": {
+        "model": "gpt-4o"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 1105
+      }
+    }
+  },
+  {
+    "name": "gpt-4o-gemini-medium",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_MEDIUM",
+      "options": {
+        "model": "gpt-4o"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 1105
+      }
+    }
+  },
+  {
+    "name": "gpt-4o-gemini-high",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_HIGH",
+      "options": {
+        "model": "gpt-4o"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 1105
+      }
+    }
+  },
+  {
+    "name": "gpt-4o-gemini-ultra",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_ULTRA_HIGH",
+      "options": {
+        "model": "gpt-4o"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 1105
+      }
+    }
+  },
+  {
+    "name": "gpt-4o-mini-unknown-default",
+    "input": {
+      "kind": "image_tokens",
+      "width": 0,
+      "height": 0,
+      "detail": "",
+      "options": {
+        "model": "gpt-4o-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 25501
+      }
+    }
+  },
+  {
+    "name": "gpt-4o-mini-negative-unknown",
+    "input": {
+      "kind": "image_tokens",
+      "width": -1,
+      "height": 1024,
+      "detail": "auto",
+      "options": {
+        "model": "gpt-4o-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 25501
+      }
+    }
+  },
+  {
+    "name": "gpt-4o-mini-tiny-low",
+    "input": {
+      "kind": "image_tokens",
+      "width": 1,
+      "height": 1,
+      "detail": "low",
+      "options": {
+        "model": "gpt-4o-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": false,
+        "tokens": 2833
+      }
+    }
+  },
+  {
+    "name": "gpt-4o-mini-square-high",
+    "input": {
+      "kind": "image_tokens",
+      "width": 1024,
+      "height": 1024,
+      "detail": "high",
+      "options": {
+        "model": "gpt-4o-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 25501
+      }
+    }
+  },
+  {
+    "name": "gpt-4o-mini-tile-boundary",
+    "input": {
+      "kind": "image_tokens",
+      "width": 513,
+      "height": 512,
+      "detail": "auto",
+      "options": {
+        "model": "gpt-4o-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 14167
+      }
+    }
+  },
+  {
+    "name": "gpt-4o-mini-short-side-boundary",
+    "input": {
+      "kind": "image_tokens",
+      "width": 769,
+      "height": 2048,
+      "detail": "high",
+      "options": {
+        "model": "gpt-4o-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 48169
+      }
+    }
+  },
+  {
+    "name": "gpt-4o-mini-patch-boundary",
+    "input": {
+      "kind": "image_tokens",
+      "width": 33,
+      "height": 32,
+      "detail": "original",
+      "options": {
+        "model": "gpt-4o-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 8500
+      }
+    }
+  },
+  {
+    "name": "gpt-4o-mini-panoramic",
+    "input": {
+      "kind": "image_tokens",
+      "width": 65535,
+      "height": 31,
+      "detail": "original",
+      "options": {
+        "model": "gpt-4o-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 25501
+      }
+    }
+  },
+  {
+    "name": "gpt-4o-mini-oversized-clamp",
+    "input": {
+      "kind": "image_tokens",
+      "width": 1000000,
+      "height": 1000000,
+      "detail": "original",
+      "options": {
+        "model": "gpt-4o-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 25501
+      }
+    }
+  },
+  {
+    "name": "gpt-4o-mini-gemini-low",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_LOW",
+      "options": {
+        "model": "gpt-4o-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 36835
+      }
+    }
+  },
+  {
+    "name": "gpt-4o-mini-gemini-medium",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_MEDIUM",
+      "options": {
+        "model": "gpt-4o-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 36835
+      }
+    }
+  },
+  {
+    "name": "gpt-4o-mini-gemini-high",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_HIGH",
+      "options": {
+        "model": "gpt-4o-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 36835
+      }
+    }
+  },
+  {
+    "name": "gpt-4o-mini-gemini-ultra",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_ULTRA_HIGH",
+      "options": {
+        "model": "gpt-4o-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 36835
+      }
+    }
+  },
+  {
+    "name": "gpt-4.1-mini-unknown-default",
+    "input": {
+      "kind": "image_tokens",
+      "width": 0,
+      "height": 0,
+      "detail": "",
+      "options": {
+        "model": "gpt-4.1-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 1659
+      }
+    }
+  },
+  {
+    "name": "gpt-4.1-mini-negative-unknown",
+    "input": {
+      "kind": "image_tokens",
+      "width": -1,
+      "height": 1024,
+      "detail": "auto",
+      "options": {
+        "model": "gpt-4.1-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 1659
+      }
+    }
+  },
+  {
+    "name": "gpt-4.1-mini-tiny-low",
+    "input": {
+      "kind": "image_tokens",
+      "width": 1,
+      "height": 1,
+      "detail": "low",
+      "options": {
+        "model": "gpt-4.1-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2
+      }
+    }
+  },
+  {
+    "name": "gpt-4.1-mini-square-high",
+    "input": {
+      "kind": "image_tokens",
+      "width": 1024,
+      "height": 1024,
+      "detail": "high",
+      "options": {
+        "model": "gpt-4.1-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 1659
+      }
+    }
+  },
+  {
+    "name": "gpt-4.1-mini-tile-boundary",
+    "input": {
+      "kind": "image_tokens",
+      "width": 513,
+      "height": 512,
+      "detail": "auto",
+      "options": {
+        "model": "gpt-4.1-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 441
+      }
+    }
+  },
+  {
+    "name": "gpt-4.1-mini-short-side-boundary",
+    "input": {
+      "kind": "image_tokens",
+      "width": 769,
+      "height": 2048,
+      "detail": "high",
+      "options": {
+        "model": "gpt-4.1-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2593
+      }
+    }
+  },
+  {
+    "name": "gpt-4.1-mini-patch-boundary",
+    "input": {
+      "kind": "image_tokens",
+      "width": 33,
+      "height": 32,
+      "detail": "original",
+      "options": {
+        "model": "gpt-4.1-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 4
+      }
+    }
+  },
+  {
+    "name": "gpt-4.1-mini-panoramic",
+    "input": {
+      "kind": "image_tokens",
+      "width": 65535,
+      "height": 31,
+      "detail": "original",
+      "options": {
+        "model": "gpt-4.1-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 104
+      }
+    }
+  },
+  {
+    "name": "gpt-4.1-mini-oversized-clamp",
+    "input": {
+      "kind": "image_tokens",
+      "width": 1000000,
+      "height": 1000000,
+      "detail": "original",
+      "options": {
+        "model": "gpt-4.1-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 6636
+      }
+    }
+  },
+  {
+    "name": "gpt-4.1-mini-gemini-low",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_LOW",
+      "options": {
+        "model": "gpt-4.1-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 3318
+      }
+    }
+  },
+  {
+    "name": "gpt-4.1-mini-gemini-medium",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_MEDIUM",
+      "options": {
+        "model": "gpt-4.1-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 3318
+      }
+    }
+  },
+  {
+    "name": "gpt-4.1-mini-gemini-high",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_HIGH",
+      "options": {
+        "model": "gpt-4.1-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 3318
+      }
+    }
+  },
+  {
+    "name": "gpt-4.1-mini-gemini-ultra",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_ULTRA_HIGH",
+      "options": {
+        "model": "gpt-4.1-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 3318
+      }
+    }
+  },
+  {
+    "name": "gpt-4.1-nano-unknown-default",
+    "input": {
+      "kind": "image_tokens",
+      "width": 0,
+      "height": 0,
+      "detail": "",
+      "options": {
+        "model": "gpt-4.1-nano"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2520
+      }
+    }
+  },
+  {
+    "name": "gpt-4.1-nano-negative-unknown",
+    "input": {
+      "kind": "image_tokens",
+      "width": -1,
+      "height": 1024,
+      "detail": "auto",
+      "options": {
+        "model": "gpt-4.1-nano"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2520
+      }
+    }
+  },
+  {
+    "name": "gpt-4.1-nano-tiny-low",
+    "input": {
+      "kind": "image_tokens",
+      "width": 1,
+      "height": 1,
+      "detail": "low",
+      "options": {
+        "model": "gpt-4.1-nano"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 3
+      }
+    }
+  },
+  {
+    "name": "gpt-4.1-nano-square-high",
+    "input": {
+      "kind": "image_tokens",
+      "width": 1024,
+      "height": 1024,
+      "detail": "high",
+      "options": {
+        "model": "gpt-4.1-nano"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2520
+      }
+    }
+  },
+  {
+    "name": "gpt-4.1-nano-tile-boundary",
+    "input": {
+      "kind": "image_tokens",
+      "width": 513,
+      "height": 512,
+      "detail": "auto",
+      "options": {
+        "model": "gpt-4.1-nano"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 670
+      }
+    }
+  },
+  {
+    "name": "gpt-4.1-nano-short-side-boundary",
+    "input": {
+      "kind": "image_tokens",
+      "width": 769,
+      "height": 2048,
+      "detail": "high",
+      "options": {
+        "model": "gpt-4.1-nano"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 3720
+      }
+    }
+  },
+  {
+    "name": "gpt-4.1-nano-patch-boundary",
+    "input": {
+      "kind": "image_tokens",
+      "width": 33,
+      "height": 32,
+      "detail": "original",
+      "options": {
+        "model": "gpt-4.1-nano"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 5
+      }
+    }
+  },
+  {
+    "name": "gpt-4.1-nano-panoramic",
+    "input": {
+      "kind": "image_tokens",
+      "width": 65535,
+      "height": 31,
+      "detail": "original",
+      "options": {
+        "model": "gpt-4.1-nano"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 3
+      }
+    }
+  },
+  {
+    "name": "gpt-4.1-nano-oversized-clamp",
+    "input": {
+      "kind": "image_tokens",
+      "width": 1000000,
+      "height": 1000000,
+      "detail": "original",
+      "options": {
+        "model": "gpt-4.1-nano"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 3742
+      }
+    }
+  },
+  {
+    "name": "gpt-4.1-nano-gemini-low",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_LOW",
+      "options": {
+        "model": "gpt-4.1-nano"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 3587
+      }
+    }
+  },
+  {
+    "name": "gpt-4.1-nano-gemini-medium",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_MEDIUM",
+      "options": {
+        "model": "gpt-4.1-nano"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 3587
+      }
+    }
+  },
+  {
+    "name": "gpt-4.1-nano-gemini-high",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_HIGH",
+      "options": {
+        "model": "gpt-4.1-nano"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 3587
+      }
+    }
+  },
+  {
+    "name": "gpt-4.1-nano-gemini-ultra",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_ULTRA_HIGH",
+      "options": {
+        "model": "gpt-4.1-nano"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 3587
+      }
+    }
+  },
+  {
+    "name": "gpt-5.2-unknown-default",
+    "input": {
+      "kind": "image_tokens",
+      "width": 0,
+      "height": 0,
+      "detail": "",
+      "options": {
+        "model": "gpt-5.2"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 1229
+      }
+    }
+  },
+  {
+    "name": "gpt-5.2-negative-unknown",
+    "input": {
+      "kind": "image_tokens",
+      "width": -1,
+      "height": 1024,
+      "detail": "auto",
+      "options": {
+        "model": "gpt-5.2"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 1229
+      }
+    }
+  },
+  {
+    "name": "gpt-5.2-tiny-low",
+    "input": {
+      "kind": "image_tokens",
+      "width": 1,
+      "height": 1,
+      "detail": "low",
+      "options": {
+        "model": "gpt-5.2"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2
+      }
+    }
+  },
+  {
+    "name": "gpt-5.2-square-high",
+    "input": {
+      "kind": "image_tokens",
+      "width": 1024,
+      "height": 1024,
+      "detail": "high",
+      "options": {
+        "model": "gpt-5.2"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 1229
+      }
+    }
+  },
+  {
+    "name": "gpt-5.2-tile-boundary",
+    "input": {
+      "kind": "image_tokens",
+      "width": 513,
+      "height": 512,
+      "detail": "auto",
+      "options": {
+        "model": "gpt-5.2"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 327
+      }
+    }
+  },
+  {
+    "name": "gpt-5.2-short-side-boundary",
+    "input": {
+      "kind": "image_tokens",
+      "width": 769,
+      "height": 2048,
+      "detail": "high",
+      "options": {
+        "model": "gpt-5.2"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 1921
+      }
+    }
+  },
+  {
+    "name": "gpt-5.2-patch-boundary",
+    "input": {
+      "kind": "image_tokens",
+      "width": 33,
+      "height": 32,
+      "detail": "original",
+      "options": {
+        "model": "gpt-5.2"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 3
+      }
+    }
+  },
+  {
+    "name": "gpt-5.2-panoramic",
+    "input": {
+      "kind": "image_tokens",
+      "width": 65535,
+      "height": 31,
+      "detail": "original",
+      "options": {
+        "model": "gpt-5.2"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 77
+      }
+    }
+  },
+  {
+    "name": "gpt-5.2-oversized-clamp",
+    "input": {
+      "kind": "image_tokens",
+      "width": 1000000,
+      "height": 1000000,
+      "detail": "original",
+      "options": {
+        "model": "gpt-5.2"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 4916
+      }
+    }
+  },
+  {
+    "name": "gpt-5.2-gemini-low",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_LOW",
+      "options": {
+        "model": "gpt-5.2"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2458
+      }
+    }
+  },
+  {
+    "name": "gpt-5.2-gemini-medium",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_MEDIUM",
+      "options": {
+        "model": "gpt-5.2"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2458
+      }
+    }
+  },
+  {
+    "name": "gpt-5.2-gemini-high",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_HIGH",
+      "options": {
+        "model": "gpt-5.2"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2458
+      }
+    }
+  },
+  {
+    "name": "gpt-5.2-gemini-ultra",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_ULTRA_HIGH",
+      "options": {
+        "model": "gpt-5.2"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2458
+      }
+    }
+  },
+  {
+    "name": "gpt-5.4-unknown-default",
+    "input": {
+      "kind": "image_tokens",
+      "width": 0,
+      "height": 0,
+      "detail": "",
+      "options": {
+        "model": "gpt-5.4"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 1229
+      }
+    }
+  },
+  {
+    "name": "gpt-5.4-negative-unknown",
+    "input": {
+      "kind": "image_tokens",
+      "width": -1,
+      "height": 1024,
+      "detail": "auto",
+      "options": {
+        "model": "gpt-5.4"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 1229
+      }
+    }
+  },
+  {
+    "name": "gpt-5.4-tiny-low",
+    "input": {
+      "kind": "image_tokens",
+      "width": 1,
+      "height": 1,
+      "detail": "low",
+      "options": {
+        "model": "gpt-5.4"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2
+      }
+    }
+  },
+  {
+    "name": "gpt-5.4-square-high",
+    "input": {
+      "kind": "image_tokens",
+      "width": 1024,
+      "height": 1024,
+      "detail": "high",
+      "options": {
+        "model": "gpt-5.4"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 1229
+      }
+    }
+  },
+  {
+    "name": "gpt-5.4-tile-boundary",
+    "input": {
+      "kind": "image_tokens",
+      "width": 513,
+      "height": 512,
+      "detail": "auto",
+      "options": {
+        "model": "gpt-5.4"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 327
+      }
+    }
+  },
+  {
+    "name": "gpt-5.4-short-side-boundary",
+    "input": {
+      "kind": "image_tokens",
+      "width": 769,
+      "height": 2048,
+      "detail": "high",
+      "options": {
+        "model": "gpt-5.4"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 1921
+      }
+    }
+  },
+  {
+    "name": "gpt-5.4-patch-boundary",
+    "input": {
+      "kind": "image_tokens",
+      "width": 33,
+      "height": 32,
+      "detail": "original",
+      "options": {
+        "model": "gpt-5.4"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 3
+      }
+    }
+  },
+  {
+    "name": "gpt-5.4-panoramic",
+    "input": {
+      "kind": "image_tokens",
+      "width": 65535,
+      "height": 31,
+      "detail": "original",
+      "options": {
+        "model": "gpt-5.4"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 226
+      }
+    }
+  },
+  {
+    "name": "gpt-5.4-oversized-clamp",
+    "input": {
+      "kind": "image_tokens",
+      "width": 1000000,
+      "height": 1000000,
+      "detail": "original",
+      "options": {
+        "model": "gpt-5.4"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 12001
+      }
+    }
+  },
+  {
+    "name": "gpt-5.4-gemini-low",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_LOW",
+      "options": {
+        "model": "gpt-5.4"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2458
+      }
+    }
+  },
+  {
+    "name": "gpt-5.4-gemini-medium",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_MEDIUM",
+      "options": {
+        "model": "gpt-5.4"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2458
+      }
+    }
+  },
+  {
+    "name": "gpt-5.4-gemini-high",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_HIGH",
+      "options": {
+        "model": "gpt-5.4"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2458
+      }
+    }
+  },
+  {
+    "name": "gpt-5.4-gemini-ultra",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_ULTRA_HIGH",
+      "options": {
+        "model": "gpt-5.4"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2458
+      }
+    }
+  },
+  {
+    "name": "gpt-5.5-unknown-default",
+    "input": {
+      "kind": "image_tokens",
+      "width": 0,
+      "height": 0,
+      "detail": "",
+      "options": {
+        "model": "gpt-5.5"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 1229
+      }
+    }
+  },
+  {
+    "name": "gpt-5.5-negative-unknown",
+    "input": {
+      "kind": "image_tokens",
+      "width": -1,
+      "height": 1024,
+      "detail": "auto",
+      "options": {
+        "model": "gpt-5.5"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 1229
+      }
+    }
+  },
+  {
+    "name": "gpt-5.5-tiny-low",
+    "input": {
+      "kind": "image_tokens",
+      "width": 1,
+      "height": 1,
+      "detail": "low",
+      "options": {
+        "model": "gpt-5.5"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2
+      }
+    }
+  },
+  {
+    "name": "gpt-5.5-square-high",
+    "input": {
+      "kind": "image_tokens",
+      "width": 1024,
+      "height": 1024,
+      "detail": "high",
+      "options": {
+        "model": "gpt-5.5"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 692
+      }
+    }
+  },
+  {
+    "name": "gpt-5.5-tile-boundary",
+    "input": {
+      "kind": "image_tokens",
+      "width": 513,
+      "height": 512,
+      "detail": "auto",
+      "options": {
+        "model": "gpt-5.5"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 327
+      }
+    }
+  },
+  {
+    "name": "gpt-5.5-short-side-boundary",
+    "input": {
+      "kind": "image_tokens",
+      "width": 769,
+      "height": 2048,
+      "detail": "high",
+      "options": {
+        "model": "gpt-5.5"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 1844
+      }
+    }
+  },
+  {
+    "name": "gpt-5.5-patch-boundary",
+    "input": {
+      "kind": "image_tokens",
+      "width": 33,
+      "height": 32,
+      "detail": "original",
+      "options": {
+        "model": "gpt-5.5"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 3
+      }
+    }
+  },
+  {
+    "name": "gpt-5.5-panoramic",
+    "input": {
+      "kind": "image_tokens",
+      "width": 65535,
+      "height": 31,
+      "detail": "original",
+      "options": {
+        "model": "gpt-5.5"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 226
+      }
+    }
+  },
+  {
+    "name": "gpt-5.5-oversized-clamp",
+    "input": {
+      "kind": "image_tokens",
+      "width": 1000000,
+      "height": 1000000,
+      "detail": "original",
+      "options": {
+        "model": "gpt-5.5"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 12001
+      }
+    }
+  },
+  {
+    "name": "gpt-5.5-gemini-low",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_LOW",
+      "options": {
+        "model": "gpt-5.5"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2458
+      }
+    }
+  },
+  {
+    "name": "gpt-5.5-gemini-medium",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_MEDIUM",
+      "options": {
+        "model": "gpt-5.5"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2458
+      }
+    }
+  },
+  {
+    "name": "gpt-5.5-gemini-high",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_HIGH",
+      "options": {
+        "model": "gpt-5.5"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2458
+      }
+    }
+  },
+  {
+    "name": "gpt-5.5-gemini-ultra",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_ULTRA_HIGH",
+      "options": {
+        "model": "gpt-5.5"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2458
+      }
+    }
+  },
+  {
+    "name": "gpt-5.6-unknown-default",
+    "input": {
+      "kind": "image_tokens",
+      "width": 0,
+      "height": 0,
+      "detail": "",
+      "options": {
+        "model": "gpt-5.6"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 1229
+      }
+    }
+  },
+  {
+    "name": "gpt-5.6-negative-unknown",
+    "input": {
+      "kind": "image_tokens",
+      "width": -1,
+      "height": 1024,
+      "detail": "auto",
+      "options": {
+        "model": "gpt-5.6"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 1229
+      }
+    }
+  },
+  {
+    "name": "gpt-5.6-tiny-low",
+    "input": {
+      "kind": "image_tokens",
+      "width": 1,
+      "height": 1,
+      "detail": "low",
+      "options": {
+        "model": "gpt-5.6"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2
+      }
+    }
+  },
+  {
+    "name": "gpt-5.6-square-high",
+    "input": {
+      "kind": "image_tokens",
+      "width": 1024,
+      "height": 1024,
+      "detail": "high",
+      "options": {
+        "model": "gpt-5.6"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 692
+      }
+    }
+  },
+  {
+    "name": "gpt-5.6-tile-boundary",
+    "input": {
+      "kind": "image_tokens",
+      "width": 513,
+      "height": 512,
+      "detail": "auto",
+      "options": {
+        "model": "gpt-5.6"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 327
+      }
+    }
+  },
+  {
+    "name": "gpt-5.6-short-side-boundary",
+    "input": {
+      "kind": "image_tokens",
+      "width": 769,
+      "height": 2048,
+      "detail": "high",
+      "options": {
+        "model": "gpt-5.6"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 1844
+      }
+    }
+  },
+  {
+    "name": "gpt-5.6-patch-boundary",
+    "input": {
+      "kind": "image_tokens",
+      "width": 33,
+      "height": 32,
+      "detail": "original",
+      "options": {
+        "model": "gpt-5.6"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 3
+      }
+    }
+  },
+  {
+    "name": "gpt-5.6-panoramic",
+    "input": {
+      "kind": "image_tokens",
+      "width": 65535,
+      "height": 31,
+      "detail": "original",
+      "options": {
+        "model": "gpt-5.6"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2458
+      }
+    }
+  },
+  {
+    "name": "gpt-5.6-oversized-clamp",
+    "input": {
+      "kind": "image_tokens",
+      "width": 1000000,
+      "height": 1000000,
+      "detail": "original",
+      "options": {
+        "model": "gpt-5.6"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 36001
+      }
+    }
+  },
+  {
+    "name": "gpt-5.6-gemini-low",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_LOW",
+      "options": {
+        "model": "gpt-5.6"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2458
+      }
+    }
+  },
+  {
+    "name": "gpt-5.6-gemini-medium",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_MEDIUM",
+      "options": {
+        "model": "gpt-5.6"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2458
+      }
+    }
+  },
+  {
+    "name": "gpt-5.6-gemini-high",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_HIGH",
+      "options": {
+        "model": "gpt-5.6"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2458
+      }
+    }
+  },
+  {
+    "name": "gpt-5.6-gemini-ultra",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_ULTRA_HIGH",
+      "options": {
+        "model": "gpt-5.6"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2458
+      }
+    }
+  },
+  {
+    "name": "gpt-6-sol-unknown-default",
+    "input": {
+      "kind": "image_tokens",
+      "width": 0,
+      "height": 0,
+      "detail": "",
+      "options": {
+        "model": "gpt-6-sol"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 1229
+      }
+    }
+  },
+  {
+    "name": "gpt-6-sol-negative-unknown",
+    "input": {
+      "kind": "image_tokens",
+      "width": -1,
+      "height": 1024,
+      "detail": "auto",
+      "options": {
+        "model": "gpt-6-sol"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 1229
+      }
+    }
+  },
+  {
+    "name": "gpt-6-sol-tiny-low",
+    "input": {
+      "kind": "image_tokens",
+      "width": 1,
+      "height": 1,
+      "detail": "low",
+      "options": {
+        "model": "gpt-6-sol"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2
+      }
+    }
+  },
+  {
+    "name": "gpt-6-sol-square-high",
+    "input": {
+      "kind": "image_tokens",
+      "width": 1024,
+      "height": 1024,
+      "detail": "high",
+      "options": {
+        "model": "gpt-6-sol"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 1229
+      }
+    }
+  },
+  {
+    "name": "gpt-6-sol-tile-boundary",
+    "input": {
+      "kind": "image_tokens",
+      "width": 513,
+      "height": 512,
+      "detail": "auto",
+      "options": {
+        "model": "gpt-6-sol"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 327
+      }
+    }
+  },
+  {
+    "name": "gpt-6-sol-short-side-boundary",
+    "input": {
+      "kind": "image_tokens",
+      "width": 769,
+      "height": 2048,
+      "detail": "high",
+      "options": {
+        "model": "gpt-6-sol"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 1921
+      }
+    }
+  },
+  {
+    "name": "gpt-6-sol-patch-boundary",
+    "input": {
+      "kind": "image_tokens",
+      "width": 33,
+      "height": 32,
+      "detail": "original",
+      "options": {
+        "model": "gpt-6-sol"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 3
+      }
+    }
+  },
+  {
+    "name": "gpt-6-sol-panoramic",
+    "input": {
+      "kind": "image_tokens",
+      "width": 65535,
+      "height": 31,
+      "detail": "original",
+      "options": {
+        "model": "gpt-6-sol"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2458
+      }
+    }
+  },
+  {
+    "name": "gpt-6-sol-oversized-clamp",
+    "input": {
+      "kind": "image_tokens",
+      "width": 1000000,
+      "height": 1000000,
+      "detail": "original",
+      "options": {
+        "model": "gpt-6-sol"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 36001
+      }
+    }
+  },
+  {
+    "name": "gpt-6-sol-gemini-low",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_LOW",
+      "options": {
+        "model": "gpt-6-sol"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2458
+      }
+    }
+  },
+  {
+    "name": "gpt-6-sol-gemini-medium",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_MEDIUM",
+      "options": {
+        "model": "gpt-6-sol"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2458
+      }
+    }
+  },
+  {
+    "name": "gpt-6-sol-gemini-high",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_HIGH",
+      "options": {
+        "model": "gpt-6-sol"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2458
+      }
+    }
+  },
+  {
+    "name": "gpt-6-sol-gemini-ultra",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_ULTRA_HIGH",
+      "options": {
+        "model": "gpt-6-sol"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2458
+      }
+    }
+  },
+  {
+    "name": "o4-mini-unknown-default",
+    "input": {
+      "kind": "image_tokens",
+      "width": 0,
+      "height": 0,
+      "detail": "",
+      "options": {
+        "model": "o4-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 1762
+      }
+    }
+  },
+  {
+    "name": "o4-mini-negative-unknown",
+    "input": {
+      "kind": "image_tokens",
+      "width": -1,
+      "height": 1024,
+      "detail": "auto",
+      "options": {
+        "model": "o4-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 1762
+      }
+    }
+  },
+  {
+    "name": "o4-mini-tiny-low",
+    "input": {
+      "kind": "image_tokens",
+      "width": 1,
+      "height": 1,
+      "detail": "low",
+      "options": {
+        "model": "o4-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2
+      }
+    }
+  },
+  {
+    "name": "o4-mini-square-high",
+    "input": {
+      "kind": "image_tokens",
+      "width": 1024,
+      "height": 1024,
+      "detail": "high",
+      "options": {
+        "model": "o4-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 1762
+      }
+    }
+  },
+  {
+    "name": "o4-mini-tile-boundary",
+    "input": {
+      "kind": "image_tokens",
+      "width": 513,
+      "height": 512,
+      "detail": "auto",
+      "options": {
+        "model": "o4-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 468
+      }
+    }
+  },
+  {
+    "name": "o4-mini-short-side-boundary",
+    "input": {
+      "kind": "image_tokens",
+      "width": 769,
+      "height": 2048,
+      "detail": "high",
+      "options": {
+        "model": "o4-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2601
+      }
+    }
+  },
+  {
+    "name": "o4-mini-patch-boundary",
+    "input": {
+      "kind": "image_tokens",
+      "width": 33,
+      "height": 32,
+      "detail": "original",
+      "options": {
+        "model": "o4-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 4
+      }
+    }
+  },
+  {
+    "name": "o4-mini-panoramic",
+    "input": {
+      "kind": "image_tokens",
+      "width": 65535,
+      "height": 31,
+      "detail": "original",
+      "options": {
+        "model": "o4-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2
+      }
+    }
+  },
+  {
+    "name": "o4-mini-oversized-clamp",
+    "input": {
+      "kind": "image_tokens",
+      "width": 1000000,
+      "height": 1000000,
+      "detail": "original",
+      "options": {
+        "model": "o4-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2617
+      }
+    }
+  },
+  {
+    "name": "o4-mini-gemini-low",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_LOW",
+      "options": {
+        "model": "o4-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2508
+      }
+    }
+  },
+  {
+    "name": "o4-mini-gemini-medium",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_MEDIUM",
+      "options": {
+        "model": "o4-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2508
+      }
+    }
+  },
+  {
+    "name": "o4-mini-gemini-high",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_HIGH",
+      "options": {
+        "model": "o4-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2508
+      }
+    }
+  },
+  {
+    "name": "o4-mini-gemini-ultra",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_ULTRA_HIGH",
+      "options": {
+        "model": "o4-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2508
+      }
+    }
+  },
+  {
+    "name": "claude-opus-4-6-unknown-default",
+    "input": {
+      "kind": "image_tokens",
+      "width": 0,
+      "height": 0,
+      "detail": "",
+      "options": {
+        "model": "claude-opus-4-6"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 1373
+      }
+    }
+  },
+  {
+    "name": "claude-opus-4-6-negative-unknown",
+    "input": {
+      "kind": "image_tokens",
+      "width": -1,
+      "height": 1024,
+      "detail": "auto",
+      "options": {
+        "model": "claude-opus-4-6"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 1373
+      }
+    }
+  },
+  {
+    "name": "claude-opus-4-6-tiny-low",
+    "input": {
+      "kind": "image_tokens",
+      "width": 1,
+      "height": 1,
+      "detail": "low",
+      "options": {
+        "model": "claude-opus-4-6"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 5
+      }
+    }
+  },
+  {
+    "name": "claude-opus-4-6-square-high",
+    "input": {
+      "kind": "image_tokens",
+      "width": 1024,
+      "height": 1024,
+      "detail": "high",
+      "options": {
+        "model": "claude-opus-4-6"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 1373
+      }
+    }
+  },
+  {
+    "name": "claude-opus-4-6-tile-boundary",
+    "input": {
+      "kind": "image_tokens",
+      "width": 513,
+      "height": 512,
+      "detail": "auto",
+      "options": {
+        "model": "claude-opus-4-6"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 365
+      }
+    }
+  },
+  {
+    "name": "claude-opus-4-6-short-side-boundary",
+    "input": {
+      "kind": "image_tokens",
+      "width": 769,
+      "height": 2048,
+      "detail": "high",
+      "options": {
+        "model": "claude-opus-4-6"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 1236
+      }
+    }
+  },
+  {
+    "name": "claude-opus-4-6-patch-boundary",
+    "input": {
+      "kind": "image_tokens",
+      "width": 33,
+      "height": 32,
+      "detail": "original",
+      "options": {
+        "model": "claude-opus-4-6"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 8
+      }
+    }
+  },
+  {
+    "name": "claude-opus-4-6-panoramic",
+    "input": {
+      "kind": "image_tokens",
+      "width": 65535,
+      "height": 31,
+      "detail": "original",
+      "options": {
+        "model": "claude-opus-4-6"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 60
+      }
+    }
+  },
+  {
+    "name": "claude-opus-4-6-oversized-clamp",
+    "input": {
+      "kind": "image_tokens",
+      "width": 1000000,
+      "height": 1000000,
+      "detail": "original",
+      "options": {
+        "model": "claude-opus-4-6"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 1525
+      }
+    }
+  },
+  {
+    "name": "claude-opus-4-6-gemini-low",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_LOW",
+      "options": {
+        "model": "claude-opus-4-6"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 1572
+      }
+    }
+  },
+  {
+    "name": "claude-opus-4-6-gemini-medium",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_MEDIUM",
+      "options": {
+        "model": "claude-opus-4-6"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 1572
+      }
+    }
+  },
+  {
+    "name": "claude-opus-4-6-gemini-high",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_HIGH",
+      "options": {
+        "model": "claude-opus-4-6"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 1572
+      }
+    }
+  },
+  {
+    "name": "claude-opus-4-6-gemini-ultra",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_ULTRA_HIGH",
+      "options": {
+        "model": "claude-opus-4-6"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 1572
+      }
+    }
+  },
+  {
+    "name": "claude-opus-4-7-unknown-default",
+    "input": {
+      "kind": "image_tokens",
+      "width": 0,
+      "height": 0,
+      "detail": "",
+      "options": {
+        "model": "claude-opus-4-7"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 1372
+      }
+    }
+  },
+  {
+    "name": "claude-opus-4-7-negative-unknown",
+    "input": {
+      "kind": "image_tokens",
+      "width": -1,
+      "height": 1024,
+      "detail": "auto",
+      "options": {
+        "model": "claude-opus-4-7"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 1372
+      }
+    }
+  },
+  {
+    "name": "claude-opus-4-7-tiny-low",
+    "input": {
+      "kind": "image_tokens",
+      "width": 1,
+      "height": 1,
+      "detail": "low",
+      "options": {
+        "model": "claude-opus-4-7"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 4
+      }
+    }
+  },
+  {
+    "name": "claude-opus-4-7-square-high",
+    "input": {
+      "kind": "image_tokens",
+      "width": 1024,
+      "height": 1024,
+      "detail": "high",
+      "options": {
+        "model": "claude-opus-4-7"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 1372
+      }
+    }
+  },
+  {
+    "name": "claude-opus-4-7-tile-boundary",
+    "input": {
+      "kind": "image_tokens",
+      "width": 513,
+      "height": 512,
+      "detail": "auto",
+      "options": {
+        "model": "claude-opus-4-7"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 364
+      }
+    }
+  },
+  {
+    "name": "claude-opus-4-7-short-side-boundary",
+    "input": {
+      "kind": "image_tokens",
+      "width": 769,
+      "height": 2048,
+      "detail": "high",
+      "options": {
+        "model": "claude-opus-4-7"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2075
+      }
+    }
+  },
+  {
+    "name": "claude-opus-4-7-patch-boundary",
+    "input": {
+      "kind": "image_tokens",
+      "width": 33,
+      "height": 32,
+      "detail": "original",
+      "options": {
+        "model": "claude-opus-4-7"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 7
+      }
+    }
+  },
+  {
+    "name": "claude-opus-4-7-panoramic",
+    "input": {
+      "kind": "image_tokens",
+      "width": 65535,
+      "height": 31,
+      "detail": "original",
+      "options": {
+        "model": "claude-opus-4-7"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 95
+      }
+    }
+  },
+  {
+    "name": "claude-opus-4-7-oversized-clamp",
+    "input": {
+      "kind": "image_tokens",
+      "width": 1000000,
+      "height": 1000000,
+      "detail": "original",
+      "options": {
+        "model": "claude-opus-4-7"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 4764
+      }
+    }
+  },
+  {
+    "name": "claude-opus-4-7-gemini-low",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_LOW",
+      "options": {
+        "model": "claude-opus-4-7"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2741
+      }
+    }
+  },
+  {
+    "name": "claude-opus-4-7-gemini-medium",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_MEDIUM",
+      "options": {
+        "model": "claude-opus-4-7"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2741
+      }
+    }
+  },
+  {
+    "name": "claude-opus-4-7-gemini-high",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_HIGH",
+      "options": {
+        "model": "claude-opus-4-7"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2741
+      }
+    }
+  },
+  {
+    "name": "claude-opus-4-7-gemini-ultra",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_ULTRA_HIGH",
+      "options": {
+        "model": "claude-opus-4-7"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2741
+      }
+    }
+  },
+  {
+    "name": "gemini-2.5-flash-unknown-default",
+    "input": {
+      "kind": "image_tokens",
+      "width": 0,
+      "height": 0,
+      "detail": "",
+      "options": {
+        "model": "gemini-2.5-flash"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 1290
+      }
+    }
+  },
+  {
+    "name": "gemini-2.5-flash-negative-unknown",
+    "input": {
+      "kind": "image_tokens",
+      "width": -1,
+      "height": 1024,
+      "detail": "auto",
+      "options": {
+        "model": "gemini-2.5-flash"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 1290
+      }
+    }
+  },
+  {
+    "name": "gemini-2.5-flash-tiny-low",
+    "input": {
+      "kind": "image_tokens",
+      "width": 1,
+      "height": 1,
+      "detail": "low",
+      "options": {
+        "model": "gemini-2.5-flash"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 258
+      }
+    }
+  },
+  {
+    "name": "gemini-2.5-flash-square-high",
+    "input": {
+      "kind": "image_tokens",
+      "width": 1024,
+      "height": 1024,
+      "detail": "high",
+      "options": {
+        "model": "gemini-2.5-flash"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 1290
+      }
+    }
+  },
+  {
+    "name": "gemini-2.5-flash-tile-boundary",
+    "input": {
+      "kind": "image_tokens",
+      "width": 513,
+      "height": 512,
+      "detail": "auto",
+      "options": {
+        "model": "gemini-2.5-flash"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 1290
+      }
+    }
+  },
+  {
+    "name": "gemini-2.5-flash-short-side-boundary",
+    "input": {
+      "kind": "image_tokens",
+      "width": 769,
+      "height": 2048,
+      "detail": "high",
+      "options": {
+        "model": "gemini-2.5-flash"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2322
+      }
+    }
+  },
+  {
+    "name": "gemini-2.5-flash-patch-boundary",
+    "input": {
+      "kind": "image_tokens",
+      "width": 33,
+      "height": 32,
+      "detail": "original",
+      "options": {
+        "model": "gemini-2.5-flash"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 258
+      }
+    }
+  },
+  {
+    "name": "gemini-2.5-flash-panoramic",
+    "input": {
+      "kind": "image_tokens",
+      "width": 65535,
+      "height": 31,
+      "detail": "original",
+      "options": {
+        "model": "gemini-2.5-flash"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 3354
+      }
+    }
+  },
+  {
+    "name": "gemini-2.5-flash-oversized-clamp",
+    "input": {
+      "kind": "image_tokens",
+      "width": 1000000,
+      "height": 1000000,
+      "detail": "original",
+      "options": {
+        "model": "gemini-2.5-flash"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 3354
+      }
+    }
+  },
+  {
+    "name": "gemini-2.5-flash-gemini-low",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_LOW",
+      "options": {
+        "model": "gemini-2.5-flash"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2322
+      }
+    }
+  },
+  {
+    "name": "gemini-2.5-flash-gemini-medium",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_MEDIUM",
+      "options": {
+        "model": "gemini-2.5-flash"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2322
+      }
+    }
+  },
+  {
+    "name": "gemini-2.5-flash-gemini-high",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_HIGH",
+      "options": {
+        "model": "gemini-2.5-flash"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2322
+      }
+    }
+  },
+  {
+    "name": "gemini-2.5-flash-gemini-ultra",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_ULTRA_HIGH",
+      "options": {
+        "model": "gemini-2.5-flash"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": true,
+        "tokens": 2322
+      }
+    }
+  },
+  {
+    "name": "gemini-3.5-flash-unknown-default",
+    "input": {
+      "kind": "image_tokens",
+      "width": 0,
+      "height": 0,
+      "detail": "",
+      "options": {
+        "model": "gemini-3.5-flash"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": false,
+        "tokens": 1120
+      }
+    }
+  },
+  {
+    "name": "gemini-3.5-flash-negative-unknown",
+    "input": {
+      "kind": "image_tokens",
+      "width": -1,
+      "height": 1024,
+      "detail": "auto",
+      "options": {
+        "model": "gemini-3.5-flash"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": false,
+        "tokens": 1120
+      }
+    }
+  },
+  {
+    "name": "gemini-3.5-flash-tiny-low",
+    "input": {
+      "kind": "image_tokens",
+      "width": 1,
+      "height": 1,
+      "detail": "low",
+      "options": {
+        "model": "gemini-3.5-flash"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": false,
+        "tokens": 1120
+      }
+    }
+  },
+  {
+    "name": "gemini-3.5-flash-square-high",
+    "input": {
+      "kind": "image_tokens",
+      "width": 1024,
+      "height": 1024,
+      "detail": "high",
+      "options": {
+        "model": "gemini-3.5-flash"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": false,
+        "tokens": 1120
+      }
+    }
+  },
+  {
+    "name": "gemini-3.5-flash-tile-boundary",
+    "input": {
+      "kind": "image_tokens",
+      "width": 513,
+      "height": 512,
+      "detail": "auto",
+      "options": {
+        "model": "gemini-3.5-flash"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": false,
+        "tokens": 1120
+      }
+    }
+  },
+  {
+    "name": "gemini-3.5-flash-short-side-boundary",
+    "input": {
+      "kind": "image_tokens",
+      "width": 769,
+      "height": 2048,
+      "detail": "high",
+      "options": {
+        "model": "gemini-3.5-flash"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": false,
+        "tokens": 1120
+      }
+    }
+  },
+  {
+    "name": "gemini-3.5-flash-patch-boundary",
+    "input": {
+      "kind": "image_tokens",
+      "width": 33,
+      "height": 32,
+      "detail": "original",
+      "options": {
+        "model": "gemini-3.5-flash"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": false,
+        "tokens": 1120
+      }
+    }
+  },
+  {
+    "name": "gemini-3.5-flash-panoramic",
+    "input": {
+      "kind": "image_tokens",
+      "width": 65535,
+      "height": 31,
+      "detail": "original",
+      "options": {
+        "model": "gemini-3.5-flash"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": false,
+        "tokens": 1120
+      }
+    }
+  },
+  {
+    "name": "gemini-3.5-flash-oversized-clamp",
+    "input": {
+      "kind": "image_tokens",
+      "width": 1000000,
+      "height": 1000000,
+      "detail": "original",
+      "options": {
+        "model": "gemini-3.5-flash"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": false,
+        "tokens": 1120
+      }
+    }
+  },
+  {
+    "name": "gemini-3.5-flash-gemini-low",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_LOW",
+      "options": {
+        "model": "gemini-3.5-flash"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": false,
+        "tokens": 280
+      }
+    }
+  },
+  {
+    "name": "gemini-3.5-flash-gemini-medium",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_MEDIUM",
+      "options": {
+        "model": "gemini-3.5-flash"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": false,
+        "tokens": 560
+      }
+    }
+  },
+  {
+    "name": "gemini-3.5-flash-gemini-high",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_HIGH",
+      "options": {
+        "model": "gemini-3.5-flash"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": false,
+        "tokens": 1120
+      }
+    }
+  },
+  {
+    "name": "gemini-3.5-flash-gemini-ultra",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_ULTRA_HIGH",
+      "options": {
+        "model": "gemini-3.5-flash"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": false,
+        "tokens": 2240
+      }
+    }
+  },
+  {
+    "name": "qwen3-unknown-unknown-default",
+    "input": {
+      "kind": "image_tokens",
+      "width": 0,
+      "height": 0,
+      "detail": "",
+      "options": {
+        "model": "qwen3-unknown"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": false,
+        "tokens": 520
+      }
+    }
+  },
+  {
+    "name": "qwen3-unknown-negative-unknown",
+    "input": {
+      "kind": "image_tokens",
+      "width": -1,
+      "height": 1024,
+      "detail": "auto",
+      "options": {
+        "model": "qwen3-unknown"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": false,
+        "tokens": 520
+      }
+    }
+  },
+  {
+    "name": "qwen3-unknown-tiny-low",
+    "input": {
+      "kind": "image_tokens",
+      "width": 1,
+      "height": 1,
+      "detail": "low",
+      "options": {
+        "model": "qwen3-unknown"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": false,
+        "tokens": 520
+      }
+    }
+  },
+  {
+    "name": "qwen3-unknown-square-high",
+    "input": {
+      "kind": "image_tokens",
+      "width": 1024,
+      "height": 1024,
+      "detail": "high",
+      "options": {
+        "model": "qwen3-unknown"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": false,
+        "tokens": 520
+      }
+    }
+  },
+  {
+    "name": "qwen3-unknown-tile-boundary",
+    "input": {
+      "kind": "image_tokens",
+      "width": 513,
+      "height": 512,
+      "detail": "auto",
+      "options": {
+        "model": "qwen3-unknown"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": false,
+        "tokens": 520
+      }
+    }
+  },
+  {
+    "name": "qwen3-unknown-short-side-boundary",
+    "input": {
+      "kind": "image_tokens",
+      "width": 769,
+      "height": 2048,
+      "detail": "high",
+      "options": {
+        "model": "qwen3-unknown"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": false,
+        "tokens": 520
+      }
+    }
+  },
+  {
+    "name": "qwen3-unknown-patch-boundary",
+    "input": {
+      "kind": "image_tokens",
+      "width": 33,
+      "height": 32,
+      "detail": "original",
+      "options": {
+        "model": "qwen3-unknown"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": false,
+        "tokens": 520
+      }
+    }
+  },
+  {
+    "name": "qwen3-unknown-panoramic",
+    "input": {
+      "kind": "image_tokens",
+      "width": 65535,
+      "height": 31,
+      "detail": "original",
+      "options": {
+        "model": "qwen3-unknown"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": false,
+        "tokens": 520
+      }
+    }
+  },
+  {
+    "name": "qwen3-unknown-oversized-clamp",
+    "input": {
+      "kind": "image_tokens",
+      "width": 1000000,
+      "height": 1000000,
+      "detail": "original",
+      "options": {
+        "model": "qwen3-unknown"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": false,
+        "tokens": 520
+      }
+    }
+  },
+  {
+    "name": "qwen3-unknown-gemini-low",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_LOW",
+      "options": {
+        "model": "qwen3-unknown"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": false,
+        "tokens": 520
+      }
+    }
+  },
+  {
+    "name": "qwen3-unknown-gemini-medium",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_MEDIUM",
+      "options": {
+        "model": "qwen3-unknown"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": false,
+        "tokens": 520
+      }
+    }
+  },
+  {
+    "name": "qwen3-unknown-gemini-high",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_HIGH",
+      "options": {
+        "model": "qwen3-unknown"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": false,
+        "tokens": 520
+      }
+    }
+  },
+  {
+    "name": "qwen3-unknown-gemini-ultra",
+    "input": {
+      "kind": "image_tokens",
+      "width": 2048,
+      "height": 1024,
+      "detail": "MEDIA_RESOLUTION_ULTRA_HIGH",
+      "options": {
+        "model": "qwen3-unknown"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "needs_size": false,
+        "tokens": 520
+      }
+    }
+  }
+]

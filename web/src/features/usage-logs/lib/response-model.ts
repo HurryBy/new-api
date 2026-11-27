@@ -22,18 +22,36 @@ export type ResponseModelObservation = NonNullable<
   LogOtherData['response_model']
 >
 
+export type ClineUpstreamObservation = NonNullable<
+  NonNullable<LogOtherData['admin_info']>['cline_upstream']
+>
+
 /**
  * Decide whether an upstream response model deserves a mismatch warning.
  *
- * Mirrors relay/common/response_model.go: ignoring case, the returned name is
- * compatible when it starts with the requested or upstream model (dated
- * versions, variants) or ends with it (provider paths such as
- * "deepseek/deepseek-v4.1-flash"). Nothing is stored; every row is judged
- * with the current rule.
+ * Two rules, in order:
+ *
+ * 1. When the gateway reported a Cline pin, the pin is the only thing compared:
+ *    a mismatch means the upstream that actually served the request is not the
+ *    one that was pinned. The declared response model is irrelevant there
+ *    because a Cline subscription model always answers with its virtual model
+ *    ID (`vmc/...`) no matter which provider runs it.
+ * 2. Otherwise the returned name is compared against the requested and upstream
+ *    models: ignoring case, it is compatible when it starts with either name
+ *    (dated versions, variants) or ends with it (provider paths such as
+ *    "deepseek/deepseek-v4.1-flash").
  */
 export function isResponseModelMismatch(
-  observation: ResponseModelObservation | undefined
+  observation: ResponseModelObservation | undefined,
+  clineUpstream?: ClineUpstreamObservation
 ): boolean {
+  const pinned = clineUpstream?.requested ?? []
+  if (pinned.length > 0) {
+    const finalProvider = (clineUpstream?.final_provider ?? '').trim()
+    if (finalProvider === '') return false
+    return !pinned.includes(finalProvider)
+  }
+
   if (!observation) return false
   const returned = (observation.returned_model ?? '').toLowerCase()
   if (returned.trim() === '') return false
@@ -48,4 +66,16 @@ export function isResponseModelMismatch(
     }
   }
   return true
+}
+
+/**
+ * Report whether a model name is a Cline gateway virtual model ID.
+ *
+ * The gateway answers subscription models (`cline-pass/*`) with a `vmc/...`
+ * name that identifies its own virtual model configuration, not a provider
+ * model. It stays the same for every upstream, so it must never be read as
+ * evidence that the request was routed elsewhere.
+ */
+export function isGatewayVirtualModel(model: string | undefined): boolean {
+  return (model ?? '').trim().toLowerCase().startsWith('vmc/')
 }

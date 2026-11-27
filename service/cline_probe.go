@@ -15,21 +15,21 @@ import (
 	"github.com/QuantumNous/new-api/common"
 	"github.com/QuantumNous/new-api/constant"
 	"github.com/QuantumNous/new-api/model"
+	relaycommon "github.com/QuantumNous/new-api/relay/common"
 	"github.com/QuantumNous/new-api/relaykit/dto"
 )
 
 // Cline Pass 渠道的「上游探测与钉选校验」。
 //
-// 实测（2026-10，api.cline.bot）两条管道的钉选能力并不一致：
+// 实测（2026-10/11，api.cline.bot）两条管道的钉选写法不同：
 //
-//   - 普通 OpenRouter 风格模型（如 z-ai/glm-5.2）：providerOptions.gateway.only
-//     能精确钉住上游，假名字会直接 500，是唯一可靠的钉选手段。
-//   - 订阅模型（cline-pass/*）：网关用「系统凭据」自行规划执行顺序，
-//     provider.only / provider.order / providerOptions.gateway.only 全部被静默忽略，
-//     响应里 provider_metadata.gateway.routing.finalProvider 恒为同一个上游。
+//   - direct（OpenRouter 风格模型，响应带顶层 provider）：顶层 provider.only
+//     被静默忽略，只有 providerOptions.gateway.only 生效，假名字会直接 400。
+//   - planner（订阅模型 cline-pass/*）：只发 only 仍会被虚拟模型配置覆盖，
+//     必须同时下发能力过滤 providerOptions.gateway.has，only 才会真正执行。
 //
-// 因此这里只做「如实观测」：把网关真正选了谁、有哪些候选渠道报出来，
-// 不假装能钉住钉不住的模型。前端据此提示用户，而不是给一个假的成功。
+// 因此探测统一用 providerOptions.gateway.{only,has} 下发钉选，并把网关自报的
+// 真实上游当作唯一判据：只有 finalProvider 等于被钉渠道时才算钉住。
 
 // ClineUpstreamStatus 是单个上游渠道在一次探测里的结论。
 type ClineUpstreamStatus string
@@ -292,6 +292,11 @@ var clinePinModes = []string{"strict", "preferred"}
 // clinePinSorts 是允许的排序偏好。
 var clinePinSorts = []string{"cost", "ttft", "tps"}
 
+// clinePinCapabilities 是网关 providerOptions.gateway.has 认识的能力名。
+// 校验用的清单与 relay/common.ClinePinCapabilities 一致；写在这里是因为
+// relay 层不该被 service 依赖，而校验发生在管理端保存路径上。
+var clinePinCapabilities = []string{"implicit-caching", "tool-use", "vision", "reasoning", "structured-output"}
+
 // NormalizeClineUpstreamPins 校验并归一化管理端提交的钉选配置。
 //
 // 空输入表示「没有任何钉选」，返回 nil 以便从 setting 中彻底移除该字段。
@@ -336,15 +341,33 @@ func NormalizeClineUpstreamPins(pins map[string]dto.ClineUpstreamPin) (map[strin
 			return nil, errors.New("Invalid pin sort: " + sort)
 		}
 
+		capabilities := normalizeClinePinNames(pin.Capabilities)
+		for _, capability := range capabilities {
+			if !slices.Contains(clinePinCapabilities, capability) {
+				return nil, errors.New("Invalid pin capability: " + capability)
+			}
+		}
+
+		// 区域规则只有「默认下发」和「显式关闭」两种取值，其余拼写一律拒绝，
+		// 避免用户以为写了个别的区域但实际没生效。
+		region := strings.ToLower(strings.TrimSpace(pin.InferenceRegion))
+		switch region {
+		case "", relaycommon.ClineInferenceRegionOff:
+		default:
+			return nil, errors.New("Invalid inference region: " + pin.InferenceRegion)
+		}
+
 		if len(upstreams) == 0 && len(exclude) == 0 && sort == "" {
 			// 这项配置没有任何实际内容，不落库。
 			continue
 		}
 		normalized[name] = dto.ClineUpstreamPin{
-			Upstreams: upstreams,
-			Exclude:   exclude,
-			PinMode:   mode,
-			Sort:      sort,
+			Upstreams:       upstreams,
+			Capabilities:    capabilities,
+			Exclude:         exclude,
+			PinMode:         mode,
+			Sort:            sort,
+			InferenceRegion: region,
 		}
 	}
 	if len(normalized) == 0 {
@@ -574,8 +597,9 @@ func (p *clineProber) verifyPin(ctx context.Context, name, upstream string) Clin
 
 // chat 向网关发一次 chat completions 请求。
 //
-// pin 非空时只下发 providerOptions.gateway.only —— 实测这是唯一被网关尊重的
-// 钉选字段（顶层的 provider.only / provider.order 对任何模型都不生效）。
+// pin 非空时下发 providerOptions.gateway.{only,has,inferenceRegion}：only 决定
+// 允许的上游，inferenceRegion 才是让 only 真正生效的前提（它把私有落点排除掉）；
+// has 只用于收窄公开候选。顶层 provider.only 实测不生效，因此探测不再发送。
 func (p *clineProber) chat(ctx context.Context, model string, pin []string) (clineProbeReply, error) {
 	body := map[string]any{
 		"model":      model,
@@ -583,9 +607,14 @@ func (p *clineProber) chat(ctx context.Context, model string, pin []string) (cli
 		"max_tokens": clineProbeMaxTokens,
 	}
 	if len(pin) > 0 {
-		body["providerOptions"] = map[string]any{
-			"gateway": map[string]any{"only": pin},
+		gateway := map[string]any{"only": pin}
+		// 只钉私有落点时必须省掉 has 与区域规则，否则该落点永远匹配不到（与转发路径同规则）。
+		capabilities := relaycommon.ClinePinCapabilitiesFor(pin)
+		if len(capabilities) > 0 {
+			gateway["has"] = capabilities
+			gateway["inferenceRegion"] = relaycommon.ClinePinInferenceRegion()
 		}
+		body["providerOptions"] = map[string]any{"gateway": gateway}
 	}
 	payload, err := common.Marshal(body)
 	if err != nil {

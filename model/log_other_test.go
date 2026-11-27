@@ -135,3 +135,22 @@ func TestLegacyUpstreamFieldsAreStrippedFromUserView(t *testing.T) {
 	assert.False(t, NewLogOther().SetPublic("upstream_model_name", "cline-pass/x"))
 	assert.False(t, NewLogOther().SetPublic("response_model", map[string]any{}))
 }
+
+// TestClineUpstreamStaysAdminOnly guards that the upstream which actually served a
+// request never reaches the log owner, while administrators can still see it.
+func TestClineUpstreamStaysAdminOnly(t *testing.T) {
+	other := NewLogOther()
+	require.True(t, other.SetPublic("request_path", "/v1/chat/completions"))
+	require.True(t, other.SetAdmin("cline_upstream", map[string]any{
+		"final_provider": "deepseek",
+		"pinned":         true,
+	}))
+	stored := other.JSONString()
+
+	userVisible := formatLogOtherJSON(stored, logOtherVisibilityUser)
+	require.JSONEq(t, `{"request_path":"/v1/chat/completions"}`, userVisible)
+	assert.NotContains(t, userVisible, "deepseek")
+
+	adminVisible := formatLogOtherJSON(stored, logOtherVisibilityAdmin)
+	assert.Contains(t, adminVisible, `"final_provider":"deepseek"`)
+}

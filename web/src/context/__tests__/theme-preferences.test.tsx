@@ -24,7 +24,7 @@ import {
   ThemeCustomizationProvider,
   useThemeCustomization,
 } from '@/context/theme-customization-provider'
-import { ThemeProvider, useTheme } from '@/context/theme-provider'
+import { ThemeProvider, ThemeScope, useTheme } from '@/context/theme-provider'
 import { initializeFrontendCache } from '@/lib/frontend-cache'
 
 const savedPreferences = {
@@ -92,6 +92,11 @@ function ThemeFixture() {
       </ThemeCustomizationProvider>
     </ThemeProvider>
   )
+}
+
+function ResolvedTheme() {
+  const theme = useTheme()
+  return <output aria-label='Scoped theme'>{theme.resolvedTheme}</output>
 }
 
 beforeEach(() => {
@@ -297,5 +302,29 @@ describe('theme font selection', () => {
 
     expect(document.body).toHaveAttribute('data-theme-font', 'system')
     expect(localStorage.getItem('newapi:theme:v1:font')).toBeNull()
+  })
+})
+
+describe('embedded theme scopes', () => {
+  it('updates the embedded theme without changing document classes or saved preferences', () => {
+    localStorage.setItem('newapi:theme:v1:mode', 'light')
+    const view = render(
+      <ThemeProvider>
+        <ThemeScope theme='dark'>
+          <ResolvedTheme />
+        </ThemeScope>
+      </ThemeProvider>
+    )
+    expect(screen.getByLabelText('Scoped theme')).toHaveTextContent('dark')
+    expect(document.documentElement).toHaveClass('light')
+    view.rerender(
+      <ThemeProvider>
+        <ThemeScope theme='light'>
+          <ResolvedTheme />
+        </ThemeScope>
+      </ThemeProvider>
+    )
+    expect(screen.getByLabelText('Scoped theme')).toHaveTextContent('light')
+    expect(localStorage.getItem('newapi:theme:v1:mode')).toBe('light')
   })
 })

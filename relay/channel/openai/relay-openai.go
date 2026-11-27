@@ -50,6 +50,8 @@ func replaceResponseModel(body []byte, model string) []byte {
 
 // rewriteStreamModel replaces the "model" field of one streamed chat chunk with
 // the model the client requested, leaving any chunk without that field untouched.
+// helper.StringData re-applies the same rule from the request context, so chunks
+// built from a DTO and chunks read straight from upstream behave alike.
 func rewriteStreamModel(info *relaycommon.RelayInfo, data string) string {
 	if info == nil {
 		return data
@@ -180,6 +182,8 @@ func OaiStreamHandler(c *gin.Context, info *relaycommon.RelayInfo, resp *http.Re
 
 			lastStreamData = data
 			lastStreamSent = false
+			// Cline 网关把真实上游写在分片的路由元数据里；这里只记录观测。
+			info.ObserveClineUpstream(common.StringToByteSlice(data))
 			streamResponse, tokenErr := observeStreamChoices(info, data, seenStreamToolCalls, &streamFunctionCallNames)
 			if info.RelayMode == relayconstant.RelayModeChatCompletions {
 				if tokenErr == nil {
@@ -365,6 +369,8 @@ func OpenaiHandler(c *gin.Context, info *relaycommon.RelayInfo, resp *http.Respo
 	}
 
 	info.ObserveResponseModel(simpleResponse.Model)
+	// Cline 网关把真实上游写在 choices[0].message.provider_metadata 里。
+	info.ObserveClineUpstream(responseBody)
 	// Report the model the client asked for, not the upstream's own declaration.
 	simpleResponse.Model = info.ClientModelName(simpleResponse.Model)
 	for _, choice := range simpleResponse.Choices {

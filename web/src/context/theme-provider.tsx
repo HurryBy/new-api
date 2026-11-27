@@ -134,6 +134,19 @@ export function ThemeProvider({
   )
 }
 
+/** Supply an embedded surface's theme without touching global or saved preferences. */
+export function ThemeScope(props: {
+  theme: ResolvedTheme
+  children: React.ReactNode
+}) {
+  const inherited = useContext(ThemeContext)
+  const value = useMemo(
+    () => ({ ...inherited, theme: props.theme, resolvedTheme: props.theme }),
+    [inherited, props.theme]
+  )
+  return <ThemeContext value={value}>{props.children}</ThemeContext>
+}
+
 // eslint-disable-next-line react-refresh/only-export-components
 export const useTheme = () => {
   const context = useContext(ThemeContext)

@@ -241,19 +241,27 @@ export function formatModelName(log: UsageLog): {
   isMapped: boolean
   actualModel?: string
   responseModel?: LogOtherData['response_model']
+  clineUpstream?: NonNullable<LogOtherData['admin_info']>['cline_upstream']
 } {
   const other = parseLogOther(log.other)
+  // The upstream model name identifies the provider, so the gateway records it
+  // in the administrator scope; older rows kept it at the top level.
+  const upstreamModelName =
+    other?.admin_info?.upstream_model_name ?? other?.upstream_model_name
+  const responseModel =
+    other?.admin_info?.response_model ?? other?.response_model
   const isMapped = !!(
     other?.is_model_mapped &&
-    other?.upstream_model_name &&
-    other.upstream_model_name !== ''
+    upstreamModelName &&
+    upstreamModelName !== ''
   )
 
   return {
     name: log.model_name,
     isMapped,
-    actualModel: isMapped ? other.upstream_model_name : undefined,
-    responseModel: other?.response_model,
+    actualModel: isMapped ? upstreamModelName : undefined,
+    responseModel,
+    clineUpstream: other?.admin_info?.cline_upstream,
   }
 }
 

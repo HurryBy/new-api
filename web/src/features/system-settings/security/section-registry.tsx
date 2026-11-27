@@ -93,6 +93,8 @@ const SECURITY_SECTIONS = [
             settings['redact_setting.mask_model_names'],
           'redact_setting.use_channel_upstream_names':
             settings['redact_setting.use_channel_upstream_names'],
+          'redact_setting.unify_client_model_name':
+            settings['redact_setting.unify_client_model_name'],
         }}
       />
     ),

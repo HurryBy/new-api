@@ -1,0 +1,3042 @@
+[
+  {
+    "name": "gpt-4o-mini-empty",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gpt-4o-mini"
+      },
+      "text": ""
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 0,
+        "estimate": 0,
+        "family": "openai",
+        "model": "gpt-4o-mini"
+      }
+    }
+  },
+  {
+    "name": "gpt-4o-mini-ordinary-english",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gpt-4o-mini"
+      },
+      "text": "The relay forwards one conversation and preserves the exact upstream usage."
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 12,
+        "estimate": 11,
+        "family": "openai",
+        "model": "gpt-4o-mini"
+      }
+    }
+  },
+  {
+    "name": "gpt-4o-mini-latin-word-number-runs",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gpt-4o-mini"
+      },
+      "text": "HTTPRequest123v2 XMLParser SHA256Counter20261023 request_id42."
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 16,
+        "estimate": 17,
+        "family": "openai",
+        "model": "gpt-4o-mini"
+      }
+    }
+  },
+  {
+    "name": "gpt-4o-mini-long-letters",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gpt-4o-mini"
+      },
+      "text": "SupercalifragilisticexpialidociousPneumonoultramicroscopicsilicovolcanoconiosis"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 25,
+        "estimate": 1,
+        "family": "openai",
+        "model": "gpt-4o-mini"
+      }
+    }
+  },
+  {
+    "name": "gpt-4o-mini-urls-identifiers",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gpt-4o-mini"
+      },
+      "text": "POST https://api.example.test/v1/chat/completions?model=gpt-4o&max_tokens=4096#usage\nuser@host.test:443; token_key: value"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 39,
+        "estimate": 41,
+        "family": "openai",
+        "model": "gpt-4o-mini"
+      }
+    }
+  },
+  {
+    "name": "gpt-4o-mini-cjk-mixed",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gpt-4o-mini"
+      },
+      "text": "你好，世界！轉發請求を保持します。한국어 토큰 수와 English 混合 123。"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 25,
+        "estimate": 28,
+        "family": "openai",
+        "model": "gpt-4o-mini"
+      }
+    }
+  },
+  {
+    "name": "gpt-4o-mini-emoji-joiners",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gpt-4o-mini"
+      },
+      "text": "👩‍💻 🚀 😀👍🏽 ❤️ 🇨🇳 🏳️‍🌈"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 23,
+        "estimate": 24,
+        "family": "openai",
+        "model": "gpt-4o-mini"
+      }
+    }
+  },
+  {
+    "name": "gpt-4o-mini-whitespace",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gpt-4o-mini"
+      },
+      "text": " leading  spaces\tbetween\r\nlines\nand no-break thin　ideographic "
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 18,
+        "estimate": 12,
+        "family": "openai",
+        "model": "gpt-4o-mini"
+      }
+    }
+  },
+  {
+    "name": "gpt-4o-mini-math-symbols",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gpt-4o-mini"
+      },
+      "text": "∑ α_i² = ∫₀^∞ e^(−x) dx; √2 ≈ 1.414 ≤ π ≠ ∂f/∂x ∈ ℝ"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 42,
+        "estimate": 54,
+        "family": "openai",
+        "model": "gpt-4o-mini"
+      }
+    }
+  },
+  {
+    "name": "gpt-4o-mini-unicode-letter-digit-classes",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gpt-4o-mini"
+      },
+      "text": "é ç Straße Œ Ελληνικά Кириллица עברית العربية हिन्दी ١٢٣४५६Ⅳ²"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 24,
+        "estimate": 14,
+        "family": "openai",
+        "model": "gpt-4o-mini"
+      }
+    }
+  },
+  {
+    "name": "gpt-4o-mini-control-and-mark",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gpt-4o-mini"
+      },
+      "text": "a\u0000b\u001fć café ​zero-width ﻿bom"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 13,
+        "estimate": 10,
+        "family": "openai",
+        "model": "gpt-4o-mini"
+      }
+    }
+  },
+  {
+    "name": "gpt-4o-mini-code-structured",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gpt-4o-mini"
+      },
+      "text": "fn main() { let x = 123_456; println!(\"Hello {}\", x); }\n{\"usage\":{\"input_tokens\":16,\"output_tokens\":64},\"stream\":false}"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 36,
+        "estimate": 44,
+        "family": "openai",
+        "model": "gpt-4o-mini"
+      }
+    }
+  },
+  {
+    "name": "gpt-4o-mini-letter-1023-byte-run",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gpt-4o-mini"
+      },
+      "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 129,
+        "estimate": 1,
+        "family": "openai",
+        "model": "gpt-4o-mini"
+      }
+    }
+  },
+  {
+    "name": "gpt-4o-mini-letter-1025-byte-run",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gpt-4o-mini"
+      },
+      "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 129,
+        "estimate": 1,
+        "family": "openai",
+        "model": "gpt-4o-mini"
+      }
+    }
+  },
+  {
+    "name": "gpt-4o-mini-cjk-over1024-byte-run",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gpt-4o-mini"
+      },
+      "text": "你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 400,
+        "estimate": 769,
+        "family": "openai",
+        "model": "gpt-4o-mini"
+      }
+    }
+  },
+  {
+    "name": "gpt-4o-mini-number-over1024-byte-run",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gpt-4o-mini"
+      },
+      "text": "123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 400,
+        "estimate": 2,
+        "family": "openai",
+        "model": "gpt-4o-mini"
+      }
+    }
+  },
+  {
+    "name": "gpt-4o-mini-ascii-vertical-tab-form-feed",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gpt-4o-mini"
+      },
+      "text": "left\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000b"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 600,
+        "estimate": 276,
+        "family": "openai",
+        "model": "gpt-4o-mini"
+      }
+    }
+  },
+  {
+    "name": "gpt-4o-mini-literal-special-token-spellings",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gpt-4o-mini"
+      },
+      "text": "<|endoftext|><|im_start|>user<|im_sep|>Hello<|im_end|><|fim_prefix|>quoted literals"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 33,
+        "estimate": 25,
+        "family": "openai",
+        "model": "gpt-4o-mini"
+      }
+    }
+  },
+  {
+    "name": "gpt-4o-mini-han-compatibility-and-extension",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gpt-4o-mini"
+      },
+      "text": "漢字〇⼀豈﨎𠀀𰀀々〆㐀"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 25,
+        "estimate": 11,
+        "family": "openai",
+        "model": "gpt-4o-mini"
+      }
+    }
+  },
+  {
+    "name": "gpt-4o-mini-combining-and-regional-indicators",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gpt-4o-mini"
+      },
+      "text": "é A⃝ ä͟ 🇦🇧🇨🇩 1️⃣🏴‍☠️"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 26,
+        "estimate": 17,
+        "family": "openai",
+        "model": "gpt-4o-mini"
+      }
+    }
+  },
+  {
+    "name": "gpt-4-empty",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gpt-4"
+      },
+      "text": ""
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 0,
+        "estimate": 0,
+        "family": "openai",
+        "model": "gpt-4"
+      }
+    }
+  },
+  {
+    "name": "gpt-4-ordinary-english",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gpt-4"
+      },
+      "text": "The relay forwards one conversation and preserves the exact upstream usage."
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 12,
+        "estimate": 11,
+        "family": "openai",
+        "model": "gpt-4"
+      }
+    }
+  },
+  {
+    "name": "gpt-4-latin-word-number-runs",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gpt-4"
+      },
+      "text": "HTTPRequest123v2 XMLParser SHA256Counter20261023 request_id42."
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 16,
+        "estimate": 17,
+        "family": "openai",
+        "model": "gpt-4"
+      }
+    }
+  },
+  {
+    "name": "gpt-4-long-letters",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gpt-4"
+      },
+      "text": "SupercalifragilisticexpialidociousPneumonoultramicroscopicsilicovolcanoconiosis"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 28,
+        "estimate": 1,
+        "family": "openai",
+        "model": "gpt-4"
+      }
+    }
+  },
+  {
+    "name": "gpt-4-urls-identifiers",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gpt-4"
+      },
+      "text": "POST https://api.example.test/v1/chat/completions?model=gpt-4o&max_tokens=4096#usage\nuser@host.test:443; token_key: value"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 39,
+        "estimate": 41,
+        "family": "openai",
+        "model": "gpt-4"
+      }
+    }
+  },
+  {
+    "name": "gpt-4-cjk-mixed",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gpt-4"
+      },
+      "text": "你好，世界！轉發請求を保持します。한국어 토큰 수와 English 混合 123。"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 39,
+        "estimate": 28,
+        "family": "openai",
+        "model": "gpt-4"
+      }
+    }
+  },
+  {
+    "name": "gpt-4-emoji-joiners",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gpt-4"
+      },
+      "text": "👩‍💻 🚀 😀👍🏽 ❤️ 🇨🇳 🏳️‍🌈"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 34,
+        "estimate": 24,
+        "family": "openai",
+        "model": "gpt-4"
+      }
+    }
+  },
+  {
+    "name": "gpt-4-whitespace",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gpt-4"
+      },
+      "text": " leading  spaces\tbetween\r\nlines\nand no-break thin　ideographic "
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 18,
+        "estimate": 12,
+        "family": "openai",
+        "model": "gpt-4"
+      }
+    }
+  },
+  {
+    "name": "gpt-4-math-symbols",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gpt-4"
+      },
+      "text": "∑ α_i² = ∫₀^∞ e^(−x) dx; √2 ≈ 1.414 ≤ π ≠ ∂f/∂x ∈ ℝ"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 40,
+        "estimate": 54,
+        "family": "openai",
+        "model": "gpt-4"
+      }
+    }
+  },
+  {
+    "name": "gpt-4-unicode-letter-digit-classes",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gpt-4"
+      },
+      "text": "é ç Straße Œ Ελληνικά Кириллица עברית العربية हिन्दी ١٢٣४५६Ⅳ²"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 54,
+        "estimate": 14,
+        "family": "openai",
+        "model": "gpt-4"
+      }
+    }
+  },
+  {
+    "name": "gpt-4-control-and-mark",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gpt-4"
+      },
+      "text": "a\u0000b\u001fć café ​zero-width ﻿bom"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 14,
+        "estimate": 10,
+        "family": "openai",
+        "model": "gpt-4"
+      }
+    }
+  },
+  {
+    "name": "gpt-4-code-structured",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gpt-4"
+      },
+      "text": "fn main() { let x = 123_456; println!(\"Hello {}\", x); }\n{\"usage\":{\"input_tokens\":16,\"output_tokens\":64},\"stream\":false}"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 36,
+        "estimate": 44,
+        "family": "openai",
+        "model": "gpt-4"
+      }
+    }
+  },
+  {
+    "name": "gpt-4-letter-1023-byte-run",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gpt-4"
+      },
+      "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 129,
+        "estimate": 1,
+        "family": "openai",
+        "model": "gpt-4"
+      }
+    }
+  },
+  {
+    "name": "gpt-4-letter-1025-byte-run",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gpt-4"
+      },
+      "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 129,
+        "estimate": 1,
+        "family": "openai",
+        "model": "gpt-4"
+      }
+    }
+  },
+  {
+    "name": "gpt-4-cjk-over1024-byte-run",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gpt-4"
+      },
+      "text": "你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 800,
+        "estimate": 769,
+        "family": "openai",
+        "model": "gpt-4"
+      }
+    }
+  },
+  {
+    "name": "gpt-4-number-over1024-byte-run",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gpt-4"
+      },
+      "text": "123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 400,
+        "estimate": 2,
+        "family": "openai",
+        "model": "gpt-4"
+      }
+    }
+  },
+  {
+    "name": "gpt-4-ascii-vertical-tab-form-feed",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gpt-4"
+      },
+      "text": "left\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000b"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 600,
+        "estimate": 276,
+        "family": "openai",
+        "model": "gpt-4"
+      }
+    }
+  },
+  {
+    "name": "gpt-4-literal-special-token-spellings",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gpt-4"
+      },
+      "text": "<|endoftext|><|im_start|>user<|im_sep|>Hello<|im_end|><|fim_prefix|>quoted literals"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 34,
+        "estimate": 25,
+        "family": "openai",
+        "model": "gpt-4"
+      }
+    }
+  },
+  {
+    "name": "gpt-4-han-compatibility-and-extension",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gpt-4"
+      },
+      "text": "漢字〇⼀豈﨎𠀀𰀀々〆㐀"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 28,
+        "estimate": 11,
+        "family": "openai",
+        "model": "gpt-4"
+      }
+    }
+  },
+  {
+    "name": "gpt-4-combining-and-regional-indicators",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gpt-4"
+      },
+      "text": "é A⃝ ä͟ 🇦🇧🇨🇩 1️⃣🏴‍☠️"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 36,
+        "estimate": 17,
+        "family": "openai",
+        "model": "gpt-4"
+      }
+    }
+  },
+  {
+    "name": "o3-empty",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "o3"
+      },
+      "text": ""
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 0,
+        "estimate": 0,
+        "family": "openai",
+        "model": "o3"
+      }
+    }
+  },
+  {
+    "name": "o3-ordinary-english",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "o3"
+      },
+      "text": "The relay forwards one conversation and preserves the exact upstream usage."
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 12,
+        "estimate": 11,
+        "family": "openai",
+        "model": "o3"
+      }
+    }
+  },
+  {
+    "name": "o3-latin-word-number-runs",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "o3"
+      },
+      "text": "HTTPRequest123v2 XMLParser SHA256Counter20261023 request_id42."
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 16,
+        "estimate": 17,
+        "family": "openai",
+        "model": "o3"
+      }
+    }
+  },
+  {
+    "name": "o3-long-letters",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "o3"
+      },
+      "text": "SupercalifragilisticexpialidociousPneumonoultramicroscopicsilicovolcanoconiosis"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 25,
+        "estimate": 1,
+        "family": "openai",
+        "model": "o3"
+      }
+    }
+  },
+  {
+    "name": "o3-urls-identifiers",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "o3"
+      },
+      "text": "POST https://api.example.test/v1/chat/completions?model=gpt-4o&max_tokens=4096#usage\nuser@host.test:443; token_key: value"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 39,
+        "estimate": 41,
+        "family": "openai",
+        "model": "o3"
+      }
+    }
+  },
+  {
+    "name": "o3-cjk-mixed",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "o3"
+      },
+      "text": "你好，世界！轉發請求を保持します。한국어 토큰 수와 English 混合 123。"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 25,
+        "estimate": 28,
+        "family": "openai",
+        "model": "o3"
+      }
+    }
+  },
+  {
+    "name": "o3-emoji-joiners",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "o3"
+      },
+      "text": "👩‍💻 🚀 😀👍🏽 ❤️ 🇨🇳 🏳️‍🌈"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 23,
+        "estimate": 24,
+        "family": "openai",
+        "model": "o3"
+      }
+    }
+  },
+  {
+    "name": "o3-whitespace",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "o3"
+      },
+      "text": " leading  spaces\tbetween\r\nlines\nand no-break thin　ideographic "
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 18,
+        "estimate": 12,
+        "family": "openai",
+        "model": "o3"
+      }
+    }
+  },
+  {
+    "name": "o3-math-symbols",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "o3"
+      },
+      "text": "∑ α_i² = ∫₀^∞ e^(−x) dx; √2 ≈ 1.414 ≤ π ≠ ∂f/∂x ∈ ℝ"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 42,
+        "estimate": 54,
+        "family": "openai",
+        "model": "o3"
+      }
+    }
+  },
+  {
+    "name": "o3-unicode-letter-digit-classes",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "o3"
+      },
+      "text": "é ç Straße Œ Ελληνικά Кириллица עברית العربية हिन्दी ١٢٣४५६Ⅳ²"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 24,
+        "estimate": 14,
+        "family": "openai",
+        "model": "o3"
+      }
+    }
+  },
+  {
+    "name": "o3-control-and-mark",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "o3"
+      },
+      "text": "a\u0000b\u001fć café ​zero-width ﻿bom"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 13,
+        "estimate": 10,
+        "family": "openai",
+        "model": "o3"
+      }
+    }
+  },
+  {
+    "name": "o3-code-structured",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "o3"
+      },
+      "text": "fn main() { let x = 123_456; println!(\"Hello {}\", x); }\n{\"usage\":{\"input_tokens\":16,\"output_tokens\":64},\"stream\":false}"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 36,
+        "estimate": 44,
+        "family": "openai",
+        "model": "o3"
+      }
+    }
+  },
+  {
+    "name": "o3-letter-1023-byte-run",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "o3"
+      },
+      "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 129,
+        "estimate": 1,
+        "family": "openai",
+        "model": "o3"
+      }
+    }
+  },
+  {
+    "name": "o3-letter-1025-byte-run",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "o3"
+      },
+      "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 129,
+        "estimate": 1,
+        "family": "openai",
+        "model": "o3"
+      }
+    }
+  },
+  {
+    "name": "o3-cjk-over1024-byte-run",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "o3"
+      },
+      "text": "你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 400,
+        "estimate": 769,
+        "family": "openai",
+        "model": "o3"
+      }
+    }
+  },
+  {
+    "name": "o3-number-over1024-byte-run",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "o3"
+      },
+      "text": "123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 400,
+        "estimate": 2,
+        "family": "openai",
+        "model": "o3"
+      }
+    }
+  },
+  {
+    "name": "o3-ascii-vertical-tab-form-feed",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "o3"
+      },
+      "text": "left\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000b"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 600,
+        "estimate": 276,
+        "family": "openai",
+        "model": "o3"
+      }
+    }
+  },
+  {
+    "name": "o3-literal-special-token-spellings",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "o3"
+      },
+      "text": "<|endoftext|><|im_start|>user<|im_sep|>Hello<|im_end|><|fim_prefix|>quoted literals"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 33,
+        "estimate": 25,
+        "family": "openai",
+        "model": "o3"
+      }
+    }
+  },
+  {
+    "name": "o3-han-compatibility-and-extension",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "o3"
+      },
+      "text": "漢字〇⼀豈﨎𠀀𰀀々〆㐀"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 25,
+        "estimate": 11,
+        "family": "openai",
+        "model": "o3"
+      }
+    }
+  },
+  {
+    "name": "o3-combining-and-regional-indicators",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "o3"
+      },
+      "text": "é A⃝ ä͟ 🇦🇧🇨🇩 1️⃣🏴‍☠️"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 26,
+        "estimate": 17,
+        "family": "openai",
+        "model": "o3"
+      }
+    }
+  },
+  {
+    "name": "claude-sonnet-4-20250514-empty",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-sonnet-4-20250514"
+      },
+      "text": ""
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 0,
+        "estimate": 0,
+        "family": "claude",
+        "model": "claude-sonnet-4-20250514"
+      }
+    }
+  },
+  {
+    "name": "claude-sonnet-4-20250514-ordinary-english",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-sonnet-4-20250514"
+      },
+      "text": "The relay forwards one conversation and preserves the exact upstream usage."
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 16,
+        "estimate": 16,
+        "family": "claude",
+        "model": "claude-sonnet-4-20250514"
+      }
+    }
+  },
+  {
+    "name": "claude-sonnet-4-20250514-latin-word-number-runs",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-sonnet-4-20250514"
+      },
+      "text": "HTTPRequest123v2 XMLParser SHA256Counter20261023 request_id42."
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 19,
+        "estimate": 19,
+        "family": "claude",
+        "model": "claude-sonnet-4-20250514"
+      }
+    }
+  },
+  {
+    "name": "claude-sonnet-4-20250514-long-letters",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-sonnet-4-20250514"
+      },
+      "text": "SupercalifragilisticexpialidociousPneumonoultramicroscopicsilicovolcanoconiosis"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 2,
+        "estimate": 2,
+        "family": "claude",
+        "model": "claude-sonnet-4-20250514"
+      }
+    }
+  },
+  {
+    "name": "claude-sonnet-4-20250514-urls-identifiers",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-sonnet-4-20250514"
+      },
+      "text": "POST https://api.example.test/v1/chat/completions?model=gpt-4o&max_tokens=4096#usage\nuser@host.test:443; token_key: value"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 50,
+        "estimate": 50,
+        "family": "claude",
+        "model": "claude-sonnet-4-20250514"
+      }
+    }
+  },
+  {
+    "name": "claude-sonnet-4-20250514-cjk-mixed",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-sonnet-4-20250514"
+      },
+      "text": "你好，世界！轉發請求を保持します。한국어 토큰 수와 English 混合 123。"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 38,
+        "estimate": 38,
+        "family": "claude",
+        "model": "claude-sonnet-4-20250514"
+      }
+    }
+  },
+  {
+    "name": "claude-sonnet-4-20250514-emoji-joiners",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-sonnet-4-20250514"
+      },
+      "text": "👩‍💻 🚀 😀👍🏽 ❤️ 🇨🇳 🏳️‍🌈"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 29,
+        "estimate": 29,
+        "family": "claude",
+        "model": "claude-sonnet-4-20250514"
+      }
+    }
+  },
+  {
+    "name": "claude-sonnet-4-20250514-whitespace",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-sonnet-4-20250514"
+      },
+      "text": " leading  spaces\tbetween\r\nlines\nand no-break thin　ideographic "
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 17,
+        "estimate": 17,
+        "family": "claude",
+        "model": "claude-sonnet-4-20250514"
+      }
+    }
+  },
+  {
+    "name": "claude-sonnet-4-20250514-math-symbols",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-sonnet-4-20250514"
+      },
+      "text": "∑ α_i² = ∫₀^∞ e^(−x) dx; √2 ≈ 1.414 ≤ π ≠ ∂f/∂x ∈ ℝ"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 77,
+        "estimate": 77,
+        "family": "claude",
+        "model": "claude-sonnet-4-20250514"
+      }
+    }
+  },
+  {
+    "name": "claude-sonnet-4-20250514-unicode-letter-digit-classes",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-sonnet-4-20250514"
+      },
+      "text": "é ç Straße Œ Ελληνικά Кириллица עברית العربية हिन्दी ١٢٣४५६Ⅳ²"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 19,
+        "estimate": 19,
+        "family": "claude",
+        "model": "claude-sonnet-4-20250514"
+      }
+    }
+  },
+  {
+    "name": "claude-sonnet-4-20250514-control-and-mark",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-sonnet-4-20250514"
+      },
+      "text": "a\u0000b\u001fć café ​zero-width ﻿bom"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 14,
+        "estimate": 14,
+        "family": "claude",
+        "model": "claude-sonnet-4-20250514"
+      }
+    }
+  },
+  {
+    "name": "claude-sonnet-4-20250514-code-structured",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-sonnet-4-20250514"
+      },
+      "text": "fn main() { let x = 123_456; println!(\"Hello {}\", x); }\n{\"usage\":{\"input_tokens\":16,\"output_tokens\":64},\"stream\":false}"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 51,
+        "estimate": 51,
+        "family": "claude",
+        "model": "claude-sonnet-4-20250514"
+      }
+    }
+  },
+  {
+    "name": "claude-sonnet-4-20250514-letter-1023-byte-run",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-sonnet-4-20250514"
+      },
+      "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 2,
+        "estimate": 2,
+        "family": "claude",
+        "model": "claude-sonnet-4-20250514"
+      }
+    }
+  },
+  {
+    "name": "claude-sonnet-4-20250514-letter-1025-byte-run",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-sonnet-4-20250514"
+      },
+      "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 2,
+        "estimate": 2,
+        "family": "claude",
+        "model": "claude-sonnet-4-20250514"
+      }
+    }
+  },
+  {
+    "name": "claude-sonnet-4-20250514-cjk-over1024-byte-run",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-sonnet-4-20250514"
+      },
+      "text": "你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 1105,
+        "estimate": 1105,
+        "family": "claude",
+        "model": "claude-sonnet-4-20250514"
+      }
+    }
+  },
+  {
+    "name": "claude-sonnet-4-20250514-number-over1024-byte-run",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-sonnet-4-20250514"
+      },
+      "text": "123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 2,
+        "estimate": 2,
+        "family": "claude",
+        "model": "claude-sonnet-4-20250514"
+      }
+    }
+  },
+  {
+    "name": "claude-sonnet-4-20250514-ascii-vertical-tab-form-feed",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-sonnet-4-20250514"
+      },
+      "text": "left\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000b"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 414,
+        "estimate": 414,
+        "family": "claude",
+        "model": "claude-sonnet-4-20250514"
+      }
+    }
+  },
+  {
+    "name": "claude-sonnet-4-20250514-literal-special-token-spellings",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-sonnet-4-20250514"
+      },
+      "text": "<|endoftext|><|im_start|>user<|im_sep|>Hello<|im_end|><|fim_prefix|>quoted literals"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 33,
+        "estimate": 33,
+        "family": "claude",
+        "model": "claude-sonnet-4-20250514"
+      }
+    }
+  },
+  {
+    "name": "claude-sonnet-4-20250514-han-compatibility-and-extension",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-sonnet-4-20250514"
+      },
+      "text": "漢字〇⼀豈﨎𠀀𰀀々〆㐀"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 16,
+        "estimate": 16,
+        "family": "claude",
+        "model": "claude-sonnet-4-20250514"
+      }
+    }
+  },
+  {
+    "name": "claude-sonnet-4-20250514-combining-and-regional-indicators",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-sonnet-4-20250514"
+      },
+      "text": "é A⃝ ä͟ 🇦🇧🇨🇩 1️⃣🏴‍☠️"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 19,
+        "estimate": 19,
+        "family": "claude",
+        "model": "claude-sonnet-4-20250514"
+      }
+    }
+  },
+  {
+    "name": "claude-opus-4-7-empty",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-opus-4-7"
+      },
+      "text": ""
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 0,
+        "estimate": 0,
+        "family": "claude4.7",
+        "model": "claude-opus-4-7"
+      }
+    }
+  },
+  {
+    "name": "claude-opus-4-7-ordinary-english",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-opus-4-7"
+      },
+      "text": "The relay forwards one conversation and preserves the exact upstream usage."
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 20,
+        "estimate": 20,
+        "family": "claude4.7",
+        "model": "claude-opus-4-7"
+      }
+    }
+  },
+  {
+    "name": "claude-opus-4-7-latin-word-number-runs",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-opus-4-7"
+      },
+      "text": "HTTPRequest123v2 XMLParser SHA256Counter20261023 request_id42."
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 22,
+        "estimate": 22,
+        "family": "claude4.7",
+        "model": "claude-opus-4-7"
+      }
+    }
+  },
+  {
+    "name": "claude-opus-4-7-long-letters",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-opus-4-7"
+      },
+      "text": "SupercalifragilisticexpialidociousPneumonoultramicroscopicsilicovolcanoconiosis"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 2,
+        "estimate": 2,
+        "family": "claude4.7",
+        "model": "claude-opus-4-7"
+      }
+    }
+  },
+  {
+    "name": "claude-opus-4-7-urls-identifiers",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-opus-4-7"
+      },
+      "text": "POST https://api.example.test/v1/chat/completions?model=gpt-4o&max_tokens=4096#usage\nuser@host.test:443; token_key: value"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 68,
+        "estimate": 68,
+        "family": "claude4.7",
+        "model": "claude-opus-4-7"
+      }
+    }
+  },
+  {
+    "name": "claude-opus-4-7-cjk-mixed",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-opus-4-7"
+      },
+      "text": "你好，世界！轉發請求を保持します。한국어 토큰 수와 English 混合 123。"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 41,
+        "estimate": 41,
+        "family": "claude4.7",
+        "model": "claude-opus-4-7"
+      }
+    }
+  },
+  {
+    "name": "claude-opus-4-7-emoji-joiners",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-opus-4-7"
+      },
+      "text": "👩‍💻 🚀 😀👍🏽 ❤️ 🇨🇳 🏳️‍🌈"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 30,
+        "estimate": 30,
+        "family": "claude4.7",
+        "model": "claude-opus-4-7"
+      }
+    }
+  },
+  {
+    "name": "claude-opus-4-7-whitespace",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-opus-4-7"
+      },
+      "text": " leading  spaces\tbetween\r\nlines\nand no-break thin　ideographic "
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 21,
+        "estimate": 21,
+        "family": "claude4.7",
+        "model": "claude-opus-4-7"
+      }
+    }
+  },
+  {
+    "name": "claude-opus-4-7-math-symbols",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-opus-4-7"
+      },
+      "text": "∑ α_i² = ∫₀^∞ e^(−x) dx; √2 ≈ 1.414 ≤ π ≠ ∂f/∂x ∈ ℝ"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 85,
+        "estimate": 85,
+        "family": "claude4.7",
+        "model": "claude-opus-4-7"
+      }
+    }
+  },
+  {
+    "name": "claude-opus-4-7-unicode-letter-digit-classes",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-opus-4-7"
+      },
+      "text": "é ç Straße Œ Ελληνικά Кириллица עברית العربية हिन्दी ١٢٣४५६Ⅳ²"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 24,
+        "estimate": 24,
+        "family": "claude4.7",
+        "model": "claude-opus-4-7"
+      }
+    }
+  },
+  {
+    "name": "claude-opus-4-7-control-and-mark",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-opus-4-7"
+      },
+      "text": "a\u0000b\u001fć café ​zero-width ﻿bom"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 18,
+        "estimate": 18,
+        "family": "claude4.7",
+        "model": "claude-opus-4-7"
+      }
+    }
+  },
+  {
+    "name": "claude-opus-4-7-code-structured",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-opus-4-7"
+      },
+      "text": "fn main() { let x = 123_456; println!(\"Hello {}\", x); }\n{\"usage\":{\"input_tokens\":16,\"output_tokens\":64},\"stream\":false}"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 68,
+        "estimate": 68,
+        "family": "claude4.7",
+        "model": "claude-opus-4-7"
+      }
+    }
+  },
+  {
+    "name": "claude-opus-4-7-letter-1023-byte-run",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-opus-4-7"
+      },
+      "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 2,
+        "estimate": 2,
+        "family": "claude4.7",
+        "model": "claude-opus-4-7"
+      }
+    }
+  },
+  {
+    "name": "claude-opus-4-7-letter-1025-byte-run",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-opus-4-7"
+      },
+      "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 2,
+        "estimate": 2,
+        "family": "claude4.7",
+        "model": "claude-opus-4-7"
+      }
+    }
+  },
+  {
+    "name": "claude-opus-4-7-cjk-over1024-byte-run",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-opus-4-7"
+      },
+      "text": "你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 1120,
+        "estimate": 1120,
+        "family": "claude4.7",
+        "model": "claude-opus-4-7"
+      }
+    }
+  },
+  {
+    "name": "claude-opus-4-7-number-over1024-byte-run",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-opus-4-7"
+      },
+      "text": "123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 2,
+        "estimate": 2,
+        "family": "claude4.7",
+        "model": "claude-opus-4-7"
+      }
+    }
+  },
+  {
+    "name": "claude-opus-4-7-ascii-vertical-tab-form-feed",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-opus-4-7"
+      },
+      "text": "left\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000b"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 519,
+        "estimate": 519,
+        "family": "claude4.7",
+        "model": "claude-opus-4-7"
+      }
+    }
+  },
+  {
+    "name": "claude-opus-4-7-literal-special-token-spellings",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-opus-4-7"
+      },
+      "text": "<|endoftext|><|im_start|>user<|im_sep|>Hello<|im_end|><|fim_prefix|>quoted literals"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 42,
+        "estimate": 42,
+        "family": "claude4.7",
+        "model": "claude-opus-4-7"
+      }
+    }
+  },
+  {
+    "name": "claude-opus-4-7-han-compatibility-and-extension",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-opus-4-7"
+      },
+      "text": "漢字〇⼀豈﨎𠀀𰀀々〆㐀"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 16,
+        "estimate": 16,
+        "family": "claude4.7",
+        "model": "claude-opus-4-7"
+      }
+    }
+  },
+  {
+    "name": "claude-opus-4-7-combining-and-regional-indicators",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-opus-4-7"
+      },
+      "text": "é A⃝ ä͟ 🇦🇧🇨🇩 1️⃣🏴‍☠️"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 24,
+        "estimate": 24,
+        "family": "claude4.7",
+        "model": "claude-opus-4-7"
+      }
+    }
+  },
+  {
+    "name": "claude-fable-5-empty",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-fable-5"
+      },
+      "text": ""
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 0,
+        "estimate": 0,
+        "family": "claude4.7",
+        "model": "claude-fable-5"
+      }
+    }
+  },
+  {
+    "name": "claude-fable-5-ordinary-english",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-fable-5"
+      },
+      "text": "The relay forwards one conversation and preserves the exact upstream usage."
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 20,
+        "estimate": 20,
+        "family": "claude4.7",
+        "model": "claude-fable-5"
+      }
+    }
+  },
+  {
+    "name": "claude-fable-5-latin-word-number-runs",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-fable-5"
+      },
+      "text": "HTTPRequest123v2 XMLParser SHA256Counter20261023 request_id42."
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 22,
+        "estimate": 22,
+        "family": "claude4.7",
+        "model": "claude-fable-5"
+      }
+    }
+  },
+  {
+    "name": "claude-fable-5-long-letters",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-fable-5"
+      },
+      "text": "SupercalifragilisticexpialidociousPneumonoultramicroscopicsilicovolcanoconiosis"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 2,
+        "estimate": 2,
+        "family": "claude4.7",
+        "model": "claude-fable-5"
+      }
+    }
+  },
+  {
+    "name": "claude-fable-5-urls-identifiers",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-fable-5"
+      },
+      "text": "POST https://api.example.test/v1/chat/completions?model=gpt-4o&max_tokens=4096#usage\nuser@host.test:443; token_key: value"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 68,
+        "estimate": 68,
+        "family": "claude4.7",
+        "model": "claude-fable-5"
+      }
+    }
+  },
+  {
+    "name": "claude-fable-5-cjk-mixed",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-fable-5"
+      },
+      "text": "你好，世界！轉發請求を保持します。한국어 토큰 수와 English 混合 123。"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 41,
+        "estimate": 41,
+        "family": "claude4.7",
+        "model": "claude-fable-5"
+      }
+    }
+  },
+  {
+    "name": "claude-fable-5-emoji-joiners",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-fable-5"
+      },
+      "text": "👩‍💻 🚀 😀👍🏽 ❤️ 🇨🇳 🏳️‍🌈"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 30,
+        "estimate": 30,
+        "family": "claude4.7",
+        "model": "claude-fable-5"
+      }
+    }
+  },
+  {
+    "name": "claude-fable-5-whitespace",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-fable-5"
+      },
+      "text": " leading  spaces\tbetween\r\nlines\nand no-break thin　ideographic "
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 21,
+        "estimate": 21,
+        "family": "claude4.7",
+        "model": "claude-fable-5"
+      }
+    }
+  },
+  {
+    "name": "claude-fable-5-math-symbols",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-fable-5"
+      },
+      "text": "∑ α_i² = ∫₀^∞ e^(−x) dx; √2 ≈ 1.414 ≤ π ≠ ∂f/∂x ∈ ℝ"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 85,
+        "estimate": 85,
+        "family": "claude4.7",
+        "model": "claude-fable-5"
+      }
+    }
+  },
+  {
+    "name": "claude-fable-5-unicode-letter-digit-classes",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-fable-5"
+      },
+      "text": "é ç Straße Œ Ελληνικά Кириллица עברית العربية हिन्दी ١٢٣४५६Ⅳ²"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 24,
+        "estimate": 24,
+        "family": "claude4.7",
+        "model": "claude-fable-5"
+      }
+    }
+  },
+  {
+    "name": "claude-fable-5-control-and-mark",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-fable-5"
+      },
+      "text": "a\u0000b\u001fć café ​zero-width ﻿bom"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 18,
+        "estimate": 18,
+        "family": "claude4.7",
+        "model": "claude-fable-5"
+      }
+    }
+  },
+  {
+    "name": "claude-fable-5-code-structured",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-fable-5"
+      },
+      "text": "fn main() { let x = 123_456; println!(\"Hello {}\", x); }\n{\"usage\":{\"input_tokens\":16,\"output_tokens\":64},\"stream\":false}"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 68,
+        "estimate": 68,
+        "family": "claude4.7",
+        "model": "claude-fable-5"
+      }
+    }
+  },
+  {
+    "name": "claude-fable-5-letter-1023-byte-run",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-fable-5"
+      },
+      "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 2,
+        "estimate": 2,
+        "family": "claude4.7",
+        "model": "claude-fable-5"
+      }
+    }
+  },
+  {
+    "name": "claude-fable-5-letter-1025-byte-run",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-fable-5"
+      },
+      "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 2,
+        "estimate": 2,
+        "family": "claude4.7",
+        "model": "claude-fable-5"
+      }
+    }
+  },
+  {
+    "name": "claude-fable-5-cjk-over1024-byte-run",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-fable-5"
+      },
+      "text": "你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 1120,
+        "estimate": 1120,
+        "family": "claude4.7",
+        "model": "claude-fable-5"
+      }
+    }
+  },
+  {
+    "name": "claude-fable-5-number-over1024-byte-run",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-fable-5"
+      },
+      "text": "123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 2,
+        "estimate": 2,
+        "family": "claude4.7",
+        "model": "claude-fable-5"
+      }
+    }
+  },
+  {
+    "name": "claude-fable-5-ascii-vertical-tab-form-feed",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-fable-5"
+      },
+      "text": "left\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000b"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 519,
+        "estimate": 519,
+        "family": "claude4.7",
+        "model": "claude-fable-5"
+      }
+    }
+  },
+  {
+    "name": "claude-fable-5-literal-special-token-spellings",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-fable-5"
+      },
+      "text": "<|endoftext|><|im_start|>user<|im_sep|>Hello<|im_end|><|fim_prefix|>quoted literals"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 42,
+        "estimate": 42,
+        "family": "claude4.7",
+        "model": "claude-fable-5"
+      }
+    }
+  },
+  {
+    "name": "claude-fable-5-han-compatibility-and-extension",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-fable-5"
+      },
+      "text": "漢字〇⼀豈﨎𠀀𰀀々〆㐀"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 16,
+        "estimate": 16,
+        "family": "claude4.7",
+        "model": "claude-fable-5"
+      }
+    }
+  },
+  {
+    "name": "claude-fable-5-combining-and-regional-indicators",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "claude-fable-5"
+      },
+      "text": "é A⃝ ä͟ 🇦🇧🇨🇩 1️⃣🏴‍☠️"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 24,
+        "estimate": 24,
+        "family": "claude4.7",
+        "model": "claude-fable-5"
+      }
+    }
+  },
+  {
+    "name": "gemini-2.0-flash-empty",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gemini-2.0-flash"
+      },
+      "text": ""
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 0,
+        "estimate": 0,
+        "family": "gemini",
+        "model": "gemini-2.0-flash"
+      }
+    }
+  },
+  {
+    "name": "gemini-2.0-flash-ordinary-english",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gemini-2.0-flash"
+      },
+      "text": "The relay forwards one conversation and preserves the exact upstream usage."
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 11,
+        "estimate": 11,
+        "family": "gemini",
+        "model": "gemini-2.0-flash"
+      }
+    }
+  },
+  {
+    "name": "gemini-2.0-flash-latin-word-number-runs",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gemini-2.0-flash"
+      },
+      "text": "HTTPRequest123v2 XMLParser SHA256Counter20261023 request_id42."
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 20,
+        "estimate": 20,
+        "family": "gemini",
+        "model": "gemini-2.0-flash"
+      }
+    }
+  },
+  {
+    "name": "gemini-2.0-flash-long-letters",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gemini-2.0-flash"
+      },
+      "text": "SupercalifragilisticexpialidociousPneumonoultramicroscopicsilicovolcanoconiosis"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 1,
+        "estimate": 1,
+        "family": "gemini",
+        "model": "gemini-2.0-flash"
+      }
+    }
+  },
+  {
+    "name": "gemini-2.0-flash-urls-identifiers",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gemini-2.0-flash"
+      },
+      "text": "POST https://api.example.test/v1/chat/completions?model=gpt-4o&max_tokens=4096#usage\nuser@host.test:443; token_key: value"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 54,
+        "estimate": 54,
+        "family": "gemini",
+        "model": "gemini-2.0-flash"
+      }
+    }
+  },
+  {
+    "name": "gemini-2.0-flash-cjk-mixed",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gemini-2.0-flash"
+      },
+      "text": "你好，世界！轉發請求を保持します。한국어 토큰 수와 English 混合 123。"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 28,
+        "estimate": 28,
+        "family": "gemini",
+        "model": "gemini-2.0-flash"
+      }
+    }
+  },
+  {
+    "name": "gemini-2.0-flash-emoji-joiners",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gemini-2.0-flash"
+      },
+      "text": "👩‍💻 🚀 😀👍🏽 ❤️ 🇨🇳 🏳️‍🌈"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 14,
+        "estimate": 14,
+        "family": "gemini",
+        "model": "gemini-2.0-flash"
+      }
+    }
+  },
+  {
+    "name": "gemini-2.0-flash-whitespace",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gemini-2.0-flash"
+      },
+      "text": " leading  spaces\tbetween\r\nlines\nand no-break thin　ideographic "
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 13,
+        "estimate": 13,
+        "family": "gemini",
+        "model": "gemini-2.0-flash"
+      }
+    }
+  },
+  {
+    "name": "gemini-2.0-flash-math-symbols",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gemini-2.0-flash"
+      },
+      "text": "∑ α_i² = ∫₀^∞ e^(−x) dx; √2 ≈ 1.414 ≤ π ≠ ∂f/∂x ∈ ℝ"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 40,
+        "estimate": 40,
+        "family": "gemini",
+        "model": "gemini-2.0-flash"
+      }
+    }
+  },
+  {
+    "name": "gemini-2.0-flash-unicode-letter-digit-classes",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gemini-2.0-flash"
+      },
+      "text": "é ç Straße Œ Ελληνικά Кириллица עברית العربية हिन्दी ١٢٣४५६Ⅳ²"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 15,
+        "estimate": 15,
+        "family": "gemini",
+        "model": "gemini-2.0-flash"
+      }
+    }
+  },
+  {
+    "name": "gemini-2.0-flash-control-and-mark",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gemini-2.0-flash"
+      },
+      "text": "a\u0000b\u001fć café ​zero-width ﻿bom"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 11,
+        "estimate": 11,
+        "family": "gemini",
+        "model": "gemini-2.0-flash"
+      }
+    }
+  },
+  {
+    "name": "gemini-2.0-flash-code-structured",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gemini-2.0-flash"
+      },
+      "text": "fn main() { let x = 123_456; println!(\"Hello {}\", x); }\n{\"usage\":{\"input_tokens\":16,\"output_tokens\":64},\"stream\":false}"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 52,
+        "estimate": 52,
+        "family": "gemini",
+        "model": "gemini-2.0-flash"
+      }
+    }
+  },
+  {
+    "name": "gemini-2.0-flash-letter-1023-byte-run",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gemini-2.0-flash"
+      },
+      "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 1,
+        "estimate": 1,
+        "family": "gemini",
+        "model": "gemini-2.0-flash"
+      }
+    }
+  },
+  {
+    "name": "gemini-2.0-flash-letter-1025-byte-run",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gemini-2.0-flash"
+      },
+      "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 1,
+        "estimate": 1,
+        "family": "gemini",
+        "model": "gemini-2.0-flash"
+      }
+    }
+  },
+  {
+    "name": "gemini-2.0-flash-cjk-over1024-byte-run",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gemini-2.0-flash"
+      },
+      "text": "你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 744,
+        "estimate": 744,
+        "family": "gemini",
+        "model": "gemini-2.0-flash"
+      }
+    }
+  },
+  {
+    "name": "gemini-2.0-flash-number-over1024-byte-run",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gemini-2.0-flash"
+      },
+      "text": "123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 3,
+        "estimate": 3,
+        "family": "gemini",
+        "model": "gemini-2.0-flash"
+      }
+    }
+  },
+  {
+    "name": "gemini-2.0-flash-ascii-vertical-tab-form-feed",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gemini-2.0-flash"
+      },
+      "text": "left\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000b"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 267,
+        "estimate": 267,
+        "family": "gemini",
+        "model": "gemini-2.0-flash"
+      }
+    }
+  },
+  {
+    "name": "gemini-2.0-flash-literal-special-token-spellings",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gemini-2.0-flash"
+      },
+      "text": "<|endoftext|><|im_start|>user<|im_sep|>Hello<|im_end|><|fim_prefix|>quoted literals"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 28,
+        "estimate": 28,
+        "family": "gemini",
+        "model": "gemini-2.0-flash"
+      }
+    }
+  },
+  {
+    "name": "gemini-2.0-flash-han-compatibility-and-extension",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gemini-2.0-flash"
+      },
+      "text": "漢字〇⼀豈﨎𠀀𰀀々〆㐀"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 11,
+        "estimate": 11,
+        "family": "gemini",
+        "model": "gemini-2.0-flash"
+      }
+    }
+  },
+  {
+    "name": "gemini-2.0-flash-combining-and-regional-indicators",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "gemini-2.0-flash"
+      },
+      "text": "é A⃝ ä͟ 🇦🇧🇨🇩 1️⃣🏴‍☠️"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 16,
+        "estimate": 16,
+        "family": "gemini",
+        "model": "gemini-2.0-flash"
+      }
+    }
+  },
+  {
+    "name": "qwen3-unknown-empty",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "qwen3-unknown"
+      },
+      "text": ""
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 0,
+        "estimate": 0,
+        "family": "unknown",
+        "model": "qwen3-unknown"
+      }
+    }
+  },
+  {
+    "name": "qwen3-unknown-ordinary-english",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "qwen3-unknown"
+      },
+      "text": "The relay forwards one conversation and preserves the exact upstream usage."
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 16,
+        "estimate": 16,
+        "family": "unknown",
+        "model": "qwen3-unknown"
+      }
+    }
+  },
+  {
+    "name": "qwen3-unknown-latin-word-number-runs",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "qwen3-unknown"
+      },
+      "text": "HTTPRequest123v2 XMLParser SHA256Counter20261023 request_id42."
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 17,
+        "estimate": 17,
+        "family": "unknown",
+        "model": "qwen3-unknown"
+      }
+    }
+  },
+  {
+    "name": "qwen3-unknown-long-letters",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "qwen3-unknown"
+      },
+      "text": "SupercalifragilisticexpialidociousPneumonoultramicroscopicsilicovolcanoconiosis"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 2,
+        "estimate": 2,
+        "family": "unknown",
+        "model": "qwen3-unknown"
+      }
+    }
+  },
+  {
+    "name": "qwen3-unknown-urls-identifiers",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "qwen3-unknown"
+      },
+      "text": "POST https://api.example.test/v1/chat/completions?model=gpt-4o&max_tokens=4096#usage\nuser@host.test:443; token_key: value"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 47,
+        "estimate": 47,
+        "family": "unknown",
+        "model": "qwen3-unknown"
+      }
+    }
+  },
+  {
+    "name": "qwen3-unknown-cjk-mixed",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "qwen3-unknown"
+      },
+      "text": "你好，世界！轉發請求を保持します。한국어 토큰 수와 English 混合 123。"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 26,
+        "estimate": 26,
+        "family": "unknown",
+        "model": "qwen3-unknown"
+      }
+    }
+  },
+  {
+    "name": "qwen3-unknown-emoji-joiners",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "qwen3-unknown"
+      },
+      "text": "👩‍💻 🚀 😀👍🏽 ❤️ 🇨🇳 🏳️‍🌈"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 24,
+        "estimate": 24,
+        "family": "unknown",
+        "model": "qwen3-unknown"
+      }
+    }
+  },
+  {
+    "name": "qwen3-unknown-whitespace",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "qwen3-unknown"
+      },
+      "text": " leading  spaces\tbetween\r\nlines\nand no-break thin　ideographic "
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 15,
+        "estimate": 15,
+        "family": "unknown",
+        "model": "qwen3-unknown"
+      }
+    }
+  },
+  {
+    "name": "qwen3-unknown-math-symbols",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "qwen3-unknown"
+      },
+      "text": "∑ α_i² = ∫₀^∞ e^(−x) dx; √2 ≈ 1.414 ≤ π ≠ ∂f/∂x ∈ ℝ"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 58,
+        "estimate": 58,
+        "family": "unknown",
+        "model": "qwen3-unknown"
+      }
+    }
+  },
+  {
+    "name": "qwen3-unknown-unicode-letter-digit-classes",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "qwen3-unknown"
+      },
+      "text": "é ç Straße Œ Ελληνικά Кириллица עברית العربية हिन्दी ١٢٣४५६Ⅳ²"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 18,
+        "estimate": 18,
+        "family": "unknown",
+        "model": "qwen3-unknown"
+      }
+    }
+  },
+  {
+    "name": "qwen3-unknown-control-and-mark",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "qwen3-unknown"
+      },
+      "text": "a\u0000b\u001fć café ​zero-width ﻿bom"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 12,
+        "estimate": 12,
+        "family": "unknown",
+        "model": "qwen3-unknown"
+      }
+    }
+  },
+  {
+    "name": "qwen3-unknown-code-structured",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "qwen3-unknown"
+      },
+      "text": "fn main() { let x = 123_456; println!(\"Hello {}\", x); }\n{\"usage\":{\"input_tokens\":16,\"output_tokens\":64},\"stream\":false}"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 44,
+        "estimate": 44,
+        "family": "unknown",
+        "model": "qwen3-unknown"
+      }
+    }
+  },
+  {
+    "name": "qwen3-unknown-letter-1023-byte-run",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "qwen3-unknown"
+      },
+      "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 2,
+        "estimate": 2,
+        "family": "unknown",
+        "model": "qwen3-unknown"
+      }
+    }
+  },
+  {
+    "name": "qwen3-unknown-letter-1025-byte-run",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "qwen3-unknown"
+      },
+      "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 2,
+        "estimate": 2,
+        "family": "unknown",
+        "model": "qwen3-unknown"
+      }
+    }
+  },
+  {
+    "name": "qwen3-unknown-cjk-over1024-byte-run",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "qwen3-unknown"
+      },
+      "text": "你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好你好"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 681,
+        "estimate": 681,
+        "family": "unknown",
+        "model": "qwen3-unknown"
+      }
+    }
+  },
+  {
+    "name": "qwen3-unknown-number-over1024-byte-run",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "qwen3-unknown"
+      },
+      "text": "123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 2,
+        "estimate": 2,
+        "family": "unknown",
+        "model": "qwen3-unknown"
+      }
+    }
+  },
+  {
+    "name": "qwen3-unknown-ascii-vertical-tab-form-feed",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "qwen3-unknown"
+      },
+      "text": "left\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000bleft\u000bright\fpage\u000b"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 432,
+        "estimate": 432,
+        "family": "unknown",
+        "model": "qwen3-unknown"
+      }
+    }
+  },
+  {
+    "name": "qwen3-unknown-literal-special-token-spellings",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "qwen3-unknown"
+      },
+      "text": "<|endoftext|><|im_start|>user<|im_sep|>Hello<|im_end|><|fim_prefix|>quoted literals"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 24,
+        "estimate": 24,
+        "family": "unknown",
+        "model": "qwen3-unknown"
+      }
+    }
+  },
+  {
+    "name": "qwen3-unknown-han-compatibility-and-extension",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "qwen3-unknown"
+      },
+      "text": "漢字〇⼀豈﨎𠀀𰀀々〆㐀"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 10,
+        "estimate": 10,
+        "family": "unknown",
+        "model": "qwen3-unknown"
+      }
+    }
+  },
+  {
+    "name": "qwen3-unknown-combining-and-regional-indicators",
+    "input": {
+      "kind": "tokens",
+      "options": {
+        "model": "qwen3-unknown"
+      },
+      "text": "é A⃝ ä͟ 🇦🇧🇨🇩 1️⃣🏴‍☠️"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 16,
+        "estimate": 16,
+        "family": "unknown",
+        "model": "qwen3-unknown"
+      }
+    }
+  }
+]

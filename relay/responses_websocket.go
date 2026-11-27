@@ -27,6 +27,7 @@ import (
 	"github.com/QuantumNous/new-api/relaykit/dto"
 	"github.com/QuantumNous/new-api/relaykit/types"
 	"github.com/QuantumNous/new-api/service"
+	"github.com/QuantumNous/new-api/setting/redact_setting"
 
 	"github.com/MoeForge/moego/ojson"
 	"github.com/gin-gonic/gin"
@@ -723,6 +724,13 @@ func (s *responsesWSSession) writeClient(kind int, message []byte) error {
 	defer s.clientWriteMu.Unlock()
 	if err := s.client.SetWriteDeadline(s.clientWriteBudget.Deadline(time.Now(), len(message))); err != nil {
 		return err
+	}
+	// Every event on the connection answers the model the connection is locked
+	// to, so the client never sees the upstream's own declaration.
+	if kind == websocket.TextMessage && s.lockedModel != "" && redact_setting.UnifyClientModelNames() {
+		if rewritten, changed := relaycommon.ClientModelJSON(s.lockedModel, string(message)); changed {
+			message = []byte(rewritten)
+		}
 	}
 	return s.client.WriteMessage(kind, message)
 }

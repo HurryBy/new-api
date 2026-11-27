@@ -53,6 +53,7 @@ const redactSchema = z.object({
     mask_error_messages: z.boolean(),
     mask_model_names: z.boolean(),
     use_channel_upstream_names: z.boolean(),
+    unify_client_model_name: z.boolean(),
   }),
 })
 
@@ -66,6 +67,7 @@ type FlatRedactDefaults = {
   'redact_setting.mask_error_messages': boolean
   'redact_setting.mask_model_names': boolean
   'redact_setting.use_channel_upstream_names': boolean
+  'redact_setting.unify_client_model_name': boolean
 }
 
 type RedactSectionProps = {
@@ -91,6 +93,7 @@ const buildFormDefaults = (
     mask_model_names: defaults['redact_setting.mask_model_names'],
     use_channel_upstream_names:
       defaults['redact_setting.use_channel_upstream_names'],
+    unify_client_model_name: defaults['redact_setting.unify_client_model_name'],
   },
 })
 
@@ -106,6 +109,8 @@ const normalizeDefaults = (
     defaults['redact_setting.mask_model_names'],
   'redact_setting.use_channel_upstream_names':
     defaults['redact_setting.use_channel_upstream_names'],
+  'redact_setting.unify_client_model_name':
+    defaults['redact_setting.unify_client_model_name'],
 })
 
 const normalizeFormValues = (values: RedactFormValues): FlatRedactDefaults => ({
@@ -117,6 +122,8 @@ const normalizeFormValues = (values: RedactFormValues): FlatRedactDefaults => ({
   'redact_setting.mask_model_names': values.redact_setting.mask_model_names,
   'redact_setting.use_channel_upstream_names':
     values.redact_setting.use_channel_upstream_names,
+  'redact_setting.unify_client_model_name':
+    values.redact_setting.unify_client_model_name,
 })
 
 const isEqual = (a: unknown, b: unknown) => {
@@ -285,6 +292,31 @@ export function RedactSection({ defaultValues }: RedactSectionProps) {
                     checked={field.value}
                     onCheckedChange={field.onChange}
                     disabled={!enabled}
+                  />
+                </FormControl>
+              </SettingsSwitchItem>
+            )}
+          />
+
+          <FormField
+            control={form.control}
+            name='redact_setting.unify_client_model_name'
+            render={({ field }) => (
+              <SettingsSwitchItem>
+                <SettingsSwitchContent>
+                  <FormLabel>
+                    {t('Keep the requested model name in responses')}
+                  </FormLabel>
+                  <FormDescription>
+                    {t(
+                      'Rewrite every model name a response declares to the model the client requested, so channel mappings and provider-specific upstream names never reach the client. This switch applies even when keyword redaction is off.'
+                    )}
+                  </FormDescription>
+                </SettingsSwitchContent>
+                <FormControl>
+                  <Switch
+                    checked={field.value}
+                    onCheckedChange={field.onChange}
                   />
                 </FormControl>
               </SettingsSwitchItem>

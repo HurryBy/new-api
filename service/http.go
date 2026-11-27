@@ -9,6 +9,7 @@ import (
 
 	"github.com/QuantumNous/new-api/common"
 	"github.com/QuantumNous/new-api/logger"
+	relaycommon "github.com/QuantumNous/new-api/relay/common"
 
 	"github.com/gin-gonic/gin"
 )
@@ -41,9 +42,21 @@ func ShouldCopyUpstreamHeader(c *gin.Context, k string, v []string) bool {
 	return true
 }
 
+// IOCopyBytesGracefully writes one upstream response body to the client. The
+// model names in the body are rewritten to the requested model first, so a
+// channel mapping or a provider alias never reaches the client; see
+// relaycommon.ClientModelJSON.
 func IOCopyBytesGracefully(c *gin.Context, src *http.Response, data []byte) {
 	if c.Writer == nil {
 		return
+	}
+
+	// Image and audio bodies run to megabytes. Scan the bytes before paying for a
+	// string copy, and skip every body that declares no model.
+	if bytes.Contains(data, []byte(`"model`)) {
+		if rewritten, changed := relaycommon.ClientModelJSON(relaycommon.RequestedClientModel(c), string(data)); changed {
+			data = []byte(rewritten)
+		}
 	}
 
 	body := io.NopCloser(bytes.NewBuffer(data))

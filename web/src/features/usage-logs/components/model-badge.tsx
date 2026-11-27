@@ -31,7 +31,11 @@ import { getLobeIcon } from '@/lib/lobe-icon'
 import { resolveModelProvider } from '@/lib/model-provider'
 import { cn } from '@/lib/utils'
 
-import { isResponseModelMismatch } from '../lib/response-model'
+import {
+  isGatewayVirtualModel,
+  isResponseModelMismatch,
+  type ClineUpstreamObservation,
+} from '../lib/response-model'
 import type { LogOtherData } from '../types'
 import { DetailRow } from './dialogs/log-detail-layout'
 
@@ -39,6 +43,7 @@ interface ModelBadgeProps {
   modelName: string
   actualModel?: string
   responseModel?: LogOtherData['response_model']
+  clineUpstream?: ClineUpstreamObservation
   className?: string
   wrapText?: boolean
   onInspect?: () => void
@@ -92,7 +97,10 @@ function ModelBadgeContent(props: ModelBadgeProps & { copyable: boolean }) {
 
 export function ModelBadge(props: ModelBadgeProps) {
   const { t } = useTranslation()
-  const mismatch = isResponseModelMismatch(props.responseModel)
+  const mismatch = isResponseModelMismatch(
+    props.responseModel,
+    props.clineUpstream
+  )
   const responseModelLabel =
     mismatch && props.responseModel
       ? t('Response model: {{model}}', {
@@ -178,7 +186,10 @@ export function ModelBadge(props: ModelBadgeProps) {
       </PopoverTrigger>
       <PopoverContent className='w-96 max-w-[calc(100vw-2rem)]'>
         {props.responseModel ? (
-          <ResponseModelDetails observation={props.responseModel} />
+          <ResponseModelDetails
+            observation={props.responseModel}
+            clineUpstream={props.clineUpstream}
+          />
         ) : (
           <div className='space-y-2'>
             <div className='flex items-start justify-between gap-3'>
@@ -206,9 +217,16 @@ export function ModelBadge(props: ModelBadgeProps) {
 
 export function ResponseModelDetails(props: {
   observation: NonNullable<LogOtherData['response_model']>
+  clineUpstream?: ClineUpstreamObservation
 }) {
   const { t } = useTranslation()
-  const mismatch = isResponseModelMismatch(props.observation)
+  const mismatch = isResponseModelMismatch(
+    props.observation,
+    props.clineUpstream
+  )
+  const gatewayVirtualModel = isGatewayVirtualModel(
+    props.observation.returned_model
+  )
 
   return (
     <div className='min-w-0 space-y-2'>
@@ -258,10 +276,24 @@ export function ResponseModelDetails(props: {
           mono
         />
       ))}
+      {gatewayVirtualModel && (
+        <p className='text-muted-foreground text-xs'>
+          {t(
+            'This is the gateway virtual model ID. It stays the same whichever upstream serves the request, so it does not indicate where the request was routed.'
+          )}
+        </p>
+      )}
+      {props.clineUpstream?.final_provider && (
+        <DetailRow
+          label={t('Serving Upstream')}
+          value={props.clineUpstream.final_provider}
+          mono
+        />
+      )}
       {mismatch && (
         <p className='text-muted-foreground text-xs'>
           {t(
-            'The upstream returned a model name different from both the requested and upstream models. Aliases or dated versions may also cause this; this warning alone does not prove model substitution.'
+            'The upstream that served this request is not the one that was pinned. Aliases or dated versions may also cause this; this warning alone does not prove model substitution.'
           )}
         </p>
       )}

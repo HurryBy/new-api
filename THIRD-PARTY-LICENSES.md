@@ -6,6 +6,28 @@ It is an engineering compliance artifact and should be kept with Docker images, 
 Scope: direct dependencies from `go.mod` (including the in-repo `relaykit` and `tokenkit` modules), `web/package.json`, and `electron/package.json`.
 Transitive dependencies should be audited before a final external release.
 
+## Miuix Model Square Additions
+
+The web dropdown motion is adapted from `compose-miuix-ui/miuix` revision
+`fa6f5b50dc5d307028947acf71571a508af377ae` (Copyright 2026,
+compose-miuix-ui contributors, Apache-2.0). The browser implementation changes
+the rendering and input integration to React, Base UI and Web Animations;
+it does not ship the Kotlin runtime. Upstream: https://github.com/compose-miuix-ui/miuix.
+
+The standalone preview and shared presentation add these direct dependencies.
+Keep their upstream license texts with distributed frontend releases.
+
+| Dependency | Version | License |
+|------------|---------|---------|
+| `@fontsource-variable/manrope` | `5.3.0` | OFL-1.1; Copyright 2019 The Manrope Project Authors |
+| `miuix-vue` | `0.1.1` | Apache-2.0 |
+| `motion-v` | `2.11.0` | MIT; Copyright 2024 Rick Huang |
+| `vue` | `3.5.44` | MIT; Copyright 2018-present Yuxi (Evan) You |
+| `@rsbuild/plugin-vue` (development) | `2.0.1` | MIT |
+| `@vitejs/plugin-vue` (development) | `6.0.10` | MIT |
+| `typescript` (development) | `6.0.3` | Apache-2.0 |
+| `vue-tsc` (development) | `3.3.14` | MIT |
+
 ## Dependency Inventory
 
 | Area     | Scope       | Ecosystem | Dependency                                              | Version                              | License                 |

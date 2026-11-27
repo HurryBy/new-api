@@ -1,0 +1,352 @@
+[
+  {
+    "name": "empty",
+    "input": {
+      "kind": "sniff",
+      "data": ""
+    },
+    "expected": {
+      "ok": true,
+      "mime": "text/plain",
+      "file_type": "file"
+    }
+  },
+  {
+    "name": "html",
+    "input": {
+      "kind": "sniff",
+      "data": "IA0KPCFET0NUWVBFIEhUTUw+PHA+SGVsbG88L3A+"
+    },
+    "expected": {
+      "ok": true,
+      "mime": "text/html",
+      "file_type": "file",
+      "size": 30
+    }
+  },
+  {
+    "name": "xml",
+    "input": {
+      "kind": "sniff",
+      "data": "ICA8P3htbCB2ZXJzaW9uPSIxLjAiPz48aXRlbS8+"
+    },
+    "expected": {
+      "ok": true,
+      "mime": "text/xml",
+      "file_type": "file",
+      "size": 30
+    }
+  },
+  {
+    "name": "utf8-bom",
+    "input": {
+      "kind": "sniff",
+      "data": "77u/QUI="
+    },
+    "expected": {
+      "ok": true,
+      "mime": "text/plain",
+      "file_type": "file",
+      "size": 5
+    }
+  },
+  {
+    "name": "utf16le-bom",
+    "input": {
+      "kind": "sniff",
+      "data": "//5BAEIA"
+    },
+    "expected": {
+      "ok": true,
+      "mime": "text/plain",
+      "file_type": "file",
+      "size": 6
+    }
+  },
+  {
+    "name": "png-header",
+    "input": {
+      "kind": "sniff",
+      "data": "iVBORw0KGgoAAAANSUhEUg=="
+    },
+    "expected": {
+      "ok": true,
+      "mime": "image/png",
+      "file_type": "image",
+      "size": 16
+    }
+  },
+  {
+    "name": "gif-header",
+    "input": {
+      "kind": "sniff",
+      "data": "R0lGODlh"
+    },
+    "expected": {
+      "ok": true,
+      "mime": "image/gif",
+      "file_type": "image",
+      "size": 6
+    }
+  },
+  {
+    "name": "jpeg-header",
+    "input": {
+      "kind": "sniff",
+      "data": "/9j/4A=="
+    },
+    "expected": {
+      "ok": true,
+      "mime": "image/jpeg",
+      "file_type": "image",
+      "size": 4
+    }
+  },
+  {
+    "name": "webp-header",
+    "input": {
+      "kind": "sniff",
+      "data": "UklGRgAAAABXRUJQVlA4IA=="
+    },
+    "expected": {
+      "ok": true,
+      "mime": "image/webp",
+      "file_type": "image",
+      "size": 16
+    }
+  },
+  {
+    "name": "wav-header",
+    "input": {
+      "kind": "sniff",
+      "data": "UklGRgAAAABXQVZFZm10IA=="
+    },
+    "expected": {
+      "ok": true,
+      "mime": "audio/wave",
+      "file_type": "audio",
+      "size": 16
+    }
+  },
+  {
+    "name": "aiff-header",
+    "input": {
+      "kind": "sniff",
+      "data": "Rk9STQAAAABBSUZG"
+    },
+    "expected": {
+      "ok": true,
+      "mime": "audio/aiff",
+      "file_type": "audio",
+      "size": 12
+    }
+  },
+  {
+    "name": "mp3-id3",
+    "input": {
+      "kind": "sniff",
+      "data": "SUQzBAAA"
+    },
+    "expected": {
+      "ok": true,
+      "mime": "audio/mpeg",
+      "file_type": "audio",
+      "size": 6
+    }
+  },
+  {
+    "name": "midi-header",
+    "input": {
+      "kind": "sniff",
+      "data": "TVRoZAAAAAY="
+    },
+    "expected": {
+      "ok": true,
+      "mime": "audio/midi",
+      "file_type": "audio",
+      "size": 8
+    }
+  },
+  {
+    "name": "mp4-header",
+    "input": {
+      "kind": "sniff",
+      "data": "AAAAGGZ0eXBpc29tAAAAAGlzb21tcDQy"
+    },
+    "expected": {
+      "ok": true,
+      "mime": "video/mp4",
+      "file_type": "video",
+      "size": 24
+    }
+  },
+  {
+    "name": "webm-header",
+    "input": {
+      "kind": "sniff",
+      "data": "GkXfo5NCgoR3ZWJt"
+    },
+    "expected": {
+      "ok": true,
+      "mime": "video/webm",
+      "file_type": "video",
+      "size": 12
+    }
+  },
+  {
+    "name": "ogg-header",
+    "input": {
+      "kind": "sniff",
+      "data": "T2dnUwAC"
+    },
+    "expected": {
+      "ok": true,
+      "mime": "application/ogg",
+      "file_type": "file",
+      "size": 6
+    }
+  },
+  {
+    "name": "zip-header",
+    "input": {
+      "kind": "sniff",
+      "data": "UEsDBA=="
+    },
+    "expected": {
+      "ok": true,
+      "mime": "application/zip",
+      "file_type": "file",
+      "size": 4
+    }
+  },
+  {
+    "name": "pdf-header",
+    "input": {
+      "kind": "sniff",
+      "data": "JVBERi0xLjQ="
+    },
+    "expected": {
+      "ok": true,
+      "mime": "application/pdf",
+      "file_type": "file",
+      "size": 8
+    }
+  },
+  {
+    "name": "woff-header",
+    "input": {
+      "kind": "sniff",
+      "data": "d09GRgAA"
+    },
+    "expected": {
+      "ok": true,
+      "mime": "font/woff",
+      "file_type": "file",
+      "size": 6
+    }
+  },
+  {
+    "name": "woff2-header",
+    "input": {
+      "kind": "sniff",
+      "data": "d09GMgAA"
+    },
+    "expected": {
+      "ok": true,
+      "mime": "font/woff2",
+      "file_type": "file",
+      "size": 6
+    }
+  },
+  {
+    "name": "ttf-header",
+    "input": {
+      "kind": "sniff",
+      "data": "AAEAAA=="
+    },
+    "expected": {
+      "ok": true,
+      "mime": "font/ttf",
+      "file_type": "file",
+      "size": 4
+    }
+  },
+  {
+    "name": "otf-header",
+    "input": {
+      "kind": "sniff",
+      "data": "T1RUTw=="
+    },
+    "expected": {
+      "ok": true,
+      "mime": "font/otf",
+      "file_type": "file",
+      "size": 4
+    }
+  },
+  {
+    "name": "wasm-header",
+    "input": {
+      "kind": "sniff",
+      "data": "AGFzbQEAAAA="
+    },
+    "expected": {
+      "ok": true,
+      "mime": "application/wasm",
+      "file_type": "file",
+      "size": 8
+    }
+  },
+  {
+    "name": "text-control-escape",
+    "input": {
+      "kind": "sniff",
+      "data": "QRtC"
+    },
+    "expected": {
+      "ok": true,
+      "mime": "text/plain",
+      "file_type": "file",
+      "size": 3
+    }
+  },
+  {
+    "name": "text-control-null",
+    "input": {
+      "kind": "sniff",
+      "data": "QQBC"
+    },
+    "expected": {
+      "ok": true,
+      "mime": "application/octet-stream",
+      "file_type": "file",
+      "size": 3
+    }
+  },
+  {
+    "name": "utf8-text",
+    "input": {
+      "kind": "sniff",
+      "data": "5L2g5aW9IOS4lueVjCDwn5iA"
+    },
+    "expected": {
+      "ok": true,
+      "mime": "text/plain",
+      "file_type": "file",
+      "size": 18
+    }
+  },
+  {
+    "name": "heic-header",
+    "input": {
+      "kind": "sniff",
+      "data": "AAAAFGZ0eXBoZWljAAAAAGhlaWM="
+    },
+    "expected": {
+      "ok": true,
+      "mime": "application/octet-stream",
+      "file_type": "file",
+      "size": 20
+    }
+  }
+]

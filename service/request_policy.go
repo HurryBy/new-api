@@ -65,6 +65,17 @@ func RequestPolicy(c *gin.Context) *RequestPolicyState {
 	return state
 }
 
+// RestoreRequestPolicy rebuilds the routing record of a request whose earlier
+// attempts ran in the native relay, so failure handling appends to the same
+// record a Go-served request would have accumulated.
+func RestoreRequestPolicy(c *gin.Context, startedAt time.Time, attempts int, selectedGroup string, events []PolicyEvent) *RequestPolicyState {
+	state := &RequestPolicyState{StartedAt: startedAt, Attempts: attempts, SelectedGroup: selectedGroup, events: slices.Clone(events)}
+	if c != nil {
+		c.Set(requestPolicyContextKey, state)
+	}
+	return state
+}
+
 func (s *RequestPolicyState) AddEvent(event PolicyEvent) {
 	event.Attempt, event.ElapsedMS = s.Attempts, time.Since(s.StartedAt).Milliseconds()
 	if event.Group == "" {

@@ -421,6 +421,7 @@ export type SecuritySettings = {
   'redact_setting.mask_error_messages': boolean
   'redact_setting.mask_model_names': boolean
   'redact_setting.use_channel_upstream_names': boolean
+  'redact_setting.unify_client_model_name': boolean
 }
 
 export type UpstreamChannel = {

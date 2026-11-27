@@ -25,14 +25,22 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
 export default defineConfig({
   resolve: {
-    alias: {
-      '@': path.resolve(__dirname, './src'),
-    },
+    alias: [
+      { find: '@', replacement: path.resolve(__dirname, './src') },
+      // These packages mix CJS requires with ESM-only subpaths. Use their browser entries.
+      ...['react-vchart', 'vchart', 'vchart-extension'].map((name) => ({
+        find: new RegExp(`^@visactor/${name}$`),
+        replacement: path.resolve(
+          __dirname,
+          `./node_modules/@visactor/${name}/esm/index.js`
+        ),
+      })),
+    ],
   },
   test: {
     environment: 'jsdom',
     server: {
-      deps: { inline: [/@lobehub\//, /antd-style/] },
+      deps: { inline: [/@lobehub\//, /antd-style/, /@visactor\//] },
     },
     setupFiles: ['./src/test-setup.ts'],
     // Several heavy jsdom suites (channel-configuration, visual-billing-editor)

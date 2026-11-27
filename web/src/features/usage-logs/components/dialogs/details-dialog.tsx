@@ -521,6 +521,13 @@ export function DetailsDialog(props: DetailsDialogProps) {
   const { t } = useTranslation()
   const { copiedText, copyToClipboard } = useCopyToClipboard({ notify: false })
   const other = parseLogOther(props.log.other)
+  // Provider identity is recorded in the administrator scope, because the model
+  // names reveal the channel behind the request. Older rows kept them at the
+  // top level, so both shapes are read.
+  const upstreamModelName =
+    other?.admin_info?.upstream_model_name ?? other?.upstream_model_name
+  const responseModel =
+    other?.admin_info?.response_model ?? other?.response_model
   const typeConfig = getLogTypeConfig(props.log.type)
 
   const isViolation = isViolationFeeLog(other)
@@ -840,7 +847,47 @@ export function DetailsDialog(props: DetailsDialogProps) {
           </DetailSection>
         )}
 
-        {/* Quota saturation marker (admin only) */}
+        {/* Cline upstream that actually served this request (admin only) */}
+        {props.isAdmin && adminInfo?.cline_upstream?.final_provider && (
+          <DetailSection
+            icon={<Route className='size-4' />}
+            label={t('Upstream Provider')}
+          >
+            <DetailRow
+              label={t('Provider')}
+              value={adminInfo.cline_upstream.final_provider}
+              mono
+            />
+            {adminInfo.cline_upstream.requested?.length ? (
+              <DetailRow
+                label={t('Pinned Upstream')}
+                value={adminInfo.cline_upstream.requested.join(', ')}
+                mono
+              />
+            ) : null}
+            {adminInfo.cline_upstream.pinned !== undefined ? (
+              <DetailRow
+                label={t('Pin Applied')}
+                value={adminInfo.cline_upstream.pinned ? t('Yes') : t('No')}
+              />
+            ) : null}
+            {adminInfo.cline_upstream.capabilities?.length ? (
+              <DetailRow
+                label={t('Capability Filter')}
+                value={adminInfo.cline_upstream.capabilities.join(', ')}
+                mono
+              />
+            ) : null}
+            {adminInfo.cline_upstream.canonical_slug ? (
+              <DetailRow
+                label={t('Upstream Model')}
+                value={adminInfo.cline_upstream.canonical_slug}
+                mono
+              />
+            ) : null}
+          </DetailSection>
+        )}
+        {/* Request policy decisions (admin only) */}
         {props.isAdmin && adminInfo?.request_policy?.length ? (
           <DetailSection
             label={t('Request policy decisions')}
@@ -1182,28 +1229,29 @@ export function DetailsDialog(props: DetailsDialogProps) {
           />
         )}
 
-        {other?.response_model && (
+        {responseModel && (
           <DetailSection label={t('Response Model')}>
-            <ResponseModelDetails observation={other.response_model} />
+            <ResponseModelDetails
+              observation={responseModel}
+              clineUpstream={other?.admin_info?.cline_upstream}
+            />
           </DetailSection>
         )}
         {/* Model mapping for logs without response observations */}
-        {!other?.response_model &&
-          other?.is_model_mapped &&
-          other?.upstream_model_name && (
-            <DetailSection label={t('Model Mapping')}>
-              <DetailRow
-                label={t('Request Model')}
-                value={props.log.model_name}
-                mono
-              />
-              <DetailRow
-                label={t('Actual Model')}
-                value={other.upstream_model_name}
-                mono
-              />
-            </DetailSection>
-          )}
+        {!responseModel && other?.is_model_mapped && upstreamModelName && (
+          <DetailSection label={t('Model Mapping')}>
+            <DetailRow
+              label={t('Request Model')}
+              value={props.log.model_name}
+              mono
+            />
+            <DetailRow
+              label={t('Actual Model')}
+              value={upstreamModelName}
+              mono
+            />
+          </DetailSection>
+        )}
 
         {/* Token breakdown (for consume/error types with token data) */}
         {isDisplayableType(props.log.type) && other && (

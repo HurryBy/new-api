@@ -288,6 +288,42 @@ test.each([false, true])(
   }
 )
 
+test.each([true, false])(
+  'the serving Cline upstream is visible only to administrators (admin=%s)',
+  async (isAdmin) => {
+    const preview = renderPreview(
+      {
+        model_price: 0.25,
+        admin_info: {
+          cline_upstream: {
+            requested: ['deepseek'],
+            capabilities: ['tool-use'],
+            final_provider: 'deepseek',
+            canonical_slug: 'deepseek/deepseek-v4.1-flash-1017',
+            pinned: true,
+          },
+        },
+      },
+      isAdmin
+    )
+    fireEvent.click(preview)
+    const dialog = within(await screen.findByRole('dialog'))
+    if (isAdmin) {
+      expect(dialog.getByText('Upstream Provider')).toBeVisible()
+      expect(dialog.getByText('Pin Applied')).toBeVisible()
+      expect(
+        dialog.getByText('deepseek/deepseek-v4.1-flash-1017')
+      ).toBeVisible()
+      expect(dialog.getByText('tool-use')).toBeVisible()
+    } else {
+      expect(dialog.queryByText('Upstream Provider')).not.toBeInTheDocument()
+      expect(
+        dialog.queryByText('deepseek/deepseek-v4.1-flash-1017')
+      ).not.toBeInTheDocument()
+    }
+  }
+)
+
 test('top-up content_parts render in the viewer language', async () => {
   i18n.addResourceBundle('zh', 'translation', {
     'Online top-up succeeded, amount added: {{quota}}, payment amount: {{amount}}':

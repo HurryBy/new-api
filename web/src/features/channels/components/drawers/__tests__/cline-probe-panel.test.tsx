@@ -547,4 +547,78 @@ describe('ClineProbePanel', () => {
       )
     })
   })
+
+  it('turns the region rule off so the operator can pin the private upstream', async () => {
+    mockGets({
+      snapshot: { sampledAt: 1_700_000_000, models: [SNAPSHOT_MODEL] },
+      pins: { [MODEL]: { upstreams: ['deepseek'] } },
+    })
+    putMock.mockResolvedValue({ data: { success: true } })
+    const user = userEvent.setup()
+    renderPanel({})
+
+    const region = await screen.findByRole('switch', { name: 'Region rule' })
+    expect(region).toBeChecked()
+    await user.click(region)
+    expect(region).not.toBeChecked()
+
+    await user.click(screen.getByRole('button', { name: /Save .* pins/i }))
+    await waitFor(() =>
+      expect(putMock).toHaveBeenCalledWith('/api/channel/7/cline/pins', {
+        pins: { [MODEL]: { upstreams: ['deepseek'], inference_region: 'off' } },
+      })
+    )
+  })
+
+  it('keeps the region rule on by default when a pin omits it', async () => {
+    mockGets({
+      snapshot: { sampledAt: 1_700_000_000, models: [SNAPSHOT_MODEL] },
+      pins: { [MODEL]: { upstreams: ['deepseek'] } },
+    })
+    renderPanel({})
+
+    expect(
+      await screen.findByRole('switch', { name: 'Region rule' })
+    ).toBeChecked()
+  })
+
+  it('saves the capability filter with the pin', async () => {
+    mockGets({
+      snapshot: { sampledAt: 1_700_000_000, models: [SNAPSHOT_MODEL] },
+      pins: { [MODEL]: { upstreams: ['deepseek'] } },
+    })
+    putMock.mockResolvedValue({ data: { success: true } })
+    const user = userEvent.setup()
+    renderPanel({})
+
+    await user.click(
+      await screen.findByRole('button', { name: 'tool-use', pressed: false })
+    )
+    expect(
+      screen.getByRole('button', { name: 'tool-use', pressed: true })
+    ).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: /Save .* pins/i }))
+    await waitFor(() =>
+      expect(putMock).toHaveBeenCalledWith('/api/channel/7/cline/pins', {
+        pins: {
+          [MODEL]: { upstreams: ['deepseek'], capabilities: ['tool-use'] },
+        },
+      })
+    )
+  })
+
+  it('hides the capability filter until an upstream is pinned', async () => {
+    mockGets({
+      snapshot: { sampledAt: 1_700_000_000, models: [SNAPSHOT_MODEL] },
+    })
+    renderPanel({})
+
+    expect(
+      await screen.findByRole('button', { pressed: false, name: /fireworks/i })
+    ).toBeInTheDocument()
+    expect(
+      screen.queryByRole('button', { name: 'tool-use' })
+    ).not.toBeInTheDocument()
+  })
 })

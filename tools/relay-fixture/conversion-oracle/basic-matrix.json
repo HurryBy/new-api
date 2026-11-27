@@ -1,0 +1,5718 @@
+[
+  {
+    "name": "request-chat-to-responses",
+    "input": {
+      "kind": "request",
+      "from": "chat",
+      "to": "responses",
+      "options": {
+        "model": "target",
+        "id": "oracle",
+        "created": 0,
+        "include_usage": true,
+        "emit_sequence_number": true,
+        "normalize_volatile": true,
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "gemini_safety": ""
+      },
+      "request": {
+        "model": "source",
+        "max_tokens": 64,
+        "temperature": 0,
+        "top_p": 0,
+        "stream": true,
+        "messages": [
+          {
+            "role": "system",
+            "content": "System instruction"
+          },
+          {
+            "role": "user",
+            "content": "Hello"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "source",
+        "input": [
+          {
+            "content": "Hello",
+            "role": "user"
+          }
+        ],
+        "instructions": "System instruction",
+        "max_output_tokens": 64,
+        "stream": true,
+        "temperature": 0,
+        "top_p": 0
+      },
+      "converter": "openai_chat_completions_to_openai_responses",
+      "quality": "good",
+      "steps": [
+        {
+          "Converter": "openai_chat_completions_to_openai_responses",
+          "From": "openai",
+          "To": "openai_responses"
+        }
+      ]
+    }
+  },
+  {
+    "name": "response-chat-to-responses",
+    "input": {
+      "kind": "response",
+      "from": "chat",
+      "to": "responses",
+      "options": {
+        "model": "target",
+        "id": "oracle",
+        "created": 0,
+        "include_usage": true,
+        "emit_sequence_number": true,
+        "normalize_volatile": true,
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "gemini_safety": ""
+      },
+      "response": {
+        "id": "oracle",
+        "model": "source",
+        "created": 0,
+        "object": "chat.completion",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Hello"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 16,
+          "completion_tokens": 2,
+          "total_tokens": 18,
+          "prompt_tokens_details": {
+            "cached_tokens": 4
+          }
+        }
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "id": "oracle",
+        "object": "response",
+        "created_at": 0,
+        "status": "completed",
+        "instructions": null,
+        "max_output_tokens": 0,
+        "model": "source",
+        "output": [
+          {
+            "type": "message",
+            "id": "oracle_msg_0",
+            "status": "completed",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "Hello",
+                "annotations": []
+              }
+            ],
+            "quality": "",
+            "size": ""
+          }
+        ],
+        "parallel_tool_calls": false,
+        "previous_response_id": null,
+        "reasoning": null,
+        "store": false,
+        "temperature": 0,
+        "tool_choice": null,
+        "tools": null,
+        "top_p": 0,
+        "truncation": null,
+        "usage": {
+          "prompt_tokens": 16,
+          "completion_tokens": 2,
+          "total_tokens": 18,
+          "billing_usage": {
+            "source": "oai_chat",
+            "semantic": "openai",
+            "openai_usage": {
+              "prompt_tokens": 16,
+              "completion_tokens": 2,
+              "total_tokens": 18,
+              "prompt_tokens_details": {
+                "cached_tokens": 4,
+                "text_tokens": 0,
+                "audio_tokens": 0,
+                "image_tokens": 0
+              },
+              "completion_tokens_details": {
+                "text_tokens": 0,
+                "audio_tokens": 0,
+                "image_tokens": 0,
+                "reasoning_tokens": 0
+              },
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "input_tokens_details": null,
+              "claude_cache_creation_5_m_tokens": 0,
+              "claude_cache_creation_1_h_tokens": 0
+            }
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 0,
+            "audio_tokens": 0,
+            "image_tokens": 0
+          },
+          "completion_tokens_details": {
+            "text_tokens": 0,
+            "audio_tokens": 0,
+            "image_tokens": 0,
+            "reasoning_tokens": 0
+          },
+          "input_tokens": 16,
+          "output_tokens": 2,
+          "input_tokens_details": {
+            "cached_tokens": 4,
+            "text_tokens": 0,
+            "audio_tokens": 0,
+            "image_tokens": 0
+          },
+          "claude_cache_creation_5_m_tokens": 0,
+          "claude_cache_creation_1_h_tokens": 0
+        },
+        "user": null,
+        "metadata": null
+      },
+      "usage": {
+        "prompt_tokens": 16,
+        "completion_tokens": 2,
+        "total_tokens": 18,
+        "billing_usage": {
+          "source": "oai_chat",
+          "semantic": "openai",
+          "openai_usage": {
+            "prompt_tokens": 16,
+            "completion_tokens": 2,
+            "total_tokens": 18,
+            "prompt_tokens_details": {
+              "cached_tokens": 4,
+              "text_tokens": 0,
+              "audio_tokens": 0,
+              "image_tokens": 0
+            },
+            "completion_tokens_details": {
+              "text_tokens": 0,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "reasoning_tokens": 0
+            },
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "input_tokens_details": null,
+            "claude_cache_creation_5_m_tokens": 0,
+            "claude_cache_creation_1_h_tokens": 0
+          }
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "input_tokens": 16,
+        "output_tokens": 2,
+        "input_tokens_details": {
+          "cached_tokens": 4,
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0
+        },
+        "claude_cache_creation_5_m_tokens": 0,
+        "claude_cache_creation_1_h_tokens": 0
+      },
+      "converter": "openai_chat_completions_to_openai_responses",
+      "quality": "good",
+      "steps": [
+        {
+          "Converter": "openai_chat_completions_to_openai_responses",
+          "From": "openai",
+          "To": "openai_responses"
+        }
+      ]
+    }
+  },
+  {
+    "name": "stream-chat-to-responses",
+    "input": {
+      "kind": "stream",
+      "from": "chat",
+      "to": "responses",
+      "options": {
+        "model": "target",
+        "id": "oracle",
+        "created": 0,
+        "include_usage": true,
+        "emit_sequence_number": true,
+        "normalize_volatile": true,
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "gemini_safety": ""
+      },
+      "streamchunks": [
+        {
+          "id": "oracle",
+          "model": "source",
+          "created": 0,
+          "choices": [
+            {
+              "index": 0,
+              "delta": {
+                "role": "assistant",
+                "content": "Hello"
+              }
+            }
+          ]
+        },
+        {
+          "id": "oracle",
+          "model": "source",
+          "created": 0,
+          "choices": [
+            {
+              "index": 0,
+              "delta": {},
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 16,
+            "completion_tokens": 2,
+            "total_tokens": 18,
+            "prompt_tokens_details": {
+              "cached_tokens": 4
+            }
+          }
+        }
+      ]
+    },
+    "expected": {
+      "ok": true,
+      "usage": {
+        "prompt_tokens": 16,
+        "completion_tokens": 2,
+        "total_tokens": 18,
+        "billing_usage": {
+          "source": "oai_chat",
+          "semantic": "openai",
+          "openai_usage": {
+            "prompt_tokens": 16,
+            "completion_tokens": 2,
+            "total_tokens": 18,
+            "prompt_tokens_details": {
+              "cached_tokens": 4,
+              "text_tokens": 0,
+              "audio_tokens": 0,
+              "image_tokens": 0
+            },
+            "completion_tokens_details": {
+              "text_tokens": 0,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "reasoning_tokens": 0
+            },
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "input_tokens_details": null,
+            "claude_cache_creation_5_m_tokens": 0,
+            "claude_cache_creation_1_h_tokens": 0
+          }
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "input_tokens": 16,
+        "output_tokens": 2,
+        "input_tokens_details": {
+          "cached_tokens": 4,
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0
+        },
+        "claude_cache_creation_5_m_tokens": 0,
+        "claude_cache_creation_1_h_tokens": 0
+      },
+      "events": [
+        {
+          "Type": "response.created",
+          "Payload": {
+            "type": "response.created",
+            "response": {
+              "id": "oracle",
+              "object": "response",
+              "created_at": 0,
+              "status": "in_progress",
+              "instructions": null,
+              "max_output_tokens": 0,
+              "model": "target",
+              "output": [],
+              "parallel_tool_calls": false,
+              "previous_response_id": null,
+              "reasoning": null,
+              "store": false,
+              "temperature": 0,
+              "tool_choice": null,
+              "tools": null,
+              "top_p": 0,
+              "truncation": null,
+              "usage": null,
+              "user": null,
+              "metadata": null
+            },
+            "sequence_number": 0
+          }
+        },
+        {
+          "Type": "response.output_item.added",
+          "Payload": {
+            "type": "response.output_item.added",
+            "item": {
+              "type": "message",
+              "id": "oracle_msg_0",
+              "status": "in_progress",
+              "role": "assistant",
+              "content": [],
+              "quality": "",
+              "size": ""
+            },
+            "sequence_number": 1,
+            "output_index": 0
+          }
+        },
+        {
+          "Type": "response.output_text.delta",
+          "Payload": {
+            "type": "response.output_text.delta",
+            "delta": "Hello",
+            "sequence_number": 2,
+            "output_index": 0,
+            "content_index": 0,
+            "item_id": "oracle_msg_0"
+          }
+        },
+        {
+          "Type": "response.output_text.done",
+          "Payload": {
+            "type": "response.output_text.done",
+            "text": "Hello",
+            "sequence_number": 3,
+            "output_index": 0,
+            "content_index": 0,
+            "item_id": "oracle_msg_0"
+          }
+        },
+        {
+          "Type": "response.output_item.done",
+          "Payload": {
+            "type": "response.output_item.done",
+            "item": {
+              "type": "message",
+              "id": "oracle_msg_0",
+              "status": "completed",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "Hello",
+                  "annotations": []
+                }
+              ],
+              "quality": "",
+              "size": ""
+            },
+            "sequence_number": 4,
+            "output_index": 0
+          }
+        },
+        {
+          "Type": "response.completed",
+          "Payload": {
+            "type": "response.completed",
+            "response": {
+              "id": "oracle",
+              "object": "response",
+              "created_at": 0,
+              "status": "completed",
+              "instructions": null,
+              "max_output_tokens": 0,
+              "model": "target",
+              "output": [
+                {
+                  "type": "message",
+                  "id": "oracle_msg_0",
+                  "status": "completed",
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "output_text",
+                      "text": "Hello",
+                      "annotations": []
+                    }
+                  ],
+                  "quality": "",
+                  "size": ""
+                }
+              ],
+              "parallel_tool_calls": false,
+              "previous_response_id": null,
+              "reasoning": null,
+              "store": false,
+              "temperature": 0,
+              "tool_choice": null,
+              "tools": null,
+              "top_p": 0,
+              "truncation": null,
+              "usage": {
+                "prompt_tokens": 16,
+                "completion_tokens": 2,
+                "total_tokens": 18,
+                "billing_usage": {
+                  "source": "oai_chat",
+                  "semantic": "openai",
+                  "openai_usage": {
+                    "prompt_tokens": 16,
+                    "completion_tokens": 2,
+                    "total_tokens": 18,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 4,
+                      "text_tokens": 0,
+                      "audio_tokens": 0,
+                      "image_tokens": 0
+                    },
+                    "completion_tokens_details": {
+                      "text_tokens": 0,
+                      "audio_tokens": 0,
+                      "image_tokens": 0,
+                      "reasoning_tokens": 0
+                    },
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "input_tokens_details": null,
+                    "claude_cache_creation_5_m_tokens": 0,
+                    "claude_cache_creation_1_h_tokens": 0
+                  }
+                },
+                "prompt_tokens_details": {
+                  "cached_tokens": 0,
+                  "text_tokens": 0,
+                  "audio_tokens": 0,
+                  "image_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "text_tokens": 0,
+                  "audio_tokens": 0,
+                  "image_tokens": 0,
+                  "reasoning_tokens": 0
+                },
+                "input_tokens": 16,
+                "output_tokens": 2,
+                "input_tokens_details": {
+                  "cached_tokens": 4,
+                  "text_tokens": 0,
+                  "audio_tokens": 0,
+                  "image_tokens": 0
+                },
+                "claude_cache_creation_5_m_tokens": 0,
+                "claude_cache_creation_1_h_tokens": 0
+              },
+              "user": null,
+              "metadata": null
+            },
+            "sequence_number": 5
+          }
+        }
+      ],
+      "converter": "openai_chat_completions_to_openai_responses",
+      "quality": "good",
+      "steps": [
+        {
+          "Converter": "openai_chat_completions_to_openai_responses",
+          "From": "openai",
+          "To": "openai_responses"
+        }
+      ]
+    }
+  },
+  {
+    "name": "request-chat-to-claude",
+    "input": {
+      "kind": "request",
+      "from": "chat",
+      "to": "claude",
+      "options": {
+        "model": "target",
+        "id": "oracle",
+        "created": 0,
+        "include_usage": true,
+        "emit_sequence_number": true,
+        "normalize_volatile": true,
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "gemini_safety": ""
+      },
+      "request": {
+        "model": "source",
+        "max_tokens": 64,
+        "temperature": 0,
+        "top_p": 0,
+        "stream": true,
+        "messages": [
+          {
+            "role": "system",
+            "content": "System instruction"
+          },
+          {
+            "role": "user",
+            "content": "Hello"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "source",
+        "system": [
+          {
+            "type": "text",
+            "text": "System instruction"
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello"
+          }
+        ],
+        "max_tokens": 64,
+        "temperature": 0,
+        "top_p": 0,
+        "stream": true
+      },
+      "converter": "openai_chat_completions_to_anthropic_messages",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "openai_chat_completions_to_anthropic_messages",
+          "From": "openai",
+          "To": "claude"
+        }
+      ]
+    }
+  },
+  {
+    "name": "response-chat-to-claude",
+    "input": {
+      "kind": "response",
+      "from": "chat",
+      "to": "claude",
+      "options": {
+        "model": "target",
+        "id": "oracle",
+        "created": 0,
+        "include_usage": true,
+        "emit_sequence_number": true,
+        "normalize_volatile": true,
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "gemini_safety": ""
+      },
+      "response": {
+        "id": "oracle",
+        "model": "source",
+        "created": 0,
+        "object": "chat.completion",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Hello"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 16,
+          "completion_tokens": 2,
+          "total_tokens": 18,
+          "prompt_tokens_details": {
+            "cached_tokens": 4
+          }
+        }
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "id": "oracle",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "Hello"
+          }
+        ],
+        "stop_reason": "end_turn",
+        "model": "source",
+        "usage": {
+          "input_tokens": 12,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 4,
+          "output_tokens": 2,
+          "claude_cache_creation_5_m_tokens": 0,
+          "claude_cache_creation_1_h_tokens": 0,
+          "billing_usage": {
+            "source": "oai_chat",
+            "semantic": "openai",
+            "openai_usage": {
+              "prompt_tokens": 16,
+              "completion_tokens": 2,
+              "total_tokens": 18,
+              "prompt_tokens_details": {
+                "cached_tokens": 4,
+                "text_tokens": 0,
+                "audio_tokens": 0,
+                "image_tokens": 0
+              },
+              "completion_tokens_details": {
+                "text_tokens": 0,
+                "audio_tokens": 0,
+                "image_tokens": 0,
+                "reasoning_tokens": 0
+              },
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "input_tokens_details": null,
+              "claude_cache_creation_5_m_tokens": 0,
+              "claude_cache_creation_1_h_tokens": 0
+            }
+          }
+        }
+      },
+      "usage": {
+        "prompt_tokens": 16,
+        "completion_tokens": 2,
+        "total_tokens": 18,
+        "billing_usage": {
+          "source": "oai_chat",
+          "semantic": "openai",
+          "openai_usage": {
+            "prompt_tokens": 16,
+            "completion_tokens": 2,
+            "total_tokens": 18,
+            "prompt_tokens_details": {
+              "cached_tokens": 4,
+              "text_tokens": 0,
+              "audio_tokens": 0,
+              "image_tokens": 0
+            },
+            "completion_tokens_details": {
+              "text_tokens": 0,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "reasoning_tokens": 0
+            },
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "input_tokens_details": null,
+            "claude_cache_creation_5_m_tokens": 0,
+            "claude_cache_creation_1_h_tokens": 0
+          }
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "input_tokens": 16,
+        "output_tokens": 2,
+        "input_tokens_details": {
+          "cached_tokens": 4,
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0
+        },
+        "claude_cache_creation_5_m_tokens": 0,
+        "claude_cache_creation_1_h_tokens": 0
+      },
+      "converter": "openai_chat_completions_to_anthropic_messages",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "openai_chat_completions_to_anthropic_messages",
+          "From": "openai",
+          "To": "claude"
+        }
+      ]
+    }
+  },
+  {
+    "name": "stream-chat-to-claude",
+    "input": {
+      "kind": "stream",
+      "from": "chat",
+      "to": "claude",
+      "options": {
+        "model": "target",
+        "id": "oracle",
+        "created": 0,
+        "include_usage": true,
+        "emit_sequence_number": true,
+        "normalize_volatile": true,
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "gemini_safety": ""
+      },
+      "streamchunks": [
+        {
+          "id": "oracle",
+          "model": "source",
+          "created": 0,
+          "choices": [
+            {
+              "index": 0,
+              "delta": {
+                "role": "assistant",
+                "content": "Hello"
+              }
+            }
+          ]
+        },
+        {
+          "id": "oracle",
+          "model": "source",
+          "created": 0,
+          "choices": [
+            {
+              "index": 0,
+              "delta": {},
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 16,
+            "completion_tokens": 2,
+            "total_tokens": 18,
+            "prompt_tokens_details": {
+              "cached_tokens": 4
+            }
+          }
+        }
+      ]
+    },
+    "expected": {
+      "ok": true,
+      "usage": {
+        "prompt_tokens": 16,
+        "completion_tokens": 2,
+        "total_tokens": 18,
+        "billing_usage": {
+          "source": "oai_chat",
+          "semantic": "openai",
+          "openai_usage": {
+            "prompt_tokens": 16,
+            "completion_tokens": 2,
+            "total_tokens": 18,
+            "prompt_tokens_details": {
+              "cached_tokens": 4,
+              "text_tokens": 0,
+              "audio_tokens": 0,
+              "image_tokens": 0
+            },
+            "completion_tokens_details": {
+              "text_tokens": 0,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "reasoning_tokens": 0
+            },
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "input_tokens_details": null,
+            "claude_cache_creation_5_m_tokens": 0,
+            "claude_cache_creation_1_h_tokens": 0
+          }
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 4,
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "input_tokens": 16,
+        "output_tokens": 2,
+        "input_tokens_details": {
+          "cached_tokens": 4,
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0
+        },
+        "claude_cache_creation_5_m_tokens": 0,
+        "claude_cache_creation_1_h_tokens": 0
+      },
+      "events": [
+        {
+          "type": "message_start",
+          "message": {
+            "type": "message",
+            "model": "source",
+            "usage": {
+              "input_tokens": 0,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "output_tokens": 0,
+              "claude_cache_creation_5_m_tokens": 0,
+              "claude_cache_creation_1_h_tokens": 0
+            },
+            "role": "assistant",
+            "id": "oracle",
+            "content": []
+          }
+        },
+        {
+          "type": "content_block_start",
+          "index": 0,
+          "content_block": {
+            "type": "text",
+            "text": ""
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "text_delta",
+            "text": "Hello"
+          }
+        },
+        {
+          "type": "content_block_stop",
+          "index": 0
+        },
+        {
+          "type": "message_delta",
+          "usage": {
+            "input_tokens": 12,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4,
+            "output_tokens": 2,
+            "claude_cache_creation_5_m_tokens": 0,
+            "claude_cache_creation_1_h_tokens": 0,
+            "billing_usage": {
+              "source": "oai_chat",
+              "semantic": "openai",
+              "openai_usage": {
+                "prompt_tokens": 16,
+                "completion_tokens": 2,
+                "total_tokens": 18,
+                "prompt_tokens_details": {
+                  "cached_tokens": 4,
+                  "text_tokens": 0,
+                  "audio_tokens": 0,
+                  "image_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "text_tokens": 0,
+                  "audio_tokens": 0,
+                  "image_tokens": 0,
+                  "reasoning_tokens": 0
+                },
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "input_tokens_details": null,
+                "claude_cache_creation_5_m_tokens": 0,
+                "claude_cache_creation_1_h_tokens": 0
+              }
+            }
+          },
+          "delta": {
+            "stop_reason": "end_turn"
+          }
+        },
+        {
+          "type": "message_stop"
+        }
+      ],
+      "converter": "openai_chat_completions_to_anthropic_messages",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "openai_chat_completions_to_anthropic_messages",
+          "From": "openai",
+          "To": "claude"
+        }
+      ]
+    }
+  },
+  {
+    "name": "request-chat-to-gemini",
+    "input": {
+      "kind": "request",
+      "from": "chat",
+      "to": "gemini",
+      "options": {
+        "model": "target",
+        "id": "oracle",
+        "created": 0,
+        "include_usage": true,
+        "emit_sequence_number": true,
+        "normalize_volatile": true,
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "gemini_safety": ""
+      },
+      "request": {
+        "model": "source",
+        "max_tokens": 64,
+        "temperature": 0,
+        "top_p": 0,
+        "stream": true,
+        "messages": [
+          {
+            "role": "system",
+            "content": "System instruction"
+          },
+          {
+            "role": "user",
+            "content": "Hello"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Hello"
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "temperature": 0,
+          "topP": 0,
+          "maxOutputTokens": 64
+        },
+        "systemInstruction": {
+          "parts": [
+            {
+              "text": "System instruction"
+            }
+          ]
+        }
+      },
+      "converter": "openai_chat_completions_to_gemini_generate_content",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "openai_chat_completions_to_gemini_generate_content",
+          "From": "openai",
+          "To": "gemini"
+        }
+      ]
+    }
+  },
+  {
+    "name": "response-chat-to-gemini",
+    "input": {
+      "kind": "response",
+      "from": "chat",
+      "to": "gemini",
+      "options": {
+        "model": "target",
+        "id": "oracle",
+        "created": 0,
+        "include_usage": true,
+        "emit_sequence_number": true,
+        "normalize_volatile": true,
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "gemini_safety": ""
+      },
+      "response": {
+        "id": "oracle",
+        "model": "source",
+        "created": 0,
+        "object": "chat.completion",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Hello"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 16,
+          "completion_tokens": 2,
+          "total_tokens": 18,
+          "prompt_tokens_details": {
+            "cached_tokens": 4
+          }
+        }
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "candidates": [
+          {
+            "content": {
+              "role": "model",
+              "parts": [
+                {
+                  "text": "Hello"
+                }
+              ]
+            },
+            "finishReason": "STOP",
+            "index": 0,
+            "safetyRatings": []
+          }
+        ],
+        "usageMetadata": {
+          "promptTokenCount": 16,
+          "toolUsePromptTokenCount": 0,
+          "candidatesTokenCount": 2,
+          "totalTokenCount": 18,
+          "thoughtsTokenCount": 0,
+          "cachedContentTokenCount": 0,
+          "promptTokensDetails": null,
+          "toolUsePromptTokensDetails": null,
+          "candidatesTokensDetails": null,
+          "billing_usage": {
+            "source": "oai_chat",
+            "semantic": "openai",
+            "openai_usage": {
+              "prompt_tokens": 16,
+              "completion_tokens": 2,
+              "total_tokens": 18,
+              "prompt_tokens_details": {
+                "cached_tokens": 4,
+                "text_tokens": 0,
+                "audio_tokens": 0,
+                "image_tokens": 0
+              },
+              "completion_tokens_details": {
+                "text_tokens": 0,
+                "audio_tokens": 0,
+                "image_tokens": 0,
+                "reasoning_tokens": 0
+              },
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "input_tokens_details": null,
+              "claude_cache_creation_5_m_tokens": 0,
+              "claude_cache_creation_1_h_tokens": 0
+            }
+          }
+        }
+      },
+      "usage": {
+        "prompt_tokens": 16,
+        "completion_tokens": 2,
+        "total_tokens": 18,
+        "billing_usage": {
+          "source": "oai_chat",
+          "semantic": "openai",
+          "openai_usage": {
+            "prompt_tokens": 16,
+            "completion_tokens": 2,
+            "total_tokens": 18,
+            "prompt_tokens_details": {
+              "cached_tokens": 4,
+              "text_tokens": 0,
+              "audio_tokens": 0,
+              "image_tokens": 0
+            },
+            "completion_tokens_details": {
+              "text_tokens": 0,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "reasoning_tokens": 0
+            },
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "input_tokens_details": null,
+            "claude_cache_creation_5_m_tokens": 0,
+            "claude_cache_creation_1_h_tokens": 0
+          }
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "input_tokens": 16,
+        "output_tokens": 2,
+        "input_tokens_details": {
+          "cached_tokens": 4,
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0
+        },
+        "claude_cache_creation_5_m_tokens": 0,
+        "claude_cache_creation_1_h_tokens": 0
+      },
+      "converter": "openai_chat_completions_to_gemini_generate_content",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "openai_chat_completions_to_gemini_generate_content",
+          "From": "openai",
+          "To": "gemini"
+        }
+      ]
+    }
+  },
+  {
+    "name": "stream-chat-to-gemini",
+    "input": {
+      "kind": "stream",
+      "from": "chat",
+      "to": "gemini",
+      "options": {
+        "model": "target",
+        "id": "oracle",
+        "created": 0,
+        "include_usage": true,
+        "emit_sequence_number": true,
+        "normalize_volatile": true,
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "gemini_safety": ""
+      },
+      "streamchunks": [
+        {
+          "id": "oracle",
+          "model": "source",
+          "created": 0,
+          "choices": [
+            {
+              "index": 0,
+              "delta": {
+                "role": "assistant",
+                "content": "Hello"
+              }
+            }
+          ]
+        },
+        {
+          "id": "oracle",
+          "model": "source",
+          "created": 0,
+          "choices": [
+            {
+              "index": 0,
+              "delta": {},
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 16,
+            "completion_tokens": 2,
+            "total_tokens": 18,
+            "prompt_tokens_details": {
+              "cached_tokens": 4
+            }
+          }
+        }
+      ]
+    },
+    "expected": {
+      "ok": true,
+      "usage": {
+        "prompt_tokens": 16,
+        "completion_tokens": 2,
+        "total_tokens": 18,
+        "billing_usage": {
+          "source": "oai_chat",
+          "semantic": "openai",
+          "openai_usage": {
+            "prompt_tokens": 16,
+            "completion_tokens": 2,
+            "total_tokens": 18,
+            "prompt_tokens_details": {
+              "cached_tokens": 4,
+              "text_tokens": 0,
+              "audio_tokens": 0,
+              "image_tokens": 0
+            },
+            "completion_tokens_details": {
+              "text_tokens": 0,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "reasoning_tokens": 0
+            },
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "input_tokens_details": null,
+            "claude_cache_creation_5_m_tokens": 0,
+            "claude_cache_creation_1_h_tokens": 0
+          }
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "input_tokens": 16,
+        "output_tokens": 2,
+        "input_tokens_details": {
+          "cached_tokens": 4,
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0
+        },
+        "claude_cache_creation_5_m_tokens": 0,
+        "claude_cache_creation_1_h_tokens": 0
+      },
+      "events": [
+        {
+          "candidates": [
+            {
+              "content": {
+                "role": "model",
+                "parts": [
+                  {
+                    "text": "Hello"
+                  }
+                ]
+              },
+              "finishReason": null,
+              "index": 0,
+              "safetyRatings": []
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 0,
+            "toolUsePromptTokenCount": 0,
+            "candidatesTokenCount": 0,
+            "totalTokenCount": 0,
+            "thoughtsTokenCount": 0,
+            "cachedContentTokenCount": 0,
+            "promptTokensDetails": null,
+            "toolUsePromptTokensDetails": null,
+            "candidatesTokensDetails": null
+          }
+        },
+        {
+          "candidates": [
+            {
+              "content": {
+                "role": "model",
+                "parts": []
+              },
+              "finishReason": "STOP",
+              "index": 0,
+              "safetyRatings": []
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 16,
+            "toolUsePromptTokenCount": 0,
+            "candidatesTokenCount": 2,
+            "totalTokenCount": 18,
+            "thoughtsTokenCount": 0,
+            "cachedContentTokenCount": 0,
+            "promptTokensDetails": null,
+            "toolUsePromptTokensDetails": null,
+            "candidatesTokensDetails": null,
+            "billing_usage": {
+              "source": "oai_chat",
+              "semantic": "openai",
+              "openai_usage": {
+                "prompt_tokens": 16,
+                "completion_tokens": 2,
+                "total_tokens": 18,
+                "prompt_tokens_details": {
+                  "cached_tokens": 4,
+                  "text_tokens": 0,
+                  "audio_tokens": 0,
+                  "image_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "text_tokens": 0,
+                  "audio_tokens": 0,
+                  "image_tokens": 0,
+                  "reasoning_tokens": 0
+                },
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "input_tokens_details": null,
+                "claude_cache_creation_5_m_tokens": 0,
+                "claude_cache_creation_1_h_tokens": 0
+              }
+            }
+          }
+        }
+      ],
+      "converter": "openai_chat_completions_to_gemini_generate_content",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "openai_chat_completions_to_gemini_generate_content",
+          "From": "openai",
+          "To": "gemini"
+        }
+      ]
+    }
+  },
+  {
+    "name": "request-responses-to-chat",
+    "input": {
+      "kind": "request",
+      "from": "responses",
+      "to": "chat",
+      "options": {
+        "model": "target",
+        "id": "oracle",
+        "created": 0,
+        "include_usage": true,
+        "emit_sequence_number": true,
+        "normalize_volatile": true,
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "gemini_safety": ""
+      },
+      "request": {
+        "model": "source",
+        "max_output_tokens": 64,
+        "temperature": 0,
+        "top_p": 0,
+        "stream": true,
+        "instructions": "System instruction",
+        "input": "Hello",
+        "store": false,
+        "parallel_tool_calls": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "source",
+        "messages": [
+          {
+            "role": "system",
+            "content": "System instruction"
+          },
+          {
+            "role": "user",
+            "content": "Hello"
+          }
+        ],
+        "stream": true,
+        "max_completion_tokens": 64,
+        "temperature": 0,
+        "top_p": 0,
+        "store": false
+      },
+      "diagnostics": [
+        {
+          "code": "tool_choice_without_tools",
+          "path": "tool_choice",
+          "message": "the target request has no function tools, so tool_choice and parallel_tool_calls were omitted",
+          "severity": "warning",
+          "from": "openai_responses",
+          "to": "openai"
+        }
+      ],
+      "converter": "openai_responses_to_openai_chat_completions",
+      "quality": "good",
+      "steps": [
+        {
+          "Converter": "openai_responses_to_openai_chat_completions",
+          "From": "openai_responses",
+          "To": "openai"
+        }
+      ]
+    }
+  },
+  {
+    "name": "response-responses-to-chat",
+    "input": {
+      "kind": "response",
+      "from": "responses",
+      "to": "chat",
+      "options": {
+        "model": "target",
+        "id": "oracle",
+        "created": 0,
+        "include_usage": true,
+        "emit_sequence_number": true,
+        "normalize_volatile": true,
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "gemini_safety": ""
+      },
+      "response": {
+        "id": "oracle",
+        "model": "source",
+        "created_at": 0,
+        "object": "response",
+        "status": "completed",
+        "output": [
+          {
+            "id": "oracle_msg",
+            "type": "message",
+            "role": "assistant",
+            "status": "completed",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "Hello",
+                "annotations": []
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "input_tokens": 16,
+          "output_tokens": 2,
+          "total_tokens": 18,
+          "input_tokens_details": {
+            "cached_tokens": 4
+          }
+        }
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "id": "oracle",
+        "model": "source",
+        "object": "chat.completion",
+        "created": 0,
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Hello"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 16,
+          "completion_tokens": 2,
+          "total_tokens": 18,
+          "billing_usage": {
+            "source": "oai_responses",
+            "semantic": "openai",
+            "openai_usage": {
+              "prompt_tokens": 0,
+              "completion_tokens": 0,
+              "total_tokens": 18,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "text_tokens": 0,
+                "audio_tokens": 0,
+                "image_tokens": 0
+              },
+              "completion_tokens_details": {
+                "text_tokens": 0,
+                "audio_tokens": 0,
+                "image_tokens": 0,
+                "reasoning_tokens": 0
+              },
+              "input_tokens": 16,
+              "output_tokens": 2,
+              "input_tokens_details": {
+                "cached_tokens": 4,
+                "text_tokens": 0,
+                "audio_tokens": 0,
+                "image_tokens": 0
+              },
+              "claude_cache_creation_5_m_tokens": 0,
+              "claude_cache_creation_1_h_tokens": 0
+            }
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 4,
+            "text_tokens": 0,
+            "audio_tokens": 0,
+            "image_tokens": 0
+          },
+          "completion_tokens_details": {
+            "text_tokens": 0,
+            "audio_tokens": 0,
+            "image_tokens": 0,
+            "reasoning_tokens": 0
+          },
+          "input_tokens": 16,
+          "output_tokens": 2,
+          "input_tokens_details": null,
+          "claude_cache_creation_5_m_tokens": 0,
+          "claude_cache_creation_1_h_tokens": 0
+        }
+      },
+      "usage": {
+        "prompt_tokens": 16,
+        "completion_tokens": 2,
+        "total_tokens": 18,
+        "billing_usage": {
+          "source": "oai_responses",
+          "semantic": "openai",
+          "openai_usage": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 18,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "text_tokens": 0,
+              "audio_tokens": 0,
+              "image_tokens": 0
+            },
+            "completion_tokens_details": {
+              "text_tokens": 0,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "reasoning_tokens": 0
+            },
+            "input_tokens": 16,
+            "output_tokens": 2,
+            "input_tokens_details": {
+              "cached_tokens": 4,
+              "text_tokens": 0,
+              "audio_tokens": 0,
+              "image_tokens": 0
+            },
+            "claude_cache_creation_5_m_tokens": 0,
+            "claude_cache_creation_1_h_tokens": 0
+          }
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 4,
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "input_tokens": 16,
+        "output_tokens": 2,
+        "input_tokens_details": null,
+        "claude_cache_creation_5_m_tokens": 0,
+        "claude_cache_creation_1_h_tokens": 0
+      },
+      "converter": "openai_responses_to_openai_chat_completions",
+      "quality": "good",
+      "steps": [
+        {
+          "Converter": "openai_responses_to_openai_chat_completions",
+          "From": "openai_responses",
+          "To": "openai"
+        }
+      ]
+    }
+  },
+  {
+    "name": "stream-responses-to-chat",
+    "input": {
+      "kind": "stream",
+      "from": "responses",
+      "to": "chat",
+      "options": {
+        "model": "target",
+        "id": "oracle",
+        "created": 0,
+        "include_usage": true,
+        "emit_sequence_number": true,
+        "normalize_volatile": true,
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "gemini_safety": ""
+      },
+      "streamchunks": [
+        {
+          "type": "response.created",
+          "response": {
+            "id": "oracle",
+            "model": "source",
+            "created_at": 0,
+            "object": "response",
+            "status": "in_progress",
+            "output": [],
+            "usage": null
+          }
+        },
+        {
+          "type": "response.output_item.added",
+          "output_index": 0,
+          "item": {
+            "id": "oracle_msg",
+            "type": "message",
+            "role": "assistant",
+            "status": "in_progress",
+            "content": []
+          }
+        },
+        {
+          "type": "response.output_text.delta",
+          "output_index": 0,
+          "content_index": 0,
+          "item_id": "oracle_msg",
+          "delta": "Hello"
+        },
+        {
+          "type": "response.completed",
+          "response": {
+            "id": "oracle",
+            "model": "source",
+            "created_at": 0,
+            "object": "response",
+            "status": "completed",
+            "output": [
+              {
+                "id": "oracle_msg",
+                "type": "message",
+                "role": "assistant",
+                "status": "completed",
+                "content": [
+                  {
+                    "type": "output_text",
+                    "text": "Hello",
+                    "annotations": []
+                  }
+                ]
+              }
+            ],
+            "usage": {
+              "input_tokens": 16,
+              "output_tokens": 2,
+              "total_tokens": 18,
+              "input_tokens_details": {
+                "cached_tokens": 4
+              }
+            }
+          }
+        }
+      ]
+    },
+    "expected": {
+      "ok": true,
+      "usage": {
+        "prompt_tokens": 16,
+        "completion_tokens": 2,
+        "total_tokens": 18,
+        "billing_usage": {
+          "source": "oai_responses",
+          "semantic": "openai",
+          "openai_usage": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 18,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "text_tokens": 0,
+              "audio_tokens": 0,
+              "image_tokens": 0
+            },
+            "completion_tokens_details": {
+              "text_tokens": 0,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "reasoning_tokens": 0
+            },
+            "input_tokens": 16,
+            "output_tokens": 2,
+            "input_tokens_details": {
+              "cached_tokens": 4,
+              "text_tokens": 0,
+              "audio_tokens": 0,
+              "image_tokens": 0
+            },
+            "claude_cache_creation_5_m_tokens": 0,
+            "claude_cache_creation_1_h_tokens": 0
+          }
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 4,
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "input_tokens": 16,
+        "output_tokens": 2,
+        "input_tokens_details": null,
+        "claude_cache_creation_5_m_tokens": 0,
+        "claude_cache_creation_1_h_tokens": 0
+      },
+      "events": [
+        {
+          "id": "oracle",
+          "object": "chat.completion.chunk",
+          "created": 0,
+          "model": "source",
+          "system_fingerprint": null,
+          "choices": [
+            {
+              "delta": {
+                "content": "",
+                "role": "assistant"
+              },
+              "logprobs": null,
+              "finish_reason": null,
+              "index": 0
+            }
+          ],
+          "usage": null
+        },
+        {
+          "id": "oracle",
+          "object": "chat.completion.chunk",
+          "created": 0,
+          "model": "source",
+          "system_fingerprint": null,
+          "choices": [
+            {
+              "delta": {
+                "content": "Hello"
+              },
+              "logprobs": null,
+              "finish_reason": null,
+              "index": 0
+            }
+          ],
+          "usage": null
+        },
+        {
+          "id": "oracle",
+          "object": "chat.completion.chunk",
+          "created": 0,
+          "model": "source",
+          "system_fingerprint": null,
+          "choices": [
+            {
+              "delta": {},
+              "logprobs": null,
+              "finish_reason": "stop",
+              "index": 0
+            }
+          ],
+          "usage": null
+        },
+        {
+          "id": "oracle",
+          "object": "chat.completion.chunk",
+          "created": 0,
+          "model": "source",
+          "system_fingerprint": null,
+          "choices": [],
+          "usage": {
+            "prompt_tokens": 16,
+            "completion_tokens": 2,
+            "total_tokens": 18,
+            "billing_usage": {
+              "source": "oai_responses",
+              "semantic": "openai",
+              "openai_usage": {
+                "prompt_tokens": 0,
+                "completion_tokens": 0,
+                "total_tokens": 18,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0,
+                  "text_tokens": 0,
+                  "audio_tokens": 0,
+                  "image_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "text_tokens": 0,
+                  "audio_tokens": 0,
+                  "image_tokens": 0,
+                  "reasoning_tokens": 0
+                },
+                "input_tokens": 16,
+                "output_tokens": 2,
+                "input_tokens_details": {
+                  "cached_tokens": 4,
+                  "text_tokens": 0,
+                  "audio_tokens": 0,
+                  "image_tokens": 0
+                },
+                "claude_cache_creation_5_m_tokens": 0,
+                "claude_cache_creation_1_h_tokens": 0
+              }
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 4,
+              "text_tokens": 0,
+              "audio_tokens": 0,
+              "image_tokens": 0
+            },
+            "completion_tokens_details": {
+              "text_tokens": 0,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "reasoning_tokens": 0
+            },
+            "input_tokens": 16,
+            "output_tokens": 2,
+            "input_tokens_details": null,
+            "claude_cache_creation_5_m_tokens": 0,
+            "claude_cache_creation_1_h_tokens": 0
+          }
+        }
+      ],
+      "converter": "openai_responses_to_openai_chat_completions",
+      "quality": "good",
+      "steps": [
+        {
+          "Converter": "openai_responses_to_openai_chat_completions",
+          "From": "openai_responses",
+          "To": "openai"
+        }
+      ]
+    }
+  },
+  {
+    "name": "request-responses-to-claude",
+    "input": {
+      "kind": "request",
+      "from": "responses",
+      "to": "claude",
+      "options": {
+        "model": "target",
+        "id": "oracle",
+        "created": 0,
+        "include_usage": true,
+        "emit_sequence_number": true,
+        "normalize_volatile": true,
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "gemini_safety": ""
+      },
+      "request": {
+        "model": "source",
+        "max_output_tokens": 64,
+        "temperature": 0,
+        "top_p": 0,
+        "stream": true,
+        "instructions": "System instruction",
+        "input": "Hello",
+        "store": false,
+        "parallel_tool_calls": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "source",
+        "system": [
+          {
+            "type": "text",
+            "text": "System instruction"
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Hello"
+              }
+            ]
+          }
+        ],
+        "max_tokens": 64,
+        "temperature": 0,
+        "top_p": 0,
+        "stream": true
+      },
+      "diagnostics": [
+        {
+          "code": "tool_choice_without_tools",
+          "path": "tool_choice",
+          "message": "the target request has no function tools, so tool_choice and parallel_tool_calls were omitted",
+          "severity": "warning",
+          "from": "openai_responses",
+          "to": "claude"
+        }
+      ],
+      "converter": "openai_responses_to_claude_messages",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "openai_responses_to_claude_messages",
+          "From": "openai_responses",
+          "To": "claude"
+        }
+      ]
+    }
+  },
+  {
+    "name": "response-responses-to-claude",
+    "input": {
+      "kind": "response",
+      "from": "responses",
+      "to": "claude",
+      "options": {
+        "model": "target",
+        "id": "oracle",
+        "created": 0,
+        "include_usage": true,
+        "emit_sequence_number": true,
+        "normalize_volatile": true,
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "gemini_safety": ""
+      },
+      "response": {
+        "id": "oracle",
+        "model": "source",
+        "created_at": 0,
+        "object": "response",
+        "status": "completed",
+        "output": [
+          {
+            "id": "oracle_msg",
+            "type": "message",
+            "role": "assistant",
+            "status": "completed",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "Hello",
+                "annotations": []
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "input_tokens": 16,
+          "output_tokens": 2,
+          "total_tokens": 18,
+          "input_tokens_details": {
+            "cached_tokens": 4
+          }
+        }
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "id": "oracle",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "Hello"
+          }
+        ],
+        "stop_reason": "end_turn",
+        "model": "source",
+        "usage": {
+          "input_tokens": 12,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 4,
+          "output_tokens": 2,
+          "claude_cache_creation_5_m_tokens": 0,
+          "claude_cache_creation_1_h_tokens": 0,
+          "billing_usage": {
+            "source": "oai_responses",
+            "semantic": "openai",
+            "openai_usage": {
+              "prompt_tokens": 0,
+              "completion_tokens": 0,
+              "total_tokens": 18,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "text_tokens": 0,
+                "audio_tokens": 0,
+                "image_tokens": 0
+              },
+              "completion_tokens_details": {
+                "text_tokens": 0,
+                "audio_tokens": 0,
+                "image_tokens": 0,
+                "reasoning_tokens": 0
+              },
+              "input_tokens": 16,
+              "output_tokens": 2,
+              "input_tokens_details": {
+                "cached_tokens": 4,
+                "text_tokens": 0,
+                "audio_tokens": 0,
+                "image_tokens": 0
+              },
+              "claude_cache_creation_5_m_tokens": 0,
+              "claude_cache_creation_1_h_tokens": 0
+            }
+          }
+        }
+      },
+      "usage": {
+        "prompt_tokens": 16,
+        "completion_tokens": 2,
+        "total_tokens": 18,
+        "billing_usage": {
+          "source": "oai_responses",
+          "semantic": "openai",
+          "openai_usage": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 18,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "text_tokens": 0,
+              "audio_tokens": 0,
+              "image_tokens": 0
+            },
+            "completion_tokens_details": {
+              "text_tokens": 0,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "reasoning_tokens": 0
+            },
+            "input_tokens": 16,
+            "output_tokens": 2,
+            "input_tokens_details": {
+              "cached_tokens": 4,
+              "text_tokens": 0,
+              "audio_tokens": 0,
+              "image_tokens": 0
+            },
+            "claude_cache_creation_5_m_tokens": 0,
+            "claude_cache_creation_1_h_tokens": 0
+          }
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 4,
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "input_tokens": 16,
+        "output_tokens": 2,
+        "input_tokens_details": null,
+        "claude_cache_creation_5_m_tokens": 0,
+        "claude_cache_creation_1_h_tokens": 0
+      },
+      "converter": "openai_responses_to_claude_messages",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "openai_responses_to_claude_messages",
+          "From": "openai_responses",
+          "To": "claude"
+        }
+      ]
+    }
+  },
+  {
+    "name": "stream-responses-to-claude",
+    "input": {
+      "kind": "stream",
+      "from": "responses",
+      "to": "claude",
+      "options": {
+        "model": "target",
+        "id": "oracle",
+        "created": 0,
+        "include_usage": true,
+        "emit_sequence_number": true,
+        "normalize_volatile": true,
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "gemini_safety": ""
+      },
+      "streamchunks": [
+        {
+          "type": "response.created",
+          "response": {
+            "id": "oracle",
+            "model": "source",
+            "created_at": 0,
+            "object": "response",
+            "status": "in_progress",
+            "output": [],
+            "usage": null
+          }
+        },
+        {
+          "type": "response.output_item.added",
+          "output_index": 0,
+          "item": {
+            "id": "oracle_msg",
+            "type": "message",
+            "role": "assistant",
+            "status": "in_progress",
+            "content": []
+          }
+        },
+        {
+          "type": "response.output_text.delta",
+          "output_index": 0,
+          "content_index": 0,
+          "item_id": "oracle_msg",
+          "delta": "Hello"
+        },
+        {
+          "type": "response.completed",
+          "response": {
+            "id": "oracle",
+            "model": "source",
+            "created_at": 0,
+            "object": "response",
+            "status": "completed",
+            "output": [
+              {
+                "id": "oracle_msg",
+                "type": "message",
+                "role": "assistant",
+                "status": "completed",
+                "content": [
+                  {
+                    "type": "output_text",
+                    "text": "Hello",
+                    "annotations": []
+                  }
+                ]
+              }
+            ],
+            "usage": {
+              "input_tokens": 16,
+              "output_tokens": 2,
+              "total_tokens": 18,
+              "input_tokens_details": {
+                "cached_tokens": 4
+              }
+            }
+          }
+        }
+      ]
+    },
+    "expected": {
+      "ok": true,
+      "usage": {
+        "prompt_tokens": 16,
+        "completion_tokens": 2,
+        "total_tokens": 18,
+        "billing_usage": {
+          "source": "oai_responses",
+          "semantic": "openai",
+          "openai_usage": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 18,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "text_tokens": 0,
+              "audio_tokens": 0,
+              "image_tokens": 0
+            },
+            "completion_tokens_details": {
+              "text_tokens": 0,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "reasoning_tokens": 0
+            },
+            "input_tokens": 16,
+            "output_tokens": 2,
+            "input_tokens_details": {
+              "cached_tokens": 4,
+              "text_tokens": 0,
+              "audio_tokens": 0,
+              "image_tokens": 0
+            },
+            "claude_cache_creation_5_m_tokens": 0,
+            "claude_cache_creation_1_h_tokens": 0
+          }
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 4,
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "input_tokens": 16,
+        "output_tokens": 2,
+        "input_tokens_details": null,
+        "claude_cache_creation_5_m_tokens": 0,
+        "claude_cache_creation_1_h_tokens": 0
+      },
+      "events": [
+        {
+          "type": "message_start",
+          "message": {
+            "type": "message",
+            "model": "source",
+            "usage": {
+              "input_tokens": 0,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "output_tokens": 0,
+              "claude_cache_creation_5_m_tokens": 0,
+              "claude_cache_creation_1_h_tokens": 0
+            },
+            "role": "assistant",
+            "id": "oracle",
+            "content": []
+          }
+        },
+        {
+          "type": "content_block_start",
+          "index": 0,
+          "content_block": {
+            "type": "text",
+            "text": ""
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "text_delta",
+            "text": "Hello"
+          }
+        },
+        {
+          "type": "content_block_stop",
+          "index": 0
+        },
+        {
+          "type": "message_delta",
+          "usage": {
+            "input_tokens": 12,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4,
+            "output_tokens": 2,
+            "claude_cache_creation_5_m_tokens": 0,
+            "claude_cache_creation_1_h_tokens": 0,
+            "billing_usage": {
+              "source": "oai_responses",
+              "semantic": "openai",
+              "openai_usage": {
+                "prompt_tokens": 0,
+                "completion_tokens": 0,
+                "total_tokens": 18,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0,
+                  "text_tokens": 0,
+                  "audio_tokens": 0,
+                  "image_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "text_tokens": 0,
+                  "audio_tokens": 0,
+                  "image_tokens": 0,
+                  "reasoning_tokens": 0
+                },
+                "input_tokens": 16,
+                "output_tokens": 2,
+                "input_tokens_details": {
+                  "cached_tokens": 4,
+                  "text_tokens": 0,
+                  "audio_tokens": 0,
+                  "image_tokens": 0
+                },
+                "claude_cache_creation_5_m_tokens": 0,
+                "claude_cache_creation_1_h_tokens": 0
+              }
+            }
+          },
+          "delta": {
+            "stop_reason": "end_turn"
+          }
+        },
+        {
+          "type": "message_stop"
+        }
+      ],
+      "converter": "openai_responses_to_claude_messages",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "openai_responses_to_claude_messages",
+          "From": "openai_responses",
+          "To": "claude"
+        }
+      ]
+    }
+  },
+  {
+    "name": "request-responses-to-gemini",
+    "input": {
+      "kind": "request",
+      "from": "responses",
+      "to": "gemini",
+      "options": {
+        "model": "target",
+        "id": "oracle",
+        "created": 0,
+        "include_usage": true,
+        "emit_sequence_number": true,
+        "normalize_volatile": true,
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "gemini_safety": ""
+      },
+      "request": {
+        "model": "source",
+        "max_output_tokens": 64,
+        "temperature": 0,
+        "top_p": 0,
+        "stream": true,
+        "instructions": "System instruction",
+        "input": "Hello",
+        "store": false,
+        "parallel_tool_calls": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Hello"
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "temperature": 0,
+          "topP": 0,
+          "maxOutputTokens": 64
+        },
+        "systemInstruction": {
+          "parts": [
+            {
+              "text": "System instruction"
+            }
+          ]
+        }
+      },
+      "diagnostics": [
+        {
+          "code": "tool_choice_without_tools",
+          "path": "tool_choice",
+          "message": "the target request has no function tools, so tool_choice and parallel_tool_calls were omitted",
+          "severity": "warning",
+          "from": "openai_responses",
+          "to": "gemini"
+        }
+      ],
+      "converter": "openai_responses_to_gemini_generate_content",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "openai_responses_to_gemini_generate_content",
+          "From": "openai_responses",
+          "To": "gemini"
+        }
+      ]
+    }
+  },
+  {
+    "name": "response-responses-to-gemini",
+    "input": {
+      "kind": "response",
+      "from": "responses",
+      "to": "gemini",
+      "options": {
+        "model": "target",
+        "id": "oracle",
+        "created": 0,
+        "include_usage": true,
+        "emit_sequence_number": true,
+        "normalize_volatile": true,
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "gemini_safety": ""
+      },
+      "response": {
+        "id": "oracle",
+        "model": "source",
+        "created_at": 0,
+        "object": "response",
+        "status": "completed",
+        "output": [
+          {
+            "id": "oracle_msg",
+            "type": "message",
+            "role": "assistant",
+            "status": "completed",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "Hello",
+                "annotations": []
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "input_tokens": 16,
+          "output_tokens": 2,
+          "total_tokens": 18,
+          "input_tokens_details": {
+            "cached_tokens": 4
+          }
+        }
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "candidates": [
+          {
+            "content": {
+              "role": "model",
+              "parts": [
+                {
+                  "text": "Hello"
+                }
+              ]
+            },
+            "finishReason": "STOP",
+            "index": 0,
+            "safetyRatings": []
+          }
+        ],
+        "usageMetadata": {
+          "promptTokenCount": 16,
+          "toolUsePromptTokenCount": 0,
+          "candidatesTokenCount": 2,
+          "totalTokenCount": 18,
+          "thoughtsTokenCount": 0,
+          "cachedContentTokenCount": 0,
+          "promptTokensDetails": null,
+          "toolUsePromptTokensDetails": null,
+          "candidatesTokensDetails": null,
+          "billing_usage": {
+            "source": "oai_responses",
+            "semantic": "openai",
+            "openai_usage": {
+              "prompt_tokens": 0,
+              "completion_tokens": 0,
+              "total_tokens": 18,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "text_tokens": 0,
+                "audio_tokens": 0,
+                "image_tokens": 0
+              },
+              "completion_tokens_details": {
+                "text_tokens": 0,
+                "audio_tokens": 0,
+                "image_tokens": 0,
+                "reasoning_tokens": 0
+              },
+              "input_tokens": 16,
+              "output_tokens": 2,
+              "input_tokens_details": {
+                "cached_tokens": 4,
+                "text_tokens": 0,
+                "audio_tokens": 0,
+                "image_tokens": 0
+              },
+              "claude_cache_creation_5_m_tokens": 0,
+              "claude_cache_creation_1_h_tokens": 0
+            }
+          }
+        }
+      },
+      "usage": {
+        "prompt_tokens": 16,
+        "completion_tokens": 2,
+        "total_tokens": 18,
+        "billing_usage": {
+          "source": "oai_responses",
+          "semantic": "openai",
+          "openai_usage": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 18,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "text_tokens": 0,
+              "audio_tokens": 0,
+              "image_tokens": 0
+            },
+            "completion_tokens_details": {
+              "text_tokens": 0,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "reasoning_tokens": 0
+            },
+            "input_tokens": 16,
+            "output_tokens": 2,
+            "input_tokens_details": {
+              "cached_tokens": 4,
+              "text_tokens": 0,
+              "audio_tokens": 0,
+              "image_tokens": 0
+            },
+            "claude_cache_creation_5_m_tokens": 0,
+            "claude_cache_creation_1_h_tokens": 0
+          }
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "input_tokens": 16,
+        "output_tokens": 2,
+        "input_tokens_details": {
+          "cached_tokens": 4,
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0
+        },
+        "claude_cache_creation_5_m_tokens": 0,
+        "claude_cache_creation_1_h_tokens": 0
+      },
+      "converter": "openai_responses_to_gemini_generate_content",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "openai_responses_to_openai_chat_completions",
+          "From": "openai_responses",
+          "To": "openai"
+        },
+        {
+          "Converter": "openai_chat_completions_to_gemini_generate_content",
+          "From": "openai",
+          "To": "gemini"
+        }
+      ]
+    }
+  },
+  {
+    "name": "stream-responses-to-gemini",
+    "input": {
+      "kind": "stream",
+      "from": "responses",
+      "to": "gemini",
+      "options": {
+        "model": "target",
+        "id": "oracle",
+        "created": 0,
+        "include_usage": true,
+        "emit_sequence_number": true,
+        "normalize_volatile": true,
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "gemini_safety": ""
+      },
+      "streamchunks": [
+        {
+          "type": "response.created",
+          "response": {
+            "id": "oracle",
+            "model": "source",
+            "created_at": 0,
+            "object": "response",
+            "status": "in_progress",
+            "output": [],
+            "usage": null
+          }
+        },
+        {
+          "type": "response.output_item.added",
+          "output_index": 0,
+          "item": {
+            "id": "oracle_msg",
+            "type": "message",
+            "role": "assistant",
+            "status": "in_progress",
+            "content": []
+          }
+        },
+        {
+          "type": "response.output_text.delta",
+          "output_index": 0,
+          "content_index": 0,
+          "item_id": "oracle_msg",
+          "delta": "Hello"
+        },
+        {
+          "type": "response.completed",
+          "response": {
+            "id": "oracle",
+            "model": "source",
+            "created_at": 0,
+            "object": "response",
+            "status": "completed",
+            "output": [
+              {
+                "id": "oracle_msg",
+                "type": "message",
+                "role": "assistant",
+                "status": "completed",
+                "content": [
+                  {
+                    "type": "output_text",
+                    "text": "Hello",
+                    "annotations": []
+                  }
+                ]
+              }
+            ],
+            "usage": {
+              "input_tokens": 16,
+              "output_tokens": 2,
+              "total_tokens": 18,
+              "input_tokens_details": {
+                "cached_tokens": 4
+              }
+            }
+          }
+        }
+      ]
+    },
+    "expected": {
+      "ok": true,
+      "usage": {
+        "prompt_tokens": 16,
+        "completion_tokens": 2,
+        "total_tokens": 18,
+        "billing_usage": {
+          "source": "oai_responses",
+          "semantic": "openai",
+          "openai_usage": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 18,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "text_tokens": 0,
+              "audio_tokens": 0,
+              "image_tokens": 0
+            },
+            "completion_tokens_details": {
+              "text_tokens": 0,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "reasoning_tokens": 0
+            },
+            "input_tokens": 16,
+            "output_tokens": 2,
+            "input_tokens_details": {
+              "cached_tokens": 4,
+              "text_tokens": 0,
+              "audio_tokens": 0,
+              "image_tokens": 0
+            },
+            "claude_cache_creation_5_m_tokens": 0,
+            "claude_cache_creation_1_h_tokens": 0
+          }
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 4,
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "input_tokens": 16,
+        "output_tokens": 2,
+        "input_tokens_details": {
+          "cached_tokens": 4,
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0
+        },
+        "claude_cache_creation_5_m_tokens": 0,
+        "claude_cache_creation_1_h_tokens": 0
+      },
+      "events": [
+        {
+          "candidates": [
+            {
+              "content": {
+                "role": "model",
+                "parts": [
+                  {
+                    "text": "Hello"
+                  }
+                ]
+              },
+              "finishReason": null,
+              "index": 0,
+              "safetyRatings": []
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 0,
+            "toolUsePromptTokenCount": 0,
+            "candidatesTokenCount": 0,
+            "totalTokenCount": 0,
+            "thoughtsTokenCount": 0,
+            "cachedContentTokenCount": 0,
+            "promptTokensDetails": null,
+            "toolUsePromptTokensDetails": null,
+            "candidatesTokensDetails": null
+          }
+        },
+        {
+          "candidates": [
+            {
+              "content": {
+                "role": "model",
+                "parts": []
+              },
+              "finishReason": "STOP",
+              "index": 0,
+              "safetyRatings": []
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 0,
+            "toolUsePromptTokenCount": 0,
+            "candidatesTokenCount": 0,
+            "totalTokenCount": 0,
+            "thoughtsTokenCount": 0,
+            "cachedContentTokenCount": 0,
+            "promptTokensDetails": null,
+            "toolUsePromptTokensDetails": null,
+            "candidatesTokensDetails": null
+          }
+        },
+        {
+          "candidates": [],
+          "usageMetadata": {
+            "promptTokenCount": 16,
+            "toolUsePromptTokenCount": 0,
+            "candidatesTokenCount": 2,
+            "totalTokenCount": 18,
+            "thoughtsTokenCount": 0,
+            "cachedContentTokenCount": 0,
+            "promptTokensDetails": null,
+            "toolUsePromptTokensDetails": null,
+            "candidatesTokensDetails": null,
+            "billing_usage": {
+              "source": "oai_responses",
+              "semantic": "openai",
+              "openai_usage": {
+                "prompt_tokens": 0,
+                "completion_tokens": 0,
+                "total_tokens": 18,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0,
+                  "text_tokens": 0,
+                  "audio_tokens": 0,
+                  "image_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "text_tokens": 0,
+                  "audio_tokens": 0,
+                  "image_tokens": 0,
+                  "reasoning_tokens": 0
+                },
+                "input_tokens": 16,
+                "output_tokens": 2,
+                "input_tokens_details": {
+                  "cached_tokens": 4,
+                  "text_tokens": 0,
+                  "audio_tokens": 0,
+                  "image_tokens": 0
+                },
+                "claude_cache_creation_5_m_tokens": 0,
+                "claude_cache_creation_1_h_tokens": 0
+              }
+            }
+          }
+        }
+      ],
+      "converter": "openai_responses_to_gemini_generate_content",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "openai_responses_to_openai_chat_completions",
+          "From": "openai_responses",
+          "To": "openai"
+        },
+        {
+          "Converter": "openai_chat_completions_to_gemini_generate_content",
+          "From": "openai",
+          "To": "gemini"
+        }
+      ]
+    }
+  },
+  {
+    "name": "request-claude-to-chat",
+    "input": {
+      "kind": "request",
+      "from": "claude",
+      "to": "chat",
+      "options": {
+        "model": "target",
+        "id": "oracle",
+        "created": 0,
+        "include_usage": true,
+        "emit_sequence_number": true,
+        "normalize_volatile": true,
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "gemini_safety": ""
+      },
+      "request": {
+        "model": "source",
+        "max_tokens": 64,
+        "temperature": 0,
+        "top_p": 0,
+        "stream": true,
+        "system": "System instruction",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "source",
+        "messages": [
+          {
+            "role": "system",
+            "content": "System instruction"
+          },
+          {
+            "role": "user",
+            "content": "Hello"
+          }
+        ],
+        "stream": true,
+        "max_tokens": 64,
+        "temperature": 0,
+        "top_p": 0
+      },
+      "converter": "anthropic_messages_to_openai_chat_completions",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "anthropic_messages_to_openai_chat_completions",
+          "From": "claude",
+          "To": "openai"
+        }
+      ]
+    }
+  },
+  {
+    "name": "response-claude-to-chat",
+    "input": {
+      "kind": "response",
+      "from": "claude",
+      "to": "chat",
+      "options": {
+        "model": "target",
+        "id": "oracle",
+        "created": 0,
+        "include_usage": true,
+        "emit_sequence_number": true,
+        "normalize_volatile": true,
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "gemini_safety": ""
+      },
+      "response": {
+        "id": "oracle",
+        "model": "source",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "Hello"
+          }
+        ],
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 12,
+          "output_tokens": 2,
+          "cache_read_input_tokens": 4
+        }
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "id": "oracle",
+        "model": "source",
+        "object": "chat.completion",
+        "created": 0,
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Hello"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 16,
+          "completion_tokens": 2,
+          "total_tokens": 18,
+          "usage_semantic": "openai",
+          "usage_source": "anthropic",
+          "billing_usage": {
+            "source": "claude_messages",
+            "semantic": "anthropic",
+            "claude_usage": {
+              "input_tokens": 12,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 4,
+              "output_tokens": 2,
+              "claude_cache_creation_5_m_tokens": 0,
+              "claude_cache_creation_1_h_tokens": 0
+            }
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 4,
+            "text_tokens": 0,
+            "audio_tokens": 0,
+            "image_tokens": 0
+          },
+          "completion_tokens_details": {
+            "text_tokens": 0,
+            "audio_tokens": 0,
+            "image_tokens": 0,
+            "reasoning_tokens": 0
+          },
+          "input_tokens": 16,
+          "output_tokens": 0,
+          "input_tokens_details": null,
+          "claude_cache_creation_5_m_tokens": 0,
+          "claude_cache_creation_1_h_tokens": 0
+        }
+      },
+      "usage": {
+        "prompt_tokens": 16,
+        "completion_tokens": 2,
+        "total_tokens": 18,
+        "usage_semantic": "openai",
+        "usage_source": "anthropic",
+        "billing_usage": {
+          "source": "claude_messages",
+          "semantic": "anthropic",
+          "claude_usage": {
+            "input_tokens": 12,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4,
+            "output_tokens": 2,
+            "claude_cache_creation_5_m_tokens": 0,
+            "claude_cache_creation_1_h_tokens": 0
+          }
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 4,
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "input_tokens": 16,
+        "output_tokens": 0,
+        "input_tokens_details": null,
+        "claude_cache_creation_5_m_tokens": 0,
+        "claude_cache_creation_1_h_tokens": 0
+      },
+      "converter": "anthropic_messages_to_openai_chat_completions",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "anthropic_messages_to_openai_chat_completions",
+          "From": "claude",
+          "To": "openai"
+        }
+      ]
+    }
+  },
+  {
+    "name": "stream-claude-to-chat",
+    "input": {
+      "kind": "stream",
+      "from": "claude",
+      "to": "chat",
+      "options": {
+        "model": "target",
+        "id": "oracle",
+        "created": 0,
+        "include_usage": true,
+        "emit_sequence_number": true,
+        "normalize_volatile": true,
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "gemini_safety": ""
+      },
+      "streamchunks": [
+        {
+          "type": "message_start",
+          "message": {
+            "id": "oracle",
+            "model": "source",
+            "role": "assistant",
+            "usage": {
+              "input_tokens": 12,
+              "output_tokens": 0,
+              "cache_read_input_tokens": 4
+            }
+          }
+        },
+        {
+          "type": "content_block_start",
+          "index": 0,
+          "content_block": {
+            "type": "text",
+            "text": ""
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "text_delta",
+            "text": "Hello"
+          }
+        },
+        {
+          "type": "content_block_stop",
+          "index": 0
+        },
+        {
+          "type": "message_delta",
+          "delta": {
+            "stop_reason": "end_turn"
+          },
+          "usage": {
+            "output_tokens": 2
+          }
+        },
+        {
+          "type": "message_stop"
+        }
+      ]
+    },
+    "expected": {
+      "ok": true,
+      "usage": {
+        "prompt_tokens": 16,
+        "completion_tokens": 2,
+        "total_tokens": 18,
+        "usage_semantic": "openai",
+        "usage_source": "anthropic",
+        "billing_usage": {
+          "source": "claude_messages",
+          "semantic": "anthropic",
+          "claude_usage": {
+            "input_tokens": 12,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4,
+            "output_tokens": 2,
+            "claude_cache_creation_5_m_tokens": 0,
+            "claude_cache_creation_1_h_tokens": 0
+          }
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 4,
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "input_tokens": 16,
+        "output_tokens": 0,
+        "input_tokens_details": null,
+        "claude_cache_creation_5_m_tokens": 0,
+        "claude_cache_creation_1_h_tokens": 0
+      },
+      "events": [
+        {
+          "id": "oracle",
+          "object": "chat.completion.chunk",
+          "created": 0,
+          "model": "source",
+          "system_fingerprint": null,
+          "choices": [
+            {
+              "delta": {
+                "content": "",
+                "role": "assistant"
+              },
+              "logprobs": null,
+              "finish_reason": null,
+              "index": 0
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 16,
+            "completion_tokens": 0,
+            "total_tokens": 16,
+            "usage_semantic": "openai",
+            "usage_source": "anthropic",
+            "billing_usage": {
+              "source": "claude_messages",
+              "semantic": "anthropic",
+              "claude_usage": {
+                "input_tokens": 12,
+                "cache_creation_input_tokens": 0,
+                "cache_read_input_tokens": 4,
+                "output_tokens": 0,
+                "claude_cache_creation_5_m_tokens": 0,
+                "claude_cache_creation_1_h_tokens": 0
+              }
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 4,
+              "text_tokens": 0,
+              "audio_tokens": 0,
+              "image_tokens": 0
+            },
+            "completion_tokens_details": {
+              "text_tokens": 0,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "reasoning_tokens": 0
+            },
+            "input_tokens": 16,
+            "output_tokens": 0,
+            "input_tokens_details": null,
+            "claude_cache_creation_5_m_tokens": 0,
+            "claude_cache_creation_1_h_tokens": 0
+          }
+        },
+        {
+          "id": "",
+          "object": "chat.completion.chunk",
+          "created": 0,
+          "model": "",
+          "system_fingerprint": null,
+          "choices": [
+            {
+              "delta": {
+                "content": ""
+              },
+              "logprobs": null,
+              "finish_reason": null,
+              "index": 0
+            }
+          ],
+          "usage": null
+        },
+        {
+          "id": "",
+          "object": "chat.completion.chunk",
+          "created": 0,
+          "model": "",
+          "system_fingerprint": null,
+          "choices": [
+            {
+              "delta": {
+                "content": "Hello"
+              },
+              "logprobs": null,
+              "finish_reason": null,
+              "index": 0
+            }
+          ],
+          "usage": null
+        },
+        {
+          "id": "",
+          "object": "chat.completion.chunk",
+          "created": 0,
+          "model": "",
+          "system_fingerprint": null,
+          "choices": [
+            {
+              "delta": {},
+              "logprobs": null,
+              "finish_reason": "stop",
+              "index": 0
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 0,
+            "completion_tokens": 2,
+            "total_tokens": 2,
+            "usage_semantic": "openai",
+            "usage_source": "anthropic",
+            "billing_usage": {
+              "source": "claude_messages",
+              "semantic": "anthropic",
+              "claude_usage": {
+                "input_tokens": 0,
+                "cache_creation_input_tokens": 0,
+                "cache_read_input_tokens": 0,
+                "output_tokens": 2,
+                "claude_cache_creation_5_m_tokens": 0,
+                "claude_cache_creation_1_h_tokens": 0
+              }
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "text_tokens": 0,
+              "audio_tokens": 0,
+              "image_tokens": 0
+            },
+            "completion_tokens_details": {
+              "text_tokens": 0,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "reasoning_tokens": 0
+            },
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "input_tokens_details": null,
+            "claude_cache_creation_5_m_tokens": 0,
+            "claude_cache_creation_1_h_tokens": 0
+          }
+        }
+      ],
+      "converter": "anthropic_messages_to_openai_chat_completions",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "anthropic_messages_to_openai_chat_completions",
+          "From": "claude",
+          "To": "openai"
+        }
+      ]
+    }
+  },
+  {
+    "name": "request-claude-to-responses",
+    "input": {
+      "kind": "request",
+      "from": "claude",
+      "to": "responses",
+      "options": {
+        "model": "target",
+        "id": "oracle",
+        "created": 0,
+        "include_usage": true,
+        "emit_sequence_number": true,
+        "normalize_volatile": true,
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "gemini_safety": ""
+      },
+      "request": {
+        "model": "source",
+        "max_tokens": 64,
+        "temperature": 0,
+        "top_p": 0,
+        "stream": true,
+        "system": "System instruction",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "source",
+        "input": [
+          {
+            "content": "Hello",
+            "role": "user"
+          }
+        ],
+        "instructions": "System instruction",
+        "max_output_tokens": 64,
+        "stream": true,
+        "temperature": 0,
+        "top_p": 0
+      },
+      "converter": "claude_messages_to_openai_responses",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "claude_messages_to_openai_responses",
+          "From": "claude",
+          "To": "openai_responses"
+        }
+      ]
+    }
+  },
+  {
+    "name": "response-claude-to-responses",
+    "input": {
+      "kind": "response",
+      "from": "claude",
+      "to": "responses",
+      "options": {
+        "model": "target",
+        "id": "oracle",
+        "created": 0,
+        "include_usage": true,
+        "emit_sequence_number": true,
+        "normalize_volatile": true,
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "gemini_safety": ""
+      },
+      "response": {
+        "id": "oracle",
+        "model": "source",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "Hello"
+          }
+        ],
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 12,
+          "output_tokens": 2,
+          "cache_read_input_tokens": 4
+        }
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "id": "oracle",
+        "object": "response",
+        "created_at": 0,
+        "status": "completed",
+        "instructions": null,
+        "max_output_tokens": 0,
+        "model": "source",
+        "output": [
+          {
+            "type": "message",
+            "id": "oracle_msg_0",
+            "status": "completed",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "Hello",
+                "annotations": []
+              }
+            ],
+            "quality": "",
+            "size": ""
+          }
+        ],
+        "parallel_tool_calls": false,
+        "previous_response_id": null,
+        "reasoning": null,
+        "store": false,
+        "temperature": 0,
+        "tool_choice": null,
+        "tools": null,
+        "top_p": 0,
+        "truncation": null,
+        "usage": {
+          "prompt_tokens": 16,
+          "completion_tokens": 2,
+          "total_tokens": 18,
+          "usage_semantic": "openai",
+          "usage_source": "anthropic",
+          "billing_usage": {
+            "source": "claude_messages",
+            "semantic": "anthropic",
+            "claude_usage": {
+              "input_tokens": 12,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 4,
+              "output_tokens": 2,
+              "claude_cache_creation_5_m_tokens": 0,
+              "claude_cache_creation_1_h_tokens": 0
+            }
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 0,
+            "audio_tokens": 0,
+            "image_tokens": 0
+          },
+          "completion_tokens_details": {
+            "text_tokens": 0,
+            "audio_tokens": 0,
+            "image_tokens": 0,
+            "reasoning_tokens": 0
+          },
+          "input_tokens": 16,
+          "output_tokens": 2,
+          "input_tokens_details": {
+            "cached_tokens": 4,
+            "text_tokens": 0,
+            "audio_tokens": 0,
+            "image_tokens": 0
+          },
+          "claude_cache_creation_5_m_tokens": 0,
+          "claude_cache_creation_1_h_tokens": 0
+        },
+        "user": null,
+        "metadata": null
+      },
+      "usage": {
+        "prompt_tokens": 16,
+        "completion_tokens": 2,
+        "total_tokens": 18,
+        "usage_semantic": "openai",
+        "usage_source": "anthropic",
+        "billing_usage": {
+          "source": "claude_messages",
+          "semantic": "anthropic",
+          "claude_usage": {
+            "input_tokens": 12,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4,
+            "output_tokens": 2,
+            "claude_cache_creation_5_m_tokens": 0,
+            "claude_cache_creation_1_h_tokens": 0
+          }
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "input_tokens": 16,
+        "output_tokens": 2,
+        "input_tokens_details": {
+          "cached_tokens": 4,
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0
+        },
+        "claude_cache_creation_5_m_tokens": 0,
+        "claude_cache_creation_1_h_tokens": 0
+      },
+      "converter": "claude_messages_to_openai_responses",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "anthropic_messages_to_openai_chat_completions",
+          "From": "claude",
+          "To": "openai"
+        },
+        {
+          "Converter": "openai_chat_completions_to_openai_responses",
+          "From": "openai",
+          "To": "openai_responses"
+        }
+      ]
+    }
+  },
+  {
+    "name": "stream-claude-to-responses",
+    "input": {
+      "kind": "stream",
+      "from": "claude",
+      "to": "responses",
+      "options": {
+        "model": "target",
+        "id": "oracle",
+        "created": 0,
+        "include_usage": true,
+        "emit_sequence_number": true,
+        "normalize_volatile": true,
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "gemini_safety": ""
+      },
+      "streamchunks": [
+        {
+          "type": "message_start",
+          "message": {
+            "id": "oracle",
+            "model": "source",
+            "role": "assistant",
+            "usage": {
+              "input_tokens": 12,
+              "output_tokens": 0,
+              "cache_read_input_tokens": 4
+            }
+          }
+        },
+        {
+          "type": "content_block_start",
+          "index": 0,
+          "content_block": {
+            "type": "text",
+            "text": ""
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "text_delta",
+            "text": "Hello"
+          }
+        },
+        {
+          "type": "content_block_stop",
+          "index": 0
+        },
+        {
+          "type": "message_delta",
+          "delta": {
+            "stop_reason": "end_turn"
+          },
+          "usage": {
+            "output_tokens": 2
+          }
+        },
+        {
+          "type": "message_stop"
+        }
+      ]
+    },
+    "expected": {
+      "ok": true,
+      "usage": {
+        "prompt_tokens": 16,
+        "completion_tokens": 2,
+        "total_tokens": 18,
+        "usage_semantic": "openai",
+        "usage_source": "anthropic",
+        "billing_usage": {
+          "source": "claude_messages",
+          "semantic": "anthropic",
+          "claude_usage": {
+            "input_tokens": 12,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4,
+            "output_tokens": 2,
+            "claude_cache_creation_5_m_tokens": 0,
+            "claude_cache_creation_1_h_tokens": 0
+          }
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 4,
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "input_tokens": 16,
+        "output_tokens": 2,
+        "input_tokens_details": {
+          "cached_tokens": 4,
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0
+        },
+        "claude_cache_creation_5_m_tokens": 0,
+        "claude_cache_creation_1_h_tokens": 0
+      },
+      "events": [
+        {
+          "Type": "response.created",
+          "Payload": {
+            "type": "response.created",
+            "response": {
+              "id": "oracle",
+              "object": "response",
+              "created_at": 0,
+              "status": "in_progress",
+              "instructions": null,
+              "max_output_tokens": 0,
+              "model": "target",
+              "output": [],
+              "parallel_tool_calls": false,
+              "previous_response_id": null,
+              "reasoning": null,
+              "store": false,
+              "temperature": 0,
+              "tool_choice": null,
+              "tools": null,
+              "top_p": 0,
+              "truncation": null,
+              "usage": null,
+              "user": null,
+              "metadata": null
+            },
+            "sequence_number": 0
+          }
+        },
+        {
+          "Type": "response.output_item.added",
+          "Payload": {
+            "type": "response.output_item.added",
+            "item": {
+              "type": "message",
+              "id": "oracle_msg_0",
+              "status": "in_progress",
+              "role": "assistant",
+              "content": [],
+              "quality": "",
+              "size": ""
+            },
+            "sequence_number": 1,
+            "output_index": 0
+          }
+        },
+        {
+          "Type": "response.output_text.delta",
+          "Payload": {
+            "type": "response.output_text.delta",
+            "delta": "Hello",
+            "sequence_number": 2,
+            "output_index": 0,
+            "content_index": 0,
+            "item_id": "oracle_msg_0"
+          }
+        },
+        {
+          "Type": "response.output_text.done",
+          "Payload": {
+            "type": "response.output_text.done",
+            "text": "Hello",
+            "sequence_number": 3,
+            "output_index": 0,
+            "content_index": 0,
+            "item_id": "oracle_msg_0"
+          }
+        },
+        {
+          "Type": "response.output_item.done",
+          "Payload": {
+            "type": "response.output_item.done",
+            "item": {
+              "type": "message",
+              "id": "oracle_msg_0",
+              "status": "completed",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "Hello",
+                  "annotations": []
+                }
+              ],
+              "quality": "",
+              "size": ""
+            },
+            "sequence_number": 4,
+            "output_index": 0
+          }
+        },
+        {
+          "Type": "response.completed",
+          "Payload": {
+            "type": "response.completed",
+            "response": {
+              "id": "oracle",
+              "object": "response",
+              "created_at": 0,
+              "status": "completed",
+              "instructions": null,
+              "max_output_tokens": 0,
+              "model": "target",
+              "output": [
+                {
+                  "type": "message",
+                  "id": "oracle_msg_0",
+                  "status": "completed",
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "output_text",
+                      "text": "Hello",
+                      "annotations": []
+                    }
+                  ],
+                  "quality": "",
+                  "size": ""
+                }
+              ],
+              "parallel_tool_calls": false,
+              "previous_response_id": null,
+              "reasoning": null,
+              "store": false,
+              "temperature": 0,
+              "tool_choice": null,
+              "tools": null,
+              "top_p": 0,
+              "truncation": null,
+              "usage": {
+                "prompt_tokens": 0,
+                "completion_tokens": 2,
+                "total_tokens": 2,
+                "usage_semantic": "openai",
+                "usage_source": "anthropic",
+                "billing_usage": {
+                  "source": "claude_messages",
+                  "semantic": "anthropic",
+                  "claude_usage": {
+                    "input_tokens": 0,
+                    "cache_creation_input_tokens": 0,
+                    "cache_read_input_tokens": 0,
+                    "output_tokens": 2,
+                    "claude_cache_creation_5_m_tokens": 0,
+                    "claude_cache_creation_1_h_tokens": 0
+                  }
+                },
+                "prompt_tokens_details": {
+                  "cached_tokens": 0,
+                  "text_tokens": 0,
+                  "audio_tokens": 0,
+                  "image_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "text_tokens": 0,
+                  "audio_tokens": 0,
+                  "image_tokens": 0,
+                  "reasoning_tokens": 0
+                },
+                "input_tokens": 0,
+                "output_tokens": 2,
+                "input_tokens_details": null,
+                "claude_cache_creation_5_m_tokens": 0,
+                "claude_cache_creation_1_h_tokens": 0
+              },
+              "user": null,
+              "metadata": null
+            },
+            "sequence_number": 5
+          }
+        }
+      ],
+      "converter": "claude_messages_to_openai_responses",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "anthropic_messages_to_openai_chat_completions",
+          "From": "claude",
+          "To": "openai"
+        },
+        {
+          "Converter": "openai_chat_completions_to_openai_responses",
+          "From": "openai",
+          "To": "openai_responses"
+        }
+      ]
+    }
+  },
+  {
+    "name": "request-claude-to-gemini",
+    "input": {
+      "kind": "request",
+      "from": "claude",
+      "to": "gemini",
+      "options": {
+        "model": "target",
+        "id": "oracle",
+        "created": 0,
+        "include_usage": true,
+        "emit_sequence_number": true,
+        "normalize_volatile": true,
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "gemini_safety": ""
+      },
+      "request": {
+        "model": "source",
+        "max_tokens": 64,
+        "temperature": 0,
+        "top_p": 0,
+        "stream": true,
+        "system": "System instruction",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Hello"
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "temperature": 0,
+          "topP": 0,
+          "maxOutputTokens": 64
+        },
+        "tools": [],
+        "systemInstruction": {
+          "parts": [
+            {
+              "text": "System instruction"
+            }
+          ]
+        }
+      },
+      "converter": "claude_messages_to_gemini_generate_content",
+      "quality": "discouraged",
+      "steps": [
+        {
+          "Converter": "anthropic_messages_to_openai_chat_completions",
+          "From": "claude",
+          "To": "openai"
+        },
+        {
+          "Converter": "openai_chat_completions_to_gemini_generate_content",
+          "From": "openai",
+          "To": "gemini"
+        }
+      ]
+    }
+  },
+  {
+    "name": "response-claude-to-gemini",
+    "input": {
+      "kind": "response",
+      "from": "claude",
+      "to": "gemini",
+      "options": {
+        "model": "target",
+        "id": "oracle",
+        "created": 0,
+        "include_usage": true,
+        "emit_sequence_number": true,
+        "normalize_volatile": true,
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "gemini_safety": ""
+      },
+      "response": {
+        "id": "oracle",
+        "model": "source",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "Hello"
+          }
+        ],
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 12,
+          "output_tokens": 2,
+          "cache_read_input_tokens": 4
+        }
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "candidates": [
+          {
+            "content": {
+              "role": "model",
+              "parts": [
+                {
+                  "text": "Hello"
+                }
+              ]
+            },
+            "finishReason": "STOP",
+            "index": 0,
+            "safetyRatings": []
+          }
+        ],
+        "usageMetadata": {
+          "promptTokenCount": 16,
+          "toolUsePromptTokenCount": 0,
+          "candidatesTokenCount": 2,
+          "totalTokenCount": 18,
+          "thoughtsTokenCount": 0,
+          "cachedContentTokenCount": 0,
+          "promptTokensDetails": null,
+          "toolUsePromptTokensDetails": null,
+          "candidatesTokensDetails": null,
+          "billing_usage": {
+            "source": "claude_messages",
+            "semantic": "anthropic",
+            "claude_usage": {
+              "input_tokens": 12,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 4,
+              "output_tokens": 2,
+              "claude_cache_creation_5_m_tokens": 0,
+              "claude_cache_creation_1_h_tokens": 0
+            }
+          }
+        }
+      },
+      "usage": {
+        "prompt_tokens": 16,
+        "completion_tokens": 2,
+        "total_tokens": 18,
+        "usage_semantic": "openai",
+        "usage_source": "anthropic",
+        "billing_usage": {
+          "source": "claude_messages",
+          "semantic": "anthropic",
+          "claude_usage": {
+            "input_tokens": 12,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4,
+            "output_tokens": 2,
+            "claude_cache_creation_5_m_tokens": 0,
+            "claude_cache_creation_1_h_tokens": 0
+          }
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "input_tokens": 16,
+        "output_tokens": 2,
+        "input_tokens_details": {
+          "cached_tokens": 4,
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0
+        },
+        "claude_cache_creation_5_m_tokens": 0,
+        "claude_cache_creation_1_h_tokens": 0
+      },
+      "converter": "claude_messages_to_gemini_generate_content",
+      "quality": "discouraged",
+      "steps": [
+        {
+          "Converter": "anthropic_messages_to_openai_chat_completions",
+          "From": "claude",
+          "To": "openai"
+        },
+        {
+          "Converter": "openai_chat_completions_to_gemini_generate_content",
+          "From": "openai",
+          "To": "gemini"
+        }
+      ]
+    }
+  },
+  {
+    "name": "stream-claude-to-gemini",
+    "input": {
+      "kind": "stream",
+      "from": "claude",
+      "to": "gemini",
+      "options": {
+        "model": "target",
+        "id": "oracle",
+        "created": 0,
+        "include_usage": true,
+        "emit_sequence_number": true,
+        "normalize_volatile": true,
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "gemini_safety": ""
+      },
+      "streamchunks": [
+        {
+          "type": "message_start",
+          "message": {
+            "id": "oracle",
+            "model": "source",
+            "role": "assistant",
+            "usage": {
+              "input_tokens": 12,
+              "output_tokens": 0,
+              "cache_read_input_tokens": 4
+            }
+          }
+        },
+        {
+          "type": "content_block_start",
+          "index": 0,
+          "content_block": {
+            "type": "text",
+            "text": ""
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "text_delta",
+            "text": "Hello"
+          }
+        },
+        {
+          "type": "content_block_stop",
+          "index": 0
+        },
+        {
+          "type": "message_delta",
+          "delta": {
+            "stop_reason": "end_turn"
+          },
+          "usage": {
+            "output_tokens": 2
+          }
+        },
+        {
+          "type": "message_stop"
+        }
+      ]
+    },
+    "expected": {
+      "ok": true,
+      "usage": {
+        "prompt_tokens": 16,
+        "completion_tokens": 2,
+        "total_tokens": 18,
+        "usage_semantic": "openai",
+        "usage_source": "anthropic",
+        "billing_usage": {
+          "source": "claude_messages",
+          "semantic": "anthropic",
+          "claude_usage": {
+            "input_tokens": 12,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4,
+            "output_tokens": 2,
+            "claude_cache_creation_5_m_tokens": 0,
+            "claude_cache_creation_1_h_tokens": 0
+          }
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 4,
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "input_tokens": 16,
+        "output_tokens": 2,
+        "input_tokens_details": {
+          "cached_tokens": 4,
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0
+        },
+        "claude_cache_creation_5_m_tokens": 0,
+        "claude_cache_creation_1_h_tokens": 0
+      },
+      "events": [
+        {
+          "candidates": [
+            {
+              "content": {
+                "role": "model",
+                "parts": [
+                  {
+                    "text": "Hello"
+                  }
+                ]
+              },
+              "finishReason": null,
+              "index": 0,
+              "safetyRatings": []
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 0,
+            "toolUsePromptTokenCount": 0,
+            "candidatesTokenCount": 0,
+            "totalTokenCount": 0,
+            "thoughtsTokenCount": 0,
+            "cachedContentTokenCount": 0,
+            "promptTokensDetails": null,
+            "toolUsePromptTokensDetails": null,
+            "candidatesTokensDetails": null
+          }
+        },
+        {
+          "candidates": [
+            {
+              "content": {
+                "role": "model",
+                "parts": []
+              },
+              "finishReason": "STOP",
+              "index": 0,
+              "safetyRatings": []
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 0,
+            "toolUsePromptTokenCount": 0,
+            "candidatesTokenCount": 2,
+            "totalTokenCount": 2,
+            "thoughtsTokenCount": 0,
+            "cachedContentTokenCount": 0,
+            "promptTokensDetails": null,
+            "toolUsePromptTokensDetails": null,
+            "candidatesTokensDetails": null,
+            "billing_usage": {
+              "source": "claude_messages",
+              "semantic": "anthropic",
+              "claude_usage": {
+                "input_tokens": 0,
+                "cache_creation_input_tokens": 0,
+                "cache_read_input_tokens": 0,
+                "output_tokens": 2,
+                "claude_cache_creation_5_m_tokens": 0,
+                "claude_cache_creation_1_h_tokens": 0
+              }
+            }
+          }
+        }
+      ],
+      "converter": "claude_messages_to_gemini_generate_content",
+      "quality": "discouraged",
+      "steps": [
+        {
+          "Converter": "anthropic_messages_to_openai_chat_completions",
+          "From": "claude",
+          "To": "openai"
+        },
+        {
+          "Converter": "openai_chat_completions_to_gemini_generate_content",
+          "From": "openai",
+          "To": "gemini"
+        }
+      ]
+    }
+  },
+  {
+    "name": "request-gemini-to-chat",
+    "input": {
+      "kind": "request",
+      "from": "gemini",
+      "to": "chat",
+      "options": {
+        "model": "target",
+        "id": "oracle",
+        "created": 0,
+        "include_usage": true,
+        "emit_sequence_number": true,
+        "normalize_volatile": true,
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "gemini_safety": ""
+      },
+      "request": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Hello"
+              }
+            ]
+          }
+        ],
+        "systemInstruction": {
+          "parts": [
+            {
+              "text": "System instruction"
+            }
+          ]
+        },
+        "generationConfig": {
+          "maxOutputTokens": 64,
+          "temperature": 0,
+          "topP": 0
+        }
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "target",
+        "messages": [
+          {
+            "role": "system",
+            "content": "System instruction"
+          },
+          {
+            "role": "user",
+            "content": "Hello"
+          }
+        ],
+        "stream": false,
+        "max_tokens": 64,
+        "temperature": 0,
+        "top_p": 0
+      },
+      "converter": "gemini_generate_content_to_openai_chat_completions",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "gemini_generate_content_to_openai_chat_completions",
+          "From": "gemini",
+          "To": "openai"
+        }
+      ]
+    }
+  },
+  {
+    "name": "response-gemini-to-chat",
+    "input": {
+      "kind": "response",
+      "from": "gemini",
+      "to": "chat",
+      "options": {
+        "model": "target",
+        "id": "oracle",
+        "created": 0,
+        "include_usage": true,
+        "emit_sequence_number": true,
+        "normalize_volatile": true,
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "gemini_safety": ""
+      },
+      "response": {
+        "candidates": [
+          {
+            "index": 0,
+            "content": {
+              "role": "model",
+              "parts": [
+                {
+                  "text": "Hello"
+                }
+              ]
+            },
+            "finishReason": "STOP"
+          }
+        ],
+        "usageMetadata": {
+          "promptTokenCount": 16,
+          "candidatesTokenCount": 2,
+          "totalTokenCount": 18,
+          "cachedContentTokenCount": 4
+        }
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "id": "chatcmpl-<uuid>",
+        "model": "target",
+        "object": "chat.completion",
+        "created": 0,
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Hello"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 16,
+          "completion_tokens": 2,
+          "total_tokens": 18,
+          "billing_usage": {
+            "source": "gemini_chat",
+            "semantic": "gemini",
+            "gemini_usage_metadata": {
+              "promptTokenCount": 16,
+              "toolUsePromptTokenCount": 0,
+              "candidatesTokenCount": 2,
+              "totalTokenCount": 18,
+              "thoughtsTokenCount": 0,
+              "cachedContentTokenCount": 4,
+              "promptTokensDetails": [],
+              "toolUsePromptTokensDetails": [],
+              "candidatesTokensDetails": []
+            }
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 4,
+            "text_tokens": 16,
+            "audio_tokens": 0,
+            "image_tokens": 0
+          },
+          "completion_tokens_details": {
+            "text_tokens": 0,
+            "audio_tokens": 0,
+            "image_tokens": 0,
+            "reasoning_tokens": 0
+          },
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "input_tokens_details": null,
+          "claude_cache_creation_5_m_tokens": 0,
+          "claude_cache_creation_1_h_tokens": 0
+        }
+      },
+      "usage": {
+        "prompt_tokens": 16,
+        "completion_tokens": 2,
+        "total_tokens": 18,
+        "billing_usage": {
+          "source": "gemini_chat",
+          "semantic": "gemini",
+          "gemini_usage_metadata": {
+            "promptTokenCount": 16,
+            "toolUsePromptTokenCount": 0,
+            "candidatesTokenCount": 2,
+            "totalTokenCount": 18,
+            "thoughtsTokenCount": 0,
+            "cachedContentTokenCount": 4,
+            "promptTokensDetails": [],
+            "toolUsePromptTokensDetails": [],
+            "candidatesTokensDetails": []
+          }
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 4,
+          "text_tokens": 16,
+          "audio_tokens": 0,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "input_tokens_details": null,
+        "claude_cache_creation_5_m_tokens": 0,
+        "claude_cache_creation_1_h_tokens": 0
+      },
+      "converter": "gemini_generate_content_to_openai_chat_completions",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "gemini_generate_content_to_openai_chat_completions",
+          "From": "gemini",
+          "To": "openai"
+        }
+      ]
+    }
+  },
+  {
+    "name": "stream-gemini-to-chat",
+    "input": {
+      "kind": "stream",
+      "from": "gemini",
+      "to": "chat",
+      "options": {
+        "model": "target",
+        "id": "oracle",
+        "created": 0,
+        "include_usage": true,
+        "emit_sequence_number": true,
+        "normalize_volatile": true,
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "gemini_safety": ""
+      },
+      "streamchunks": [
+        {
+          "candidates": [
+            {
+              "index": 0,
+              "content": {
+                "role": "model",
+                "parts": [
+                  {
+                    "text": "Hello"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "candidates": [
+            {
+              "index": 0,
+              "content": {
+                "role": "model",
+                "parts": []
+              },
+              "finishReason": "STOP"
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 16,
+            "candidatesTokenCount": 2,
+            "totalTokenCount": 18,
+            "cachedContentTokenCount": 4
+          }
+        }
+      ]
+    },
+    "expected": {
+      "ok": true,
+      "usage": {
+        "prompt_tokens": 16,
+        "completion_tokens": 2,
+        "total_tokens": 18,
+        "billing_usage": {
+          "source": "gemini_chat",
+          "semantic": "gemini",
+          "gemini_usage_metadata": {
+            "promptTokenCount": 16,
+            "toolUsePromptTokenCount": 0,
+            "candidatesTokenCount": 2,
+            "totalTokenCount": 18,
+            "thoughtsTokenCount": 0,
+            "cachedContentTokenCount": 4,
+            "promptTokensDetails": [],
+            "toolUsePromptTokensDetails": [],
+            "candidatesTokensDetails": []
+          }
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 4,
+          "text_tokens": 16,
+          "audio_tokens": 0,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "input_tokens_details": null,
+        "claude_cache_creation_5_m_tokens": 0,
+        "claude_cache_creation_1_h_tokens": 0
+      },
+      "events": [
+        {
+          "id": "oracle",
+          "object": "chat.completion.chunk",
+          "created": 0,
+          "model": "target",
+          "system_fingerprint": null,
+          "choices": [
+            {
+              "delta": {
+                "content": "Hello"
+              },
+              "logprobs": null,
+              "finish_reason": null,
+              "index": 0
+            }
+          ],
+          "usage": null
+        },
+        {
+          "id": "oracle",
+          "object": "chat.completion.chunk",
+          "created": 0,
+          "model": "target",
+          "system_fingerprint": null,
+          "choices": [
+            {
+              "delta": {
+                "content": ""
+              },
+              "logprobs": null,
+              "finish_reason": null,
+              "index": 0
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 16,
+            "completion_tokens": 2,
+            "total_tokens": 18,
+            "billing_usage": {
+              "source": "gemini_chat",
+              "semantic": "gemini",
+              "gemini_usage_metadata": {
+                "promptTokenCount": 16,
+                "toolUsePromptTokenCount": 0,
+                "candidatesTokenCount": 2,
+                "totalTokenCount": 18,
+                "thoughtsTokenCount": 0,
+                "cachedContentTokenCount": 4,
+                "promptTokensDetails": [],
+                "toolUsePromptTokensDetails": [],
+                "candidatesTokensDetails": []
+              }
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 4,
+              "text_tokens": 16,
+              "audio_tokens": 0,
+              "image_tokens": 0
+            },
+            "completion_tokens_details": {
+              "text_tokens": 0,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "reasoning_tokens": 0
+            },
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "input_tokens_details": null,
+            "claude_cache_creation_5_m_tokens": 0,
+            "claude_cache_creation_1_h_tokens": 0
+          }
+        },
+        {
+          "id": "oracle",
+          "object": "chat.completion.chunk",
+          "created": 0,
+          "model": "target",
+          "system_fingerprint": null,
+          "choices": [
+            {
+              "delta": {},
+              "logprobs": null,
+              "finish_reason": "stop",
+              "index": 0
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 16,
+            "completion_tokens": 2,
+            "total_tokens": 18,
+            "billing_usage": {
+              "source": "gemini_chat",
+              "semantic": "gemini",
+              "gemini_usage_metadata": {
+                "promptTokenCount": 16,
+                "toolUsePromptTokenCount": 0,
+                "candidatesTokenCount": 2,
+                "totalTokenCount": 18,
+                "thoughtsTokenCount": 0,
+                "cachedContentTokenCount": 4,
+                "promptTokensDetails": [],
+                "toolUsePromptTokensDetails": [],
+                "candidatesTokensDetails": []
+              }
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 4,
+              "text_tokens": 16,
+              "audio_tokens": 0,
+              "image_tokens": 0
+            },
+            "completion_tokens_details": {
+              "text_tokens": 0,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "reasoning_tokens": 0
+            },
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "input_tokens_details": null,
+            "claude_cache_creation_5_m_tokens": 0,
+            "claude_cache_creation_1_h_tokens": 0
+          }
+        }
+      ],
+      "converter": "gemini_generate_content_to_openai_chat_completions",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "gemini_generate_content_to_openai_chat_completions",
+          "From": "gemini",
+          "To": "openai"
+        }
+      ]
+    }
+  },
+  {
+    "name": "request-gemini-to-responses",
+    "input": {
+      "kind": "request",
+      "from": "gemini",
+      "to": "responses",
+      "options": {
+        "model": "target",
+        "id": "oracle",
+        "created": 0,
+        "include_usage": true,
+        "emit_sequence_number": true,
+        "normalize_volatile": true,
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "gemini_safety": ""
+      },
+      "request": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Hello"
+              }
+            ]
+          }
+        ],
+        "systemInstruction": {
+          "parts": [
+            {
+              "text": "System instruction"
+            }
+          ]
+        },
+        "generationConfig": {
+          "maxOutputTokens": 64,
+          "temperature": 0,
+          "topP": 0
+        }
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "target",
+        "input": [
+          {
+            "content": "Hello",
+            "role": "user"
+          }
+        ],
+        "instructions": "System instruction",
+        "max_output_tokens": 64,
+        "stream": false,
+        "temperature": 0,
+        "top_p": 0
+      },
+      "converter": "gemini_generate_content_to_openai_responses",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "gemini_generate_content_to_openai_chat_completions",
+          "From": "gemini",
+          "To": "openai"
+        },
+        {
+          "Converter": "openai_chat_completions_to_openai_responses",
+          "From": "openai",
+          "To": "openai_responses"
+        }
+      ]
+    }
+  },
+  {
+    "name": "response-gemini-to-responses",
+    "input": {
+      "kind": "response",
+      "from": "gemini",
+      "to": "responses",
+      "options": {
+        "model": "target",
+        "id": "oracle",
+        "created": 0,
+        "include_usage": true,
+        "emit_sequence_number": true,
+        "normalize_volatile": true,
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "gemini_safety": ""
+      },
+      "response": {
+        "candidates": [
+          {
+            "index": 0,
+            "content": {
+              "role": "model",
+              "parts": [
+                {
+                  "text": "Hello"
+                }
+              ]
+            },
+            "finishReason": "STOP"
+          }
+        ],
+        "usageMetadata": {
+          "promptTokenCount": 16,
+          "candidatesTokenCount": 2,
+          "totalTokenCount": 18,
+          "cachedContentTokenCount": 4
+        }
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "id": "chatcmpl-<uuid>",
+        "object": "response",
+        "created_at": 0,
+        "status": "completed",
+        "instructions": null,
+        "max_output_tokens": 0,
+        "model": "target",
+        "output": [
+          {
+            "type": "message",
+            "id": "chatcmpl-<uuid>_msg_0",
+            "status": "completed",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "Hello",
+                "annotations": []
+              }
+            ],
+            "quality": "",
+            "size": ""
+          }
+        ],
+        "parallel_tool_calls": false,
+        "previous_response_id": null,
+        "reasoning": null,
+        "store": false,
+        "temperature": 0,
+        "tool_choice": null,
+        "tools": null,
+        "top_p": 0,
+        "truncation": null,
+        "usage": {
+          "prompt_tokens": 16,
+          "completion_tokens": 2,
+          "total_tokens": 18,
+          "billing_usage": {
+            "source": "gemini_chat",
+            "semantic": "gemini",
+            "gemini_usage_metadata": {
+              "promptTokenCount": 16,
+              "toolUsePromptTokenCount": 0,
+              "candidatesTokenCount": 2,
+              "totalTokenCount": 18,
+              "thoughtsTokenCount": 0,
+              "cachedContentTokenCount": 4,
+              "promptTokensDetails": [],
+              "toolUsePromptTokensDetails": [],
+              "candidatesTokensDetails": []
+            }
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 0,
+            "audio_tokens": 0,
+            "image_tokens": 0
+          },
+          "completion_tokens_details": {
+            "text_tokens": 0,
+            "audio_tokens": 0,
+            "image_tokens": 0,
+            "reasoning_tokens": 0
+          },
+          "input_tokens": 16,
+          "output_tokens": 2,
+          "input_tokens_details": {
+            "cached_tokens": 4,
+            "text_tokens": 16,
+            "audio_tokens": 0,
+            "image_tokens": 0
+          },
+          "claude_cache_creation_5_m_tokens": 0,
+          "claude_cache_creation_1_h_tokens": 0
+        },
+        "user": null,
+        "metadata": null
+      },
+      "usage": {
+        "prompt_tokens": 16,
+        "completion_tokens": 2,
+        "total_tokens": 18,
+        "billing_usage": {
+          "source": "gemini_chat",
+          "semantic": "gemini",
+          "gemini_usage_metadata": {
+            "promptTokenCount": 16,
+            "toolUsePromptTokenCount": 0,
+            "candidatesTokenCount": 2,
+            "totalTokenCount": 18,
+            "thoughtsTokenCount": 0,
+            "cachedContentTokenCount": 4,
+            "promptTokensDetails": [],
+            "toolUsePromptTokensDetails": [],
+            "candidatesTokensDetails": []
+          }
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "input_tokens": 16,
+        "output_tokens": 2,
+        "input_tokens_details": {
+          "cached_tokens": 4,
+          "text_tokens": 16,
+          "audio_tokens": 0,
+          "image_tokens": 0
+        },
+        "claude_cache_creation_5_m_tokens": 0,
+        "claude_cache_creation_1_h_tokens": 0
+      },
+      "converter": "gemini_generate_content_to_openai_responses",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "gemini_generate_content_to_openai_chat_completions",
+          "From": "gemini",
+          "To": "openai"
+        },
+        {
+          "Converter": "openai_chat_completions_to_openai_responses",
+          "From": "openai",
+          "To": "openai_responses"
+        }
+      ]
+    }
+  },
+  {
+    "name": "stream-gemini-to-responses",
+    "input": {
+      "kind": "stream",
+      "from": "gemini",
+      "to": "responses",
+      "options": {
+        "model": "target",
+        "id": "oracle",
+        "created": 0,
+        "include_usage": true,
+        "emit_sequence_number": true,
+        "normalize_volatile": true,
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "gemini_safety": ""
+      },
+      "streamchunks": [
+        {
+          "candidates": [
+            {
+              "index": 0,
+              "content": {
+                "role": "model",
+                "parts": [
+                  {
+                    "text": "Hello"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "candidates": [
+            {
+              "index": 0,
+              "content": {
+                "role": "model",
+                "parts": []
+              },
+              "finishReason": "STOP"
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 16,
+            "candidatesTokenCount": 2,
+            "totalTokenCount": 18,
+            "cachedContentTokenCount": 4
+          }
+        }
+      ]
+    },
+    "expected": {
+      "ok": true,
+      "usage": {
+        "prompt_tokens": 16,
+        "completion_tokens": 2,
+        "total_tokens": 18,
+        "billing_usage": {
+          "source": "gemini_chat",
+          "semantic": "gemini",
+          "gemini_usage_metadata": {
+            "promptTokenCount": 16,
+            "toolUsePromptTokenCount": 0,
+            "candidatesTokenCount": 2,
+            "totalTokenCount": 18,
+            "thoughtsTokenCount": 0,
+            "cachedContentTokenCount": 4,
+            "promptTokensDetails": [],
+            "toolUsePromptTokensDetails": [],
+            "candidatesTokensDetails": []
+          }
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 4,
+          "text_tokens": 16,
+          "audio_tokens": 0,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "input_tokens": 16,
+        "output_tokens": 2,
+        "input_tokens_details": {
+          "cached_tokens": 4,
+          "text_tokens": 16,
+          "audio_tokens": 0,
+          "image_tokens": 0
+        },
+        "claude_cache_creation_5_m_tokens": 0,
+        "claude_cache_creation_1_h_tokens": 0
+      },
+      "events": [
+        {
+          "Type": "response.created",
+          "Payload": {
+            "type": "response.created",
+            "response": {
+              "id": "oracle",
+              "object": "response",
+              "created_at": 0,
+              "status": "in_progress",
+              "instructions": null,
+              "max_output_tokens": 0,
+              "model": "target",
+              "output": [],
+              "parallel_tool_calls": false,
+              "previous_response_id": null,
+              "reasoning": null,
+              "store": false,
+              "temperature": 0,
+              "tool_choice": null,
+              "tools": null,
+              "top_p": 0,
+              "truncation": null,
+              "usage": null,
+              "user": null,
+              "metadata": null
+            },
+            "sequence_number": 0
+          }
+        },
+        {
+          "Type": "response.output_item.added",
+          "Payload": {
+            "type": "response.output_item.added",
+            "item": {
+              "type": "message",
+              "id": "oracle_msg_0",
+              "status": "in_progress",
+              "role": "assistant",
+              "content": [],
+              "quality": "",
+              "size": ""
+            },
+            "sequence_number": 1,
+            "output_index": 0
+          }
+        },
+        {
+          "Type": "response.output_text.delta",
+          "Payload": {
+            "type": "response.output_text.delta",
+            "delta": "Hello",
+            "sequence_number": 2,
+            "output_index": 0,
+            "content_index": 0,
+            "item_id": "oracle_msg_0"
+          }
+        },
+        {
+          "Type": "response.output_text.done",
+          "Payload": {
+            "type": "response.output_text.done",
+            "text": "Hello",
+            "sequence_number": 3,
+            "output_index": 0,
+            "content_index": 0,
+            "item_id": "oracle_msg_0"
+          }
+        },
+        {
+          "Type": "response.output_item.done",
+          "Payload": {
+            "type": "response.output_item.done",
+            "item": {
+              "type": "message",
+              "id": "oracle_msg_0",
+              "status": "completed",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "Hello",
+                  "annotations": []
+                }
+              ],
+              "quality": "",
+              "size": ""
+            },
+            "sequence_number": 4,
+            "output_index": 0
+          }
+        },
+        {
+          "Type": "response.completed",
+          "Payload": {
+            "type": "response.completed",
+            "response": {
+              "id": "oracle",
+              "object": "response",
+              "created_at": 0,
+              "status": "completed",
+              "instructions": null,
+              "max_output_tokens": 0,
+              "model": "target",
+              "output": [
+                {
+                  "type": "message",
+                  "id": "oracle_msg_0",
+                  "status": "completed",
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "output_text",
+                      "text": "Hello",
+                      "annotations": []
+                    }
+                  ],
+                  "quality": "",
+                  "size": ""
+                }
+              ],
+              "parallel_tool_calls": false,
+              "previous_response_id": null,
+              "reasoning": null,
+              "store": false,
+              "temperature": 0,
+              "tool_choice": null,
+              "tools": null,
+              "top_p": 0,
+              "truncation": null,
+              "usage": {
+                "prompt_tokens": 16,
+                "completion_tokens": 2,
+                "total_tokens": 18,
+                "billing_usage": {
+                  "source": "gemini_chat",
+                  "semantic": "gemini",
+                  "gemini_usage_metadata": {
+                    "promptTokenCount": 16,
+                    "toolUsePromptTokenCount": 0,
+                    "candidatesTokenCount": 2,
+                    "totalTokenCount": 18,
+                    "thoughtsTokenCount": 0,
+                    "cachedContentTokenCount": 4,
+                    "promptTokensDetails": [],
+                    "toolUsePromptTokensDetails": [],
+                    "candidatesTokensDetails": []
+                  }
+                },
+                "prompt_tokens_details": {
+                  "cached_tokens": 0,
+                  "text_tokens": 0,
+                  "audio_tokens": 0,
+                  "image_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "text_tokens": 0,
+                  "audio_tokens": 0,
+                  "image_tokens": 0,
+                  "reasoning_tokens": 0
+                },
+                "input_tokens": 16,
+                "output_tokens": 2,
+                "input_tokens_details": {
+                  "cached_tokens": 4,
+                  "text_tokens": 16,
+                  "audio_tokens": 0,
+                  "image_tokens": 0
+                },
+                "claude_cache_creation_5_m_tokens": 0,
+                "claude_cache_creation_1_h_tokens": 0
+              },
+              "user": null,
+              "metadata": null
+            },
+            "sequence_number": 5
+          }
+        }
+      ],
+      "converter": "gemini_generate_content_to_openai_responses",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "gemini_generate_content_to_openai_chat_completions",
+          "From": "gemini",
+          "To": "openai"
+        },
+        {
+          "Converter": "openai_chat_completions_to_openai_responses",
+          "From": "openai",
+          "To": "openai_responses"
+        }
+      ]
+    }
+  },
+  {
+    "name": "request-gemini-to-claude",
+    "input": {
+      "kind": "request",
+      "from": "gemini",
+      "to": "claude",
+      "options": {
+        "model": "target",
+        "id": "oracle",
+        "created": 0,
+        "include_usage": true,
+        "emit_sequence_number": true,
+        "normalize_volatile": true,
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "gemini_safety": ""
+      },
+      "request": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Hello"
+              }
+            ]
+          }
+        ],
+        "systemInstruction": {
+          "parts": [
+            {
+              "text": "System instruction"
+            }
+          ]
+        },
+        "generationConfig": {
+          "maxOutputTokens": 64,
+          "temperature": 0,
+          "topP": 0
+        }
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "target",
+        "system": [
+          {
+            "type": "text",
+            "text": "System instruction"
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello"
+          }
+        ],
+        "max_tokens": 64,
+        "temperature": 0,
+        "top_p": 0
+      },
+      "converter": "gemini_generate_content_to_claude_messages",
+      "quality": "discouraged",
+      "steps": [
+        {
+          "Converter": "gemini_generate_content_to_openai_chat_completions",
+          "From": "gemini",
+          "To": "openai"
+        },
+        {
+          "Converter": "openai_chat_completions_to_anthropic_messages",
+          "From": "openai",
+          "To": "claude"
+        }
+      ]
+    }
+  },
+  {
+    "name": "response-gemini-to-claude",
+    "input": {
+      "kind": "response",
+      "from": "gemini",
+      "to": "claude",
+      "options": {
+        "model": "target",
+        "id": "oracle",
+        "created": 0,
+        "include_usage": true,
+        "emit_sequence_number": true,
+        "normalize_volatile": true,
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "gemini_safety": ""
+      },
+      "response": {
+        "candidates": [
+          {
+            "index": 0,
+            "content": {
+              "role": "model",
+              "parts": [
+                {
+                  "text": "Hello"
+                }
+              ]
+            },
+            "finishReason": "STOP"
+          }
+        ],
+        "usageMetadata": {
+          "promptTokenCount": 16,
+          "candidatesTokenCount": 2,
+          "totalTokenCount": 18,
+          "cachedContentTokenCount": 4
+        }
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "id": "chatcmpl-<uuid>",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "Hello"
+          }
+        ],
+        "stop_reason": "end_turn",
+        "model": "target",
+        "usage": {
+          "input_tokens": 12,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 4,
+          "output_tokens": 2,
+          "claude_cache_creation_5_m_tokens": 0,
+          "claude_cache_creation_1_h_tokens": 0,
+          "billing_usage": {
+            "source": "gemini_chat",
+            "semantic": "gemini",
+            "gemini_usage_metadata": {
+              "promptTokenCount": 16,
+              "toolUsePromptTokenCount": 0,
+              "candidatesTokenCount": 2,
+              "totalTokenCount": 18,
+              "thoughtsTokenCount": 0,
+              "cachedContentTokenCount": 4,
+              "promptTokensDetails": [],
+              "toolUsePromptTokensDetails": [],
+              "candidatesTokensDetails": []
+            }
+          }
+        }
+      },
+      "usage": {
+        "prompt_tokens": 16,
+        "completion_tokens": 2,
+        "total_tokens": 18,
+        "billing_usage": {
+          "source": "gemini_chat",
+          "semantic": "gemini",
+          "gemini_usage_metadata": {
+            "promptTokenCount": 16,
+            "toolUsePromptTokenCount": 0,
+            "candidatesTokenCount": 2,
+            "totalTokenCount": 18,
+            "thoughtsTokenCount": 0,
+            "cachedContentTokenCount": 4,
+            "promptTokensDetails": [],
+            "toolUsePromptTokensDetails": [],
+            "candidatesTokensDetails": []
+          }
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "input_tokens": 16,
+        "output_tokens": 2,
+        "input_tokens_details": {
+          "cached_tokens": 4,
+          "text_tokens": 16,
+          "audio_tokens": 0,
+          "image_tokens": 0
+        },
+        "claude_cache_creation_5_m_tokens": 0,
+        "claude_cache_creation_1_h_tokens": 0
+      },
+      "converter": "gemini_generate_content_to_claude_messages",
+      "quality": "discouraged",
+      "steps": [
+        {
+          "Converter": "gemini_generate_content_to_openai_chat_completions",
+          "From": "gemini",
+          "To": "openai"
+        },
+        {
+          "Converter": "openai_chat_completions_to_anthropic_messages",
+          "From": "openai",
+          "To": "claude"
+        }
+      ]
+    }
+  },
+  {
+    "name": "stream-gemini-to-claude",
+    "input": {
+      "kind": "stream",
+      "from": "gemini",
+      "to": "claude",
+      "options": {
+        "model": "target",
+        "id": "oracle",
+        "created": 0,
+        "include_usage": true,
+        "emit_sequence_number": true,
+        "normalize_volatile": true,
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "gemini_safety": ""
+      },
+      "streamchunks": [
+        {
+          "candidates": [
+            {
+              "index": 0,
+              "content": {
+                "role": "model",
+                "parts": [
+                  {
+                    "text": "Hello"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "candidates": [
+            {
+              "index": 0,
+              "content": {
+                "role": "model",
+                "parts": []
+              },
+              "finishReason": "STOP"
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 16,
+            "candidatesTokenCount": 2,
+            "totalTokenCount": 18,
+            "cachedContentTokenCount": 4
+          }
+        }
+      ]
+    },
+    "expected": {
+      "ok": true,
+      "usage": {
+        "prompt_tokens": 16,
+        "completion_tokens": 2,
+        "total_tokens": 18,
+        "billing_usage": {
+          "source": "gemini_chat",
+          "semantic": "gemini",
+          "gemini_usage_metadata": {
+            "promptTokenCount": 16,
+            "toolUsePromptTokenCount": 0,
+            "candidatesTokenCount": 2,
+            "totalTokenCount": 18,
+            "thoughtsTokenCount": 0,
+            "cachedContentTokenCount": 4,
+            "promptTokensDetails": [],
+            "toolUsePromptTokensDetails": [],
+            "candidatesTokensDetails": []
+          }
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 4,
+          "text_tokens": 16,
+          "audio_tokens": 0,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "text_tokens": 0,
+          "audio_tokens": 0,
+          "image_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "input_tokens": 16,
+        "output_tokens": 2,
+        "input_tokens_details": {
+          "cached_tokens": 4,
+          "text_tokens": 16,
+          "audio_tokens": 0,
+          "image_tokens": 0
+        },
+        "claude_cache_creation_5_m_tokens": 0,
+        "claude_cache_creation_1_h_tokens": 0
+      },
+      "events": [
+        {
+          "type": "message_start",
+          "message": {
+            "type": "message",
+            "model": "target",
+            "usage": {
+              "input_tokens": 0,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "output_tokens": 0,
+              "claude_cache_creation_5_m_tokens": 0,
+              "claude_cache_creation_1_h_tokens": 0
+            },
+            "role": "assistant",
+            "id": "oracle",
+            "content": []
+          }
+        },
+        {
+          "type": "content_block_start",
+          "index": 0,
+          "content_block": {
+            "type": "text",
+            "text": ""
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "text_delta",
+            "text": "Hello"
+          }
+        },
+        {
+          "type": "content_block_stop",
+          "index": 0
+        },
+        {
+          "type": "message_delta",
+          "usage": {
+            "input_tokens": 12,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4,
+            "output_tokens": 2,
+            "claude_cache_creation_5_m_tokens": 0,
+            "claude_cache_creation_1_h_tokens": 0,
+            "billing_usage": {
+              "source": "gemini_chat",
+              "semantic": "gemini",
+              "gemini_usage_metadata": {
+                "promptTokenCount": 16,
+                "toolUsePromptTokenCount": 0,
+                "candidatesTokenCount": 2,
+                "totalTokenCount": 18,
+                "thoughtsTokenCount": 0,
+                "cachedContentTokenCount": 4,
+                "promptTokensDetails": [],
+                "toolUsePromptTokensDetails": [],
+                "candidatesTokensDetails": []
+              }
+            }
+          },
+          "delta": {
+            "stop_reason": "end_turn"
+          }
+        },
+        {
+          "type": "message_stop"
+        }
+      ],
+      "converter": "gemini_generate_content_to_claude_messages",
+      "quality": "discouraged",
+      "steps": [
+        {
+          "Converter": "gemini_generate_content_to_openai_chat_completions",
+          "From": "gemini",
+          "To": "openai"
+        },
+        {
+          "Converter": "openai_chat_completions_to_anthropic_messages",
+          "From": "openai",
+          "To": "claude"
+        }
+      ]
+    }
+  }
+]

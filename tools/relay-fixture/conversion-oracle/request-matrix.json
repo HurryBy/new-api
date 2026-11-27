@@ -1,0 +1,7689 @@
+[
+  {
+    "name": "chat-tools-history-to-responses",
+    "input": {
+      "kind": "request",
+      "from": "chat",
+      "to": "responses",
+      "request": {
+        "model": "source",
+        "max_tokens": 64,
+        "stream": false,
+        "temperature": 0,
+        "top_p": 0,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "weather",
+              "description": "Current weather",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ]
+              },
+              "strict": false
+            }
+          }
+        ],
+        "tool_choice": {
+          "type": "function",
+          "function": {
+            "name": "weather"
+          }
+        },
+        "parallel_tool_calls": false,
+        "messages": [
+          {
+            "role": "system",
+            "content": "system"
+          },
+          {
+            "role": "user",
+            "content": "Weather?"
+          },
+          {
+            "role": "assistant",
+            "content": "checking",
+            "tool_calls": [
+              {
+                "id": "call-a",
+                "type": "function",
+                "function": {
+                  "name": "weather",
+                  "arguments": "{\"city\":\"Oslo\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call-a",
+            "content": "{\"temperature\":0}"
+          }
+        ]
+      },
+      "options": {
+        "model": "gpt-test",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "source",
+        "input": [
+          {
+            "content": "Weather?",
+            "role": "user"
+          },
+          {
+            "content": "checking",
+            "role": "assistant"
+          },
+          {
+            "arguments": "{\"city\":\"Oslo\"}",
+            "call_id": "call-a",
+            "name": "weather",
+            "type": "function_call"
+          },
+          {
+            "call_id": "call-a",
+            "output": "{\"temperature\":0}",
+            "type": "function_call_output"
+          }
+        ],
+        "instructions": "system",
+        "max_output_tokens": 64,
+        "parallel_tool_calls": false,
+        "stream": false,
+        "temperature": 0,
+        "tool_choice": {
+          "name": "weather",
+          "type": "function"
+        },
+        "tools": [
+          {
+            "description": "Current weather",
+            "name": "weather",
+            "parameters": {
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ],
+              "type": "object"
+            },
+            "strict": false,
+            "type": "function"
+          }
+        ],
+        "top_p": 0
+      },
+      "converter": "openai_chat_completions_to_openai_responses",
+      "quality": "good",
+      "steps": [
+        {
+          "Converter": "openai_chat_completions_to_openai_responses",
+          "From": "openai",
+          "To": "openai_responses"
+        }
+      ]
+    }
+  },
+  {
+    "name": "chat-tools-history-to-claude",
+    "input": {
+      "kind": "request",
+      "from": "chat",
+      "to": "claude",
+      "request": {
+        "model": "source",
+        "max_tokens": 64,
+        "stream": false,
+        "temperature": 0,
+        "top_p": 0,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "weather",
+              "description": "Current weather",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ]
+              },
+              "strict": false
+            }
+          }
+        ],
+        "tool_choice": {
+          "type": "function",
+          "function": {
+            "name": "weather"
+          }
+        },
+        "parallel_tool_calls": false,
+        "messages": [
+          {
+            "role": "system",
+            "content": "system"
+          },
+          {
+            "role": "user",
+            "content": "Weather?"
+          },
+          {
+            "role": "assistant",
+            "content": "checking",
+            "tool_calls": [
+              {
+                "id": "call-a",
+                "type": "function",
+                "function": {
+                  "name": "weather",
+                  "arguments": "{\"city\":\"Oslo\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call-a",
+            "content": "{\"temperature\":0}"
+          }
+        ]
+      },
+      "options": {
+        "model": "claude-sonnet-4-20250514",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "source",
+        "system": [
+          {
+            "type": "text",
+            "text": "system"
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Weather?"
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "text",
+                "text": "checking"
+              },
+              {
+                "type": "tool_use",
+                "id": "call-a",
+                "name": "weather",
+                "input": {
+                  "city": "Oslo"
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "tool_result",
+                "content": "{\"temperature\":0}",
+                "tool_use_id": "call-a"
+              }
+            ]
+          }
+        ],
+        "max_tokens": 64,
+        "temperature": 0,
+        "top_p": 0,
+        "tools": [
+          {
+            "name": "weather",
+            "description": "Current weather",
+            "input_schema": {
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ],
+              "type": "object"
+            },
+            "strict": false
+          }
+        ],
+        "tool_choice": {
+          "disable_parallel_tool_use": true,
+          "name": "weather",
+          "type": "tool"
+        }
+      },
+      "converter": "openai_chat_completions_to_anthropic_messages",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "openai_chat_completions_to_anthropic_messages",
+          "From": "openai",
+          "To": "claude"
+        }
+      ]
+    }
+  },
+  {
+    "name": "chat-tools-history-to-gemini",
+    "input": {
+      "kind": "request",
+      "from": "chat",
+      "to": "gemini",
+      "request": {
+        "model": "source",
+        "max_tokens": 64,
+        "stream": false,
+        "temperature": 0,
+        "top_p": 0,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "weather",
+              "description": "Current weather",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ]
+              },
+              "strict": false
+            }
+          }
+        ],
+        "tool_choice": {
+          "type": "function",
+          "function": {
+            "name": "weather"
+          }
+        },
+        "parallel_tool_calls": false,
+        "messages": [
+          {
+            "role": "system",
+            "content": "system"
+          },
+          {
+            "role": "user",
+            "content": "Weather?"
+          },
+          {
+            "role": "assistant",
+            "content": "checking",
+            "tool_calls": [
+              {
+                "id": "call-a",
+                "type": "function",
+                "function": {
+                  "name": "weather",
+                  "arguments": "{\"city\":\"Oslo\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call-a",
+            "content": "{\"temperature\":0}"
+          }
+        ]
+      },
+      "options": {
+        "model": "gemini-2.5-flash",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Weather?"
+              }
+            ]
+          },
+          {
+            "role": "model",
+            "parts": [
+              {
+                "functionCall": {
+                  "id": "call-a",
+                  "name": "weather",
+                  "args": {
+                    "city": "Oslo"
+                  }
+                }
+              },
+              {
+                "text": "checking"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "parts": [
+              {
+                "functionResponse": {
+                  "name": "weather",
+                  "response": {
+                    "temperature": 0
+                  },
+                  "id": "call-a"
+                }
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "temperature": 0,
+          "topP": 0,
+          "maxOutputTokens": 64
+        },
+        "tools": [
+          {
+            "functionDeclarations": [
+              {
+                "description": "Current weather",
+                "name": "weather",
+                "parameters": {
+                  "properties": {
+                    "city": {
+                      "type": "STRING"
+                    }
+                  },
+                  "required": [
+                    "city"
+                  ],
+                  "type": "OBJECT"
+                }
+              }
+            ]
+          }
+        ],
+        "toolConfig": {
+          "functionCallingConfig": {
+            "mode": "ANY",
+            "allowedFunctionNames": [
+              "weather"
+            ]
+          }
+        },
+        "systemInstruction": {
+          "parts": [
+            {
+              "text": "system"
+            }
+          ]
+        }
+      },
+      "diagnostics": [
+        {
+          "code": "unsupported_function_strict",
+          "path": "tools[0].strict",
+          "message": "Gemini does not expose OpenAI function strictness",
+          "severity": "warning",
+          "from": "openai",
+          "to": "gemini"
+        },
+        {
+          "code": "unsupported_parallel_tool_control",
+          "path": "parallel_tool_calls",
+          "message": "Gemini generateContent does not expose a request field equivalent to parallel_tool_calls",
+          "severity": "error",
+          "from": "openai",
+          "to": "gemini"
+        }
+      ],
+      "converter": "openai_chat_completions_to_gemini_generate_content",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "openai_chat_completions_to_gemini_generate_content",
+          "From": "openai",
+          "To": "gemini"
+        }
+      ]
+    }
+  },
+  {
+    "name": "claude-tools-history-to-chat",
+    "input": {
+      "kind": "request",
+      "from": "claude",
+      "to": "chat",
+      "request": {
+        "model": "source",
+        "max_tokens": 64,
+        "stream": false,
+        "temperature": 0,
+        "top_p": 0,
+        "tools": [
+          {
+            "name": "weather",
+            "description": "Current weather",
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            },
+            "strict": false
+          }
+        ],
+        "tool_choice": {
+          "type": "tool",
+          "name": "weather",
+          "disable_parallel_tool_use": true
+        },
+        "system": [
+          {
+            "type": "text",
+            "text": "system"
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Weather?"
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "text",
+                "text": "checking"
+              },
+              {
+                "type": "tool_use",
+                "id": "call-a",
+                "name": "weather",
+                "input": {
+                  "city": "Oslo"
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "tool_result",
+                "tool_use_id": "call-a",
+                "content": "{\"temperature\":0}"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "model": "gpt-test",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "source",
+        "messages": [
+          {
+            "role": "system",
+            "content": "system"
+          },
+          {
+            "role": "user",
+            "content": "Weather?"
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "text",
+                "text": "checking"
+              }
+            ],
+            "tool_calls": [
+              {
+                "id": "call-a",
+                "type": "function",
+                "function": {
+                  "name": "weather",
+                  "arguments": "{\"city\":\"Oslo\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "content": "{\"temperature\":0}",
+            "name": "weather",
+            "tool_call_id": "call-a"
+          }
+        ],
+        "stream": false,
+        "max_tokens": 64,
+        "temperature": 0,
+        "top_p": 0,
+        "parallel_tool_calls": false,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "description": "Current weather",
+              "name": "weather",
+              "parameters": {
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "type": "object"
+              },
+              "strict": false
+            }
+          }
+        ],
+        "tool_choice": {
+          "function": {
+            "name": "weather"
+          },
+          "type": "function"
+        }
+      },
+      "converter": "anthropic_messages_to_openai_chat_completions",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "anthropic_messages_to_openai_chat_completions",
+          "From": "claude",
+          "To": "openai"
+        }
+      ]
+    }
+  },
+  {
+    "name": "claude-tools-history-to-responses",
+    "input": {
+      "kind": "request",
+      "from": "claude",
+      "to": "responses",
+      "request": {
+        "model": "source",
+        "max_tokens": 64,
+        "stream": false,
+        "temperature": 0,
+        "top_p": 0,
+        "tools": [
+          {
+            "name": "weather",
+            "description": "Current weather",
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            },
+            "strict": false
+          }
+        ],
+        "tool_choice": {
+          "type": "tool",
+          "name": "weather",
+          "disable_parallel_tool_use": true
+        },
+        "system": [
+          {
+            "type": "text",
+            "text": "system"
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Weather?"
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "text",
+                "text": "checking"
+              },
+              {
+                "type": "tool_use",
+                "id": "call-a",
+                "name": "weather",
+                "input": {
+                  "city": "Oslo"
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "tool_result",
+                "tool_use_id": "call-a",
+                "content": "{\"temperature\":0}"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "model": "gpt-test",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "source",
+        "input": [
+          {
+            "content": "Weather?",
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "checking",
+                "type": "output_text"
+              }
+            ],
+            "role": "assistant"
+          },
+          {
+            "arguments": "{\"city\":\"Oslo\"}",
+            "call_id": "call-a",
+            "name": "weather",
+            "type": "function_call"
+          },
+          {
+            "call_id": "call-a",
+            "output": "{\"temperature\":0}",
+            "type": "function_call_output"
+          }
+        ],
+        "instructions": "system",
+        "max_output_tokens": 64,
+        "parallel_tool_calls": false,
+        "stream": false,
+        "temperature": 0,
+        "tool_choice": {
+          "name": "weather",
+          "type": "function"
+        },
+        "tools": [
+          {
+            "description": "Current weather",
+            "name": "weather",
+            "parameters": {
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ],
+              "type": "object"
+            },
+            "strict": false,
+            "type": "function"
+          }
+        ],
+        "top_p": 0
+      },
+      "converter": "claude_messages_to_openai_responses",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "claude_messages_to_openai_responses",
+          "From": "claude",
+          "To": "openai_responses"
+        }
+      ]
+    }
+  },
+  {
+    "name": "claude-tools-history-to-gemini",
+    "input": {
+      "kind": "request",
+      "from": "claude",
+      "to": "gemini",
+      "request": {
+        "model": "source",
+        "max_tokens": 64,
+        "stream": false,
+        "temperature": 0,
+        "top_p": 0,
+        "tools": [
+          {
+            "name": "weather",
+            "description": "Current weather",
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            },
+            "strict": false
+          }
+        ],
+        "tool_choice": {
+          "type": "tool",
+          "name": "weather",
+          "disable_parallel_tool_use": true
+        },
+        "system": [
+          {
+            "type": "text",
+            "text": "system"
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Weather?"
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "text",
+                "text": "checking"
+              },
+              {
+                "type": "tool_use",
+                "id": "call-a",
+                "name": "weather",
+                "input": {
+                  "city": "Oslo"
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "tool_result",
+                "tool_use_id": "call-a",
+                "content": "{\"temperature\":0}"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "model": "gemini-2.5-flash",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Weather?"
+              }
+            ]
+          },
+          {
+            "role": "model",
+            "parts": [
+              {
+                "functionCall": {
+                  "id": "call-a",
+                  "name": "weather",
+                  "args": {
+                    "city": "Oslo"
+                  }
+                }
+              },
+              {
+                "text": "checking"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "parts": [
+              {
+                "functionResponse": {
+                  "name": "weather",
+                  "response": {
+                    "temperature": 0
+                  },
+                  "id": "call-a"
+                }
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "temperature": 0,
+          "topP": 0,
+          "maxOutputTokens": 64
+        },
+        "tools": [
+          {
+            "functionDeclarations": [
+              {
+                "description": "Current weather",
+                "name": "weather",
+                "parameters": {
+                  "properties": {
+                    "city": {
+                      "type": "STRING"
+                    }
+                  },
+                  "required": [
+                    "city"
+                  ],
+                  "type": "OBJECT"
+                }
+              }
+            ]
+          }
+        ],
+        "toolConfig": {
+          "functionCallingConfig": {
+            "mode": "ANY",
+            "allowedFunctionNames": [
+              "weather"
+            ]
+          }
+        },
+        "systemInstruction": {
+          "parts": [
+            {
+              "text": "system"
+            }
+          ]
+        }
+      },
+      "diagnostics": [
+        {
+          "code": "unsupported_function_strict",
+          "path": "tools[0].strict",
+          "message": "Gemini does not expose OpenAI function strictness",
+          "severity": "warning",
+          "from": "claude",
+          "to": "gemini"
+        },
+        {
+          "code": "unsupported_parallel_tool_control",
+          "path": "parallel_tool_calls",
+          "message": "Gemini generateContent does not expose a request field equivalent to parallel_tool_calls",
+          "severity": "error",
+          "from": "claude",
+          "to": "gemini"
+        }
+      ],
+      "converter": "claude_messages_to_gemini_generate_content",
+      "quality": "discouraged",
+      "steps": [
+        {
+          "Converter": "anthropic_messages_to_openai_chat_completions",
+          "From": "claude",
+          "To": "openai"
+        },
+        {
+          "Converter": "openai_chat_completions_to_gemini_generate_content",
+          "From": "openai",
+          "To": "gemini"
+        }
+      ]
+    }
+  },
+  {
+    "name": "gemini-tools-history-to-chat",
+    "input": {
+      "kind": "request",
+      "from": "gemini",
+      "to": "chat",
+      "request": {
+        "generationConfig": {
+          "temperature": 0,
+          "topP": 0,
+          "maxOutputTokens": 64
+        },
+        "tools": [
+          {
+            "functionDeclarations": [
+              {
+                "name": "weather",
+                "description": "Current weather",
+                "parameters": {
+                  "type": "OBJECT",
+                  "properties": {
+                    "city": {
+                      "type": "STRING"
+                    }
+                  },
+                  "required": [
+                    "city"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "toolConfig": {
+          "functionCallingConfig": {
+            "mode": "ANY",
+            "allowedFunctionNames": [
+              "weather"
+            ]
+          }
+        },
+        "systemInstruction": {
+          "parts": [
+            {
+              "text": "system"
+            }
+          ]
+        },
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Weather?"
+              }
+            ]
+          },
+          {
+            "role": "model",
+            "parts": [
+              {
+                "functionCall": {
+                  "name": "weather",
+                  "id": "call-a",
+                  "args": {
+                    "city": "Oslo"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "parts": [
+              {
+                "functionResponse": {
+                  "id": "call-a",
+                  "name": "weather",
+                  "response": {
+                    "temperature": 0
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "model": "gpt-test",
+        "origin_model": "gemini-2.5-flash",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "gpt-test",
+        "messages": [
+          {
+            "role": "system",
+            "content": "system"
+          },
+          {
+            "role": "user",
+            "content": "Weather?"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call-a",
+                "type": "function",
+                "function": {
+                  "name": "weather",
+                  "arguments": "{\"city\":\"Oslo\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "content": "{\"temperature\":0}",
+            "tool_call_id": "call-a"
+          }
+        ],
+        "stream": false,
+        "max_tokens": 64,
+        "reasoning_effort": "high",
+        "temperature": 0,
+        "top_p": 0,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "description": "Current weather",
+              "name": "weather",
+              "parameters": {
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        ],
+        "tool_choice": {
+          "function": {
+            "name": "weather"
+          },
+          "type": "function"
+        }
+      },
+      "converter": "gemini_generate_content_to_openai_chat_completions",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "gemini_generate_content_to_openai_chat_completions",
+          "From": "gemini",
+          "To": "openai"
+        }
+      ]
+    }
+  },
+  {
+    "name": "gemini-tools-history-to-responses",
+    "input": {
+      "kind": "request",
+      "from": "gemini",
+      "to": "responses",
+      "request": {
+        "generationConfig": {
+          "temperature": 0,
+          "topP": 0,
+          "maxOutputTokens": 64
+        },
+        "tools": [
+          {
+            "functionDeclarations": [
+              {
+                "name": "weather",
+                "description": "Current weather",
+                "parameters": {
+                  "type": "OBJECT",
+                  "properties": {
+                    "city": {
+                      "type": "STRING"
+                    }
+                  },
+                  "required": [
+                    "city"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "toolConfig": {
+          "functionCallingConfig": {
+            "mode": "ANY",
+            "allowedFunctionNames": [
+              "weather"
+            ]
+          }
+        },
+        "systemInstruction": {
+          "parts": [
+            {
+              "text": "system"
+            }
+          ]
+        },
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Weather?"
+              }
+            ]
+          },
+          {
+            "role": "model",
+            "parts": [
+              {
+                "functionCall": {
+                  "name": "weather",
+                  "id": "call-a",
+                  "args": {
+                    "city": "Oslo"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "parts": [
+              {
+                "functionResponse": {
+                  "id": "call-a",
+                  "name": "weather",
+                  "response": {
+                    "temperature": 0
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "model": "gpt-test",
+        "origin_model": "gemini-2.5-flash",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "gpt-test",
+        "input": [
+          {
+            "content": "Weather?",
+            "role": "user"
+          },
+          {
+            "content": "",
+            "role": "assistant"
+          },
+          {
+            "arguments": "{\"city\":\"Oslo\"}",
+            "call_id": "call-a",
+            "name": "weather",
+            "type": "function_call"
+          },
+          {
+            "call_id": "call-a",
+            "output": "{\"temperature\":0}",
+            "type": "function_call_output"
+          }
+        ],
+        "instructions": "system",
+        "max_output_tokens": 64,
+        "reasoning": {
+          "effort": "high",
+          "summary": "detailed"
+        },
+        "stream": false,
+        "temperature": 0,
+        "tool_choice": {
+          "name": "weather",
+          "type": "function"
+        },
+        "tools": [
+          {
+            "description": "Current weather",
+            "name": "weather",
+            "parameters": {
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ],
+              "type": "object"
+            },
+            "type": "function"
+          }
+        ],
+        "top_p": 0
+      },
+      "converter": "gemini_generate_content_to_openai_responses",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "gemini_generate_content_to_openai_chat_completions",
+          "From": "gemini",
+          "To": "openai"
+        },
+        {
+          "Converter": "openai_chat_completions_to_openai_responses",
+          "From": "openai",
+          "To": "openai_responses"
+        }
+      ]
+    }
+  },
+  {
+    "name": "gemini-tools-history-to-claude",
+    "input": {
+      "kind": "request",
+      "from": "gemini",
+      "to": "claude",
+      "request": {
+        "generationConfig": {
+          "temperature": 0,
+          "topP": 0,
+          "maxOutputTokens": 64
+        },
+        "tools": [
+          {
+            "functionDeclarations": [
+              {
+                "name": "weather",
+                "description": "Current weather",
+                "parameters": {
+                  "type": "OBJECT",
+                  "properties": {
+                    "city": {
+                      "type": "STRING"
+                    }
+                  },
+                  "required": [
+                    "city"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "toolConfig": {
+          "functionCallingConfig": {
+            "mode": "ANY",
+            "allowedFunctionNames": [
+              "weather"
+            ]
+          }
+        },
+        "systemInstruction": {
+          "parts": [
+            {
+              "text": "system"
+            }
+          ]
+        },
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Weather?"
+              }
+            ]
+          },
+          {
+            "role": "model",
+            "parts": [
+              {
+                "functionCall": {
+                  "name": "weather",
+                  "id": "call-a",
+                  "args": {
+                    "city": "Oslo"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "parts": [
+              {
+                "functionResponse": {
+                  "id": "call-a",
+                  "name": "weather",
+                  "response": {
+                    "temperature": 0
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "model": "claude-sonnet-4-20250514",
+        "origin_model": "gemini-2.5-flash",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "claude-sonnet-4-20250514",
+        "system": [
+          {
+            "type": "text",
+            "text": "system"
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Weather?"
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "text",
+                "text": "..."
+              },
+              {
+                "type": "tool_use",
+                "id": "call-a",
+                "name": "weather",
+                "input": {
+                  "city": "Oslo"
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "tool_result",
+                "content": "{\"temperature\":0}",
+                "tool_use_id": "call-a"
+              }
+            ]
+          }
+        ],
+        "max_tokens": 1280,
+        "tools": [
+          {
+            "name": "weather",
+            "description": "Current weather",
+            "input_schema": {
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ],
+              "type": "object"
+            }
+          }
+        ],
+        "tool_choice": {
+          "type": "auto"
+        },
+        "thinking": {
+          "type": "enabled",
+          "budget_tokens": 1024
+        }
+      },
+      "diagnostics": [
+        {
+          "code": "claude_max_tokens_raised",
+          "path": "thinking",
+          "message": "model \"claude-sonnet-4-20250514\" requires max_tokens greater than 1024 for manual thinking; raised max_tokens 64 to 1280",
+          "severity": "warning",
+          "from": "gemini",
+          "to": "claude"
+        },
+        {
+          "code": "claude_dynamic_budget_converted",
+          "path": "thinking",
+          "message": "model \"claude-sonnet-4-20250514\" does not support a dynamic budget; derived a manual budget from reasoning effort",
+          "severity": "warning",
+          "from": "gemini",
+          "to": "claude"
+        },
+        {
+          "code": "claude_sampling_constrained",
+          "path": "temperature/top_p/top_k",
+          "message": "model \"claude-sonnet-4-20250514\" accepts only top_p between 0.95 and 1 with manual thinking",
+          "severity": "warning",
+          "from": "gemini",
+          "to": "claude"
+        },
+        {
+          "code": "forced_tool_choice_downgraded",
+          "path": "tool_choice",
+          "message": "Claude rejects forced tool use while manual extended thinking is enabled; tool_choice was sent as auto, so the model may answer without calling a tool",
+          "severity": "error",
+          "from": "gemini",
+          "to": "claude"
+        }
+      ],
+      "converter": "gemini_generate_content_to_claude_messages",
+      "quality": "discouraged",
+      "steps": [
+        {
+          "Converter": "gemini_generate_content_to_openai_chat_completions",
+          "From": "gemini",
+          "To": "openai"
+        },
+        {
+          "Converter": "openai_chat_completions_to_anthropic_messages",
+          "From": "openai",
+          "To": "claude"
+        }
+      ]
+    }
+  },
+  {
+    "name": "responses-tools-history-to-chat",
+    "input": {
+      "kind": "request",
+      "from": "responses",
+      "to": "chat",
+      "request": {
+        "model": "source",
+        "max_output_tokens": 64,
+        "stream": false,
+        "temperature": 0,
+        "top_p": 0,
+        "tools": [
+          {
+            "type": "function",
+            "name": "weather",
+            "description": "Current weather",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            },
+            "strict": false
+          }
+        ],
+        "tool_choice": {
+          "type": "function",
+          "name": "weather"
+        },
+        "parallel_tool_calls": false,
+        "instructions": "system",
+        "input": [
+          {
+            "role": "user",
+            "content": "Weather?"
+          },
+          {
+            "type": "function_call",
+            "call_id": "call-a",
+            "name": "weather",
+            "arguments": "{\"city\":\"Oslo\"}"
+          },
+          {
+            "type": "function_call_output",
+            "call_id": "call-a",
+            "output": "{\"temperature\":0}"
+          }
+        ]
+      },
+      "options": {
+        "model": "gpt-test",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "source",
+        "messages": [
+          {
+            "role": "system",
+            "content": "system"
+          },
+          {
+            "role": "user",
+            "content": "Weather?"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call-a",
+                "type": "function",
+                "function": {
+                  "name": "weather",
+                  "arguments": "{\"city\":\"Oslo\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "content": "{\"temperature\":0}",
+            "tool_call_id": "call-a"
+          }
+        ],
+        "stream": false,
+        "max_completion_tokens": 64,
+        "temperature": 0,
+        "top_p": 0,
+        "parallel_tool_calls": false,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "description": "Current weather",
+              "name": "weather",
+              "parameters": {
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "type": "object"
+              },
+              "strict": false
+            }
+          }
+        ],
+        "tool_choice": {
+          "function": {
+            "name": "weather"
+          },
+          "type": "function"
+        }
+      },
+      "converter": "openai_responses_to_openai_chat_completions",
+      "quality": "good",
+      "steps": [
+        {
+          "Converter": "openai_responses_to_openai_chat_completions",
+          "From": "openai_responses",
+          "To": "openai"
+        }
+      ]
+    }
+  },
+  {
+    "name": "responses-tools-history-to-claude",
+    "input": {
+      "kind": "request",
+      "from": "responses",
+      "to": "claude",
+      "request": {
+        "model": "source",
+        "max_output_tokens": 64,
+        "stream": false,
+        "temperature": 0,
+        "top_p": 0,
+        "tools": [
+          {
+            "type": "function",
+            "name": "weather",
+            "description": "Current weather",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            },
+            "strict": false
+          }
+        ],
+        "tool_choice": {
+          "type": "function",
+          "name": "weather"
+        },
+        "parallel_tool_calls": false,
+        "instructions": "system",
+        "input": [
+          {
+            "role": "user",
+            "content": "Weather?"
+          },
+          {
+            "type": "function_call",
+            "call_id": "call-a",
+            "name": "weather",
+            "arguments": "{\"city\":\"Oslo\"}"
+          },
+          {
+            "type": "function_call_output",
+            "call_id": "call-a",
+            "output": "{\"temperature\":0}"
+          }
+        ]
+      },
+      "options": {
+        "model": "claude-sonnet-4-20250514",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "source",
+        "system": [
+          {
+            "type": "text",
+            "text": "system"
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Weather?"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "tool_use",
+                "id": "call-a",
+                "name": "weather",
+                "input": {
+                  "city": "Oslo"
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "tool_result",
+                "content": "{\"temperature\":0}",
+                "tool_use_id": "call-a"
+              }
+            ]
+          }
+        ],
+        "max_tokens": 64,
+        "temperature": 0,
+        "top_p": 0,
+        "stream": false,
+        "tools": [
+          {
+            "name": "weather",
+            "description": "Current weather",
+            "input_schema": {
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ],
+              "type": "object"
+            },
+            "strict": false
+          }
+        ],
+        "tool_choice": {
+          "disable_parallel_tool_use": true,
+          "name": "weather",
+          "type": "tool"
+        }
+      },
+      "converter": "openai_responses_to_claude_messages",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "openai_responses_to_claude_messages",
+          "From": "openai_responses",
+          "To": "claude"
+        }
+      ]
+    }
+  },
+  {
+    "name": "responses-tools-history-to-gemini",
+    "input": {
+      "kind": "request",
+      "from": "responses",
+      "to": "gemini",
+      "request": {
+        "model": "source",
+        "max_output_tokens": 64,
+        "stream": false,
+        "temperature": 0,
+        "top_p": 0,
+        "tools": [
+          {
+            "type": "function",
+            "name": "weather",
+            "description": "Current weather",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            },
+            "strict": false
+          }
+        ],
+        "tool_choice": {
+          "type": "function",
+          "name": "weather"
+        },
+        "parallel_tool_calls": false,
+        "instructions": "system",
+        "input": [
+          {
+            "role": "user",
+            "content": "Weather?"
+          },
+          {
+            "type": "function_call",
+            "call_id": "call-a",
+            "name": "weather",
+            "arguments": "{\"city\":\"Oslo\"}"
+          },
+          {
+            "type": "function_call_output",
+            "call_id": "call-a",
+            "output": "{\"temperature\":0}"
+          }
+        ]
+      },
+      "options": {
+        "model": "gemini-2.5-flash",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Weather?"
+              }
+            ]
+          },
+          {
+            "role": "model",
+            "parts": [
+              {
+                "functionCall": {
+                  "id": "call-a",
+                  "name": "weather",
+                  "args": {
+                    "city": "Oslo"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "parts": [
+              {
+                "functionResponse": {
+                  "name": "weather",
+                  "response": {
+                    "temperature": 0
+                  },
+                  "id": "call-a"
+                }
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "temperature": 0,
+          "topP": 0,
+          "maxOutputTokens": 64
+        },
+        "tools": [
+          {
+            "functionDeclarations": [
+              {
+                "description": "Current weather",
+                "name": "weather",
+                "parameters": {
+                  "properties": {
+                    "city": {
+                      "type": "STRING"
+                    }
+                  },
+                  "required": [
+                    "city"
+                  ],
+                  "type": "OBJECT"
+                }
+              }
+            ]
+          }
+        ],
+        "toolConfig": {
+          "functionCallingConfig": {
+            "mode": "ANY",
+            "allowedFunctionNames": [
+              "weather"
+            ]
+          }
+        },
+        "systemInstruction": {
+          "parts": [
+            {
+              "text": "system"
+            }
+          ]
+        }
+      },
+      "diagnostics": [
+        {
+          "code": "unsupported_function_strict",
+          "path": "tools[0].strict",
+          "message": "Gemini does not expose OpenAI function strictness",
+          "severity": "warning",
+          "from": "openai_responses",
+          "to": "gemini"
+        },
+        {
+          "code": "unsupported_parallel_tool_control",
+          "path": "parallel_tool_calls",
+          "message": "Gemini generateContent does not expose a request field equivalent to parallel_tool_calls",
+          "severity": "error",
+          "from": "openai_responses",
+          "to": "gemini"
+        }
+      ],
+      "converter": "openai_responses_to_gemini_generate_content",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "openai_responses_to_gemini_generate_content",
+          "From": "openai_responses",
+          "To": "gemini"
+        }
+      ]
+    }
+  },
+  {
+    "name": "chat-image-to-responses",
+    "input": {
+      "kind": "request",
+      "from": "chat",
+      "to": "responses",
+      "request": {
+        "model": "source",
+        "max_tokens": 64,
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Look"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "data:image/png;base64,iVBORw0KGgo=",
+                  "detail": "high"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "model": "gpt-test",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "source",
+        "input": [
+          {
+            "content": [
+              {
+                "text": "Look",
+                "type": "input_text"
+              },
+              {
+                "detail": "high",
+                "image_url": "data:image/png;base64,iVBORw0KGgo=",
+                "type": "input_image"
+              }
+            ],
+            "role": "user"
+          }
+        ],
+        "max_output_tokens": 64
+      },
+      "converter": "openai_chat_completions_to_openai_responses",
+      "quality": "good",
+      "steps": [
+        {
+          "Converter": "openai_chat_completions_to_openai_responses",
+          "From": "openai",
+          "To": "openai_responses"
+        }
+      ]
+    }
+  },
+  {
+    "name": "chat-image-to-claude",
+    "input": {
+      "kind": "request",
+      "from": "chat",
+      "to": "claude",
+      "request": {
+        "model": "source",
+        "max_tokens": 64,
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Look"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "data:image/png;base64,iVBORw0KGgo=",
+                  "detail": "high"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "model": "claude-sonnet-4-20250514",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "source",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Look"
+              },
+              {
+                "type": "image",
+                "source": {
+                  "type": "base64",
+                  "media_type": "image/png",
+                  "data": "iVBORw0KGgo="
+                }
+              }
+            ]
+          }
+        ],
+        "max_tokens": 64
+      },
+      "converter": "openai_chat_completions_to_anthropic_messages",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "openai_chat_completions_to_anthropic_messages",
+          "From": "openai",
+          "To": "claude"
+        }
+      ]
+    }
+  },
+  {
+    "name": "chat-image-to-gemini",
+    "input": {
+      "kind": "request",
+      "from": "chat",
+      "to": "gemini",
+      "request": {
+        "model": "source",
+        "max_tokens": 64,
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Look"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "data:image/png;base64,iVBORw0KGgo=",
+                  "detail": "high"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "model": "gemini-2.5-flash",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Look"
+              },
+              {
+                "inlineData": {
+                  "mimeType": "image/png",
+                  "data": "iVBORw0KGgo="
+                }
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 64
+        }
+      },
+      "converter": "openai_chat_completions_to_gemini_generate_content",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "openai_chat_completions_to_gemini_generate_content",
+          "From": "openai",
+          "To": "gemini"
+        }
+      ]
+    }
+  },
+  {
+    "name": "claude-image-to-chat",
+    "input": {
+      "kind": "request",
+      "from": "claude",
+      "to": "chat",
+      "request": {
+        "model": "source",
+        "max_tokens": 64,
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Look"
+              },
+              {
+                "type": "image",
+                "source": {
+                  "type": "base64",
+                  "media_type": "image/png",
+                  "data": "iVBORw0KGgo="
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "model": "gpt-test",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "source",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Look"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "data:image/png;base64,iVBORw0KGgo="
+                }
+              }
+            ]
+          }
+        ],
+        "max_tokens": 64
+      },
+      "converter": "anthropic_messages_to_openai_chat_completions",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "anthropic_messages_to_openai_chat_completions",
+          "From": "claude",
+          "To": "openai"
+        }
+      ]
+    }
+  },
+  {
+    "name": "claude-image-to-responses",
+    "input": {
+      "kind": "request",
+      "from": "claude",
+      "to": "responses",
+      "request": {
+        "model": "source",
+        "max_tokens": 64,
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Look"
+              },
+              {
+                "type": "image",
+                "source": {
+                  "type": "base64",
+                  "media_type": "image/png",
+                  "data": "iVBORw0KGgo="
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "model": "gpt-test",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "source",
+        "input": [
+          {
+            "content": [
+              {
+                "text": "Look",
+                "type": "input_text"
+              },
+              {
+                "detail": "auto",
+                "image_url": "data:image/png;base64,iVBORw0KGgo=",
+                "type": "input_image"
+              }
+            ],
+            "role": "user"
+          }
+        ],
+        "max_output_tokens": 64
+      },
+      "converter": "claude_messages_to_openai_responses",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "claude_messages_to_openai_responses",
+          "From": "claude",
+          "To": "openai_responses"
+        }
+      ]
+    }
+  },
+  {
+    "name": "claude-image-to-gemini",
+    "input": {
+      "kind": "request",
+      "from": "claude",
+      "to": "gemini",
+      "request": {
+        "model": "source",
+        "max_tokens": 64,
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Look"
+              },
+              {
+                "type": "image",
+                "source": {
+                  "type": "base64",
+                  "media_type": "image/png",
+                  "data": "iVBORw0KGgo="
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "model": "gemini-2.5-flash",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Look"
+              },
+              {
+                "inlineData": {
+                  "mimeType": "image/png",
+                  "data": "iVBORw0KGgo="
+                }
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 64
+        },
+        "tools": []
+      },
+      "converter": "claude_messages_to_gemini_generate_content",
+      "quality": "discouraged",
+      "steps": [
+        {
+          "Converter": "anthropic_messages_to_openai_chat_completions",
+          "From": "claude",
+          "To": "openai"
+        },
+        {
+          "Converter": "openai_chat_completions_to_gemini_generate_content",
+          "From": "openai",
+          "To": "gemini"
+        }
+      ]
+    }
+  },
+  {
+    "name": "gemini-image-to-chat",
+    "input": {
+      "kind": "request",
+      "from": "gemini",
+      "to": "chat",
+      "request": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Look"
+              },
+              {
+                "inlineData": {
+                  "mimeType": "image/png",
+                  "data": "iVBORw0KGgo="
+                }
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 64
+        }
+      },
+      "options": {
+        "model": "gpt-test",
+        "origin_model": "gemini-2.5-flash",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "gpt-test",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Look"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "data:image/png;base64,iVBORw0KGgo=",
+                  "detail": "auto"
+                }
+              }
+            ]
+          }
+        ],
+        "stream": false,
+        "max_tokens": 64,
+        "reasoning_effort": "high"
+      },
+      "converter": "gemini_generate_content_to_openai_chat_completions",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "gemini_generate_content_to_openai_chat_completions",
+          "From": "gemini",
+          "To": "openai"
+        }
+      ]
+    }
+  },
+  {
+    "name": "gemini-image-to-responses",
+    "input": {
+      "kind": "request",
+      "from": "gemini",
+      "to": "responses",
+      "request": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Look"
+              },
+              {
+                "inlineData": {
+                  "mimeType": "image/png",
+                  "data": "iVBORw0KGgo="
+                }
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 64
+        }
+      },
+      "options": {
+        "model": "gpt-test",
+        "origin_model": "gemini-2.5-flash",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "gpt-test",
+        "input": [
+          {
+            "content": [
+              {
+                "text": "Look",
+                "type": "input_text"
+              },
+              {
+                "detail": "auto",
+                "image_url": "data:image/png;base64,iVBORw0KGgo=",
+                "type": "input_image"
+              }
+            ],
+            "role": "user"
+          }
+        ],
+        "max_output_tokens": 64,
+        "reasoning": {
+          "effort": "high",
+          "summary": "detailed"
+        },
+        "stream": false
+      },
+      "converter": "gemini_generate_content_to_openai_responses",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "gemini_generate_content_to_openai_chat_completions",
+          "From": "gemini",
+          "To": "openai"
+        },
+        {
+          "Converter": "openai_chat_completions_to_openai_responses",
+          "From": "openai",
+          "To": "openai_responses"
+        }
+      ]
+    }
+  },
+  {
+    "name": "gemini-image-to-claude",
+    "input": {
+      "kind": "request",
+      "from": "gemini",
+      "to": "claude",
+      "request": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Look"
+              },
+              {
+                "inlineData": {
+                  "mimeType": "image/png",
+                  "data": "iVBORw0KGgo="
+                }
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 64
+        }
+      },
+      "options": {
+        "model": "claude-sonnet-4-20250514",
+        "origin_model": "gemini-2.5-flash",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "claude-sonnet-4-20250514",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Look"
+              },
+              {
+                "type": "image",
+                "source": {
+                  "type": "base64",
+                  "media_type": "image/png",
+                  "data": "iVBORw0KGgo="
+                }
+              }
+            ]
+          }
+        ],
+        "max_tokens": 1280,
+        "thinking": {
+          "type": "enabled",
+          "budget_tokens": 1024
+        }
+      },
+      "diagnostics": [
+        {
+          "code": "claude_max_tokens_raised",
+          "path": "thinking",
+          "message": "model \"claude-sonnet-4-20250514\" requires max_tokens greater than 1024 for manual thinking; raised max_tokens 64 to 1280",
+          "severity": "warning",
+          "from": "gemini",
+          "to": "claude"
+        },
+        {
+          "code": "claude_dynamic_budget_converted",
+          "path": "thinking",
+          "message": "model \"claude-sonnet-4-20250514\" does not support a dynamic budget; derived a manual budget from reasoning effort",
+          "severity": "warning",
+          "from": "gemini",
+          "to": "claude"
+        }
+      ],
+      "converter": "gemini_generate_content_to_claude_messages",
+      "quality": "discouraged",
+      "steps": [
+        {
+          "Converter": "gemini_generate_content_to_openai_chat_completions",
+          "From": "gemini",
+          "To": "openai"
+        },
+        {
+          "Converter": "openai_chat_completions_to_anthropic_messages",
+          "From": "openai",
+          "To": "claude"
+        }
+      ]
+    }
+  },
+  {
+    "name": "responses-image-to-chat",
+    "input": {
+      "kind": "request",
+      "from": "responses",
+      "to": "chat",
+      "request": {
+        "model": "source",
+        "max_output_tokens": 64,
+        "input": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "input_text",
+                "text": "Look"
+              },
+              {
+                "type": "input_image",
+                "image_url": "data:image/png;base64,iVBORw0KGgo=",
+                "detail": "high"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "model": "gpt-test",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "source",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "text": "Look",
+                "type": "text"
+              },
+              {
+                "image_url": {
+                  "url": "data:image/png;base64,iVBORw0KGgo="
+                },
+                "type": "image_url"
+              }
+            ]
+          }
+        ],
+        "max_completion_tokens": 64
+      },
+      "converter": "openai_responses_to_openai_chat_completions",
+      "quality": "good",
+      "steps": [
+        {
+          "Converter": "openai_responses_to_openai_chat_completions",
+          "From": "openai_responses",
+          "To": "openai"
+        }
+      ]
+    }
+  },
+  {
+    "name": "responses-image-to-claude",
+    "input": {
+      "kind": "request",
+      "from": "responses",
+      "to": "claude",
+      "request": {
+        "model": "source",
+        "max_output_tokens": 64,
+        "input": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "input_text",
+                "text": "Look"
+              },
+              {
+                "type": "input_image",
+                "image_url": "data:image/png;base64,iVBORw0KGgo=",
+                "detail": "high"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "model": "claude-sonnet-4-20250514",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "source",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Look"
+              },
+              {
+                "type": "image",
+                "source": {
+                  "type": "base64",
+                  "media_type": "image/png",
+                  "data": "iVBORw0KGgo="
+                }
+              }
+            ]
+          }
+        ],
+        "max_tokens": 64
+      },
+      "converter": "openai_responses_to_claude_messages",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "openai_responses_to_claude_messages",
+          "From": "openai_responses",
+          "To": "claude"
+        }
+      ]
+    }
+  },
+  {
+    "name": "responses-image-to-gemini",
+    "input": {
+      "kind": "request",
+      "from": "responses",
+      "to": "gemini",
+      "request": {
+        "model": "source",
+        "max_output_tokens": 64,
+        "input": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "input_text",
+                "text": "Look"
+              },
+              {
+                "type": "input_image",
+                "image_url": "data:image/png;base64,iVBORw0KGgo=",
+                "detail": "high"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "model": "gemini-2.5-flash",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Look"
+              },
+              {
+                "inlineData": {
+                  "mimeType": "image/png",
+                  "data": "iVBORw0KGgo="
+                }
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 64
+        }
+      },
+      "converter": "openai_responses_to_gemini_generate_content",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "openai_responses_to_gemini_generate_content",
+          "From": "openai_responses",
+          "To": "gemini"
+        }
+      ]
+    }
+  },
+  {
+    "name": "chat-scalar-zero-to-responses",
+    "input": {
+      "kind": "request",
+      "from": "chat",
+      "to": "responses",
+      "request": {
+        "model": "source",
+        "max_tokens": 0,
+        "max_completion_tokens": 0,
+        "temperature": 0,
+        "top_p": 0,
+        "stream": false,
+        "store": false,
+        "messages": [
+          {
+            "role": "user",
+            "content": "zero"
+          }
+        ]
+      },
+      "options": {
+        "model": "gpt-test",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "source",
+        "input": [
+          {
+            "content": "zero",
+            "role": "user"
+          }
+        ],
+        "max_output_tokens": 0,
+        "store": false,
+        "stream": false,
+        "temperature": 0,
+        "top_p": 0
+      },
+      "converter": "openai_chat_completions_to_openai_responses",
+      "quality": "good",
+      "steps": [
+        {
+          "Converter": "openai_chat_completions_to_openai_responses",
+          "From": "openai",
+          "To": "openai_responses"
+        }
+      ]
+    }
+  },
+  {
+    "name": "chat-scalar-zero-to-claude",
+    "input": {
+      "kind": "request",
+      "from": "chat",
+      "to": "claude",
+      "request": {
+        "model": "source",
+        "max_tokens": 0,
+        "max_completion_tokens": 0,
+        "temperature": 0,
+        "top_p": 0,
+        "stream": false,
+        "store": false,
+        "messages": [
+          {
+            "role": "user",
+            "content": "zero"
+          }
+        ]
+      },
+      "options": {
+        "model": "claude-sonnet-4-20250514",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "source",
+        "messages": [
+          {
+            "role": "user",
+            "content": "zero"
+          }
+        ],
+        "max_tokens": 4096,
+        "temperature": 0,
+        "top_p": 0
+      },
+      "converter": "openai_chat_completions_to_anthropic_messages",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "openai_chat_completions_to_anthropic_messages",
+          "From": "openai",
+          "To": "claude"
+        }
+      ]
+    }
+  },
+  {
+    "name": "chat-scalar-zero-to-gemini",
+    "input": {
+      "kind": "request",
+      "from": "chat",
+      "to": "gemini",
+      "request": {
+        "model": "source",
+        "max_tokens": 0,
+        "max_completion_tokens": 0,
+        "temperature": 0,
+        "top_p": 0,
+        "stream": false,
+        "store": false,
+        "messages": [
+          {
+            "role": "user",
+            "content": "zero"
+          }
+        ]
+      },
+      "options": {
+        "model": "gemini-2.5-flash",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "zero"
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "temperature": 0,
+          "topP": 0,
+          "maxOutputTokens": 0
+        }
+      },
+      "converter": "openai_chat_completions_to_gemini_generate_content",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "openai_chat_completions_to_gemini_generate_content",
+          "From": "openai",
+          "To": "gemini"
+        }
+      ]
+    }
+  },
+  {
+    "name": "claude-thinking-to-chat",
+    "input": {
+      "kind": "request",
+      "from": "claude",
+      "to": "chat",
+      "request": {
+        "model": "claude-sonnet-4-20250514",
+        "max_tokens": 8192,
+        "thinking": {
+          "type": "enabled",
+          "budget_tokens": 2048,
+          "display": "omitted"
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "think"
+          }
+        ]
+      },
+      "options": {
+        "model": "gpt-test",
+        "origin_model": "claude-sonnet-4-20250514",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "claude-sonnet-4-20250514",
+        "messages": [
+          {
+            "role": "user",
+            "content": "think"
+          }
+        ],
+        "max_tokens": 8192,
+        "reasoning_effort": "medium"
+      },
+      "converter": "anthropic_messages_to_openai_chat_completions",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "anthropic_messages_to_openai_chat_completions",
+          "From": "claude",
+          "To": "openai"
+        }
+      ]
+    }
+  },
+  {
+    "name": "claude-thinking-to-responses",
+    "input": {
+      "kind": "request",
+      "from": "claude",
+      "to": "responses",
+      "request": {
+        "model": "claude-sonnet-4-20250514",
+        "max_tokens": 8192,
+        "thinking": {
+          "type": "enabled",
+          "budget_tokens": 2048,
+          "display": "omitted"
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "think"
+          }
+        ]
+      },
+      "options": {
+        "model": "gpt-test",
+        "origin_model": "claude-sonnet-4-20250514",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "claude-sonnet-4-20250514",
+        "input": [
+          {
+            "content": "think",
+            "role": "user"
+          }
+        ],
+        "max_output_tokens": 8192,
+        "reasoning": {
+          "effort": "medium"
+        }
+      },
+      "converter": "claude_messages_to_openai_responses",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "claude_messages_to_openai_responses",
+          "From": "claude",
+          "To": "openai_responses"
+        }
+      ]
+    }
+  },
+  {
+    "name": "claude-thinking-to-gemini",
+    "input": {
+      "kind": "request",
+      "from": "claude",
+      "to": "gemini",
+      "request": {
+        "model": "claude-sonnet-4-20250514",
+        "max_tokens": 8192,
+        "thinking": {
+          "type": "enabled",
+          "budget_tokens": 2048,
+          "display": "omitted"
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "think"
+          }
+        ]
+      },
+      "options": {
+        "model": "gemini-2.5-flash",
+        "origin_model": "claude-sonnet-4-20250514",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "think"
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 8192,
+          "thinkingConfig": {
+            "includeThoughts": false,
+            "thinkingBudget": 2048
+          }
+        },
+        "tools": []
+      },
+      "converter": "claude_messages_to_gemini_generate_content",
+      "quality": "discouraged",
+      "steps": [
+        {
+          "Converter": "anthropic_messages_to_openai_chat_completions",
+          "From": "claude",
+          "To": "openai"
+        },
+        {
+          "Converter": "openai_chat_completions_to_gemini_generate_content",
+          "From": "openai",
+          "To": "gemini"
+        }
+      ]
+    }
+  },
+  {
+    "name": "gemini-thinking-zero-to-chat",
+    "input": {
+      "kind": "request",
+      "from": "gemini",
+      "to": "chat",
+      "request": {
+        "generationConfig": {
+          "thinkingConfig": {
+            "thinkingBudget": 0,
+            "includeThoughts": false
+          },
+          "maxOutputTokens": 8192
+        },
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "think"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "model": "gpt-test",
+        "origin_model": "gemini-2.5-flash",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "gpt-test",
+        "messages": [
+          {
+            "role": "user",
+            "content": "think"
+          }
+        ],
+        "stream": false,
+        "max_tokens": 8192,
+        "reasoning_effort": "none"
+      },
+      "converter": "gemini_generate_content_to_openai_chat_completions",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "gemini_generate_content_to_openai_chat_completions",
+          "From": "gemini",
+          "To": "openai"
+        }
+      ]
+    }
+  },
+  {
+    "name": "gemini-thinking-zero-to-responses",
+    "input": {
+      "kind": "request",
+      "from": "gemini",
+      "to": "responses",
+      "request": {
+        "generationConfig": {
+          "thinkingConfig": {
+            "thinkingBudget": 0,
+            "includeThoughts": false
+          },
+          "maxOutputTokens": 8192
+        },
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "think"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "model": "gpt-test",
+        "origin_model": "gemini-2.5-flash",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "gpt-test",
+        "input": [
+          {
+            "content": "think",
+            "role": "user"
+          }
+        ],
+        "max_output_tokens": 8192,
+        "reasoning": {
+          "effort": "none"
+        },
+        "stream": false
+      },
+      "converter": "gemini_generate_content_to_openai_responses",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "gemini_generate_content_to_openai_chat_completions",
+          "From": "gemini",
+          "To": "openai"
+        },
+        {
+          "Converter": "openai_chat_completions_to_openai_responses",
+          "From": "openai",
+          "To": "openai_responses"
+        }
+      ]
+    }
+  },
+  {
+    "name": "gemini-thinking-zero-to-claude",
+    "input": {
+      "kind": "request",
+      "from": "gemini",
+      "to": "claude",
+      "request": {
+        "generationConfig": {
+          "thinkingConfig": {
+            "thinkingBudget": 0,
+            "includeThoughts": false
+          },
+          "maxOutputTokens": 8192
+        },
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "think"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "model": "claude-sonnet-4-20250514",
+        "origin_model": "gemini-2.5-flash",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "claude-sonnet-4-20250514",
+        "messages": [
+          {
+            "role": "user",
+            "content": "think"
+          }
+        ],
+        "max_tokens": 8192,
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "converter": "gemini_generate_content_to_claude_messages",
+      "quality": "discouraged",
+      "steps": [
+        {
+          "Converter": "gemini_generate_content_to_openai_chat_completions",
+          "From": "gemini",
+          "To": "openai"
+        },
+        {
+          "Converter": "openai_chat_completions_to_anthropic_messages",
+          "From": "openai",
+          "To": "claude"
+        }
+      ]
+    }
+  },
+  {
+    "name": "responses-stateful-to-chat",
+    "input": {
+      "kind": "request",
+      "from": "responses",
+      "to": "chat",
+      "request": {
+        "model": "source",
+        "previous_response_id": "resp-prior",
+        "input": "hello"
+      },
+      "options": {
+        "model": "gpt-test",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": false,
+      "error": "responses to chat conversion does not support stateful fields: previous_response_id"
+    }
+  },
+  {
+    "name": "responses-stateful-to-claude",
+    "input": {
+      "kind": "request",
+      "from": "responses",
+      "to": "claude",
+      "request": {
+        "model": "source",
+        "previous_response_id": "resp-prior",
+        "input": "hello"
+      },
+      "options": {
+        "model": "claude-sonnet-4-20250514",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": false,
+      "error": "responses to chat conversion does not support stateful fields: previous_response_id"
+    }
+  },
+  {
+    "name": "responses-stateful-to-gemini",
+    "input": {
+      "kind": "request",
+      "from": "responses",
+      "to": "gemini",
+      "request": {
+        "model": "source",
+        "previous_response_id": "resp-prior",
+        "input": "hello"
+      },
+      "options": {
+        "model": "gemini-2.5-flash",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": false,
+      "error": "responses to chat conversion does not support stateful fields: previous_response_id"
+    }
+  },
+  {
+    "name": "chat-schema-to-responses",
+    "input": {
+      "kind": "request",
+      "from": "chat",
+      "to": "responses",
+      "request": {
+        "model": "source",
+        "max_tokens": 64,
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "answer",
+            "strict": false,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "count": {
+                  "type": "integer",
+                  "enum": [
+                    0,
+                    1
+                  ]
+                }
+              },
+              "required": [
+                "count"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "count"
+          }
+        ]
+      },
+      "options": {
+        "model": "gpt-test",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "source",
+        "input": [
+          {
+            "content": "count",
+            "role": "user"
+          }
+        ],
+        "max_output_tokens": 64,
+        "text": {
+          "format": {
+            "name": "answer",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "count": {
+                  "enum": [
+                    0,
+                    1
+                  ],
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "count"
+              ],
+              "type": "object"
+            },
+            "strict": false,
+            "type": "json_schema"
+          }
+        }
+      },
+      "converter": "openai_chat_completions_to_openai_responses",
+      "quality": "good",
+      "steps": [
+        {
+          "Converter": "openai_chat_completions_to_openai_responses",
+          "From": "openai",
+          "To": "openai_responses"
+        }
+      ]
+    }
+  },
+  {
+    "name": "chat-schema-to-claude",
+    "input": {
+      "kind": "request",
+      "from": "chat",
+      "to": "claude",
+      "request": {
+        "model": "source",
+        "max_tokens": 64,
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "answer",
+            "strict": false,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "count": {
+                  "type": "integer",
+                  "enum": [
+                    0,
+                    1
+                  ]
+                }
+              },
+              "required": [
+                "count"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "count"
+          }
+        ]
+      },
+      "options": {
+        "model": "claude-sonnet-4-20250514",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "source",
+        "messages": [
+          {
+            "role": "user",
+            "content": "count"
+          }
+        ],
+        "max_tokens": 64
+      },
+      "converter": "openai_chat_completions_to_anthropic_messages",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "openai_chat_completions_to_anthropic_messages",
+          "From": "openai",
+          "To": "claude"
+        }
+      ]
+    }
+  },
+  {
+    "name": "chat-schema-to-gemini",
+    "input": {
+      "kind": "request",
+      "from": "chat",
+      "to": "gemini",
+      "request": {
+        "model": "source",
+        "max_tokens": 64,
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "answer",
+            "strict": false,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "count": {
+                  "type": "integer",
+                  "enum": [
+                    0,
+                    1
+                  ]
+                }
+              },
+              "required": [
+                "count"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "count"
+          }
+        ]
+      },
+      "options": {
+        "model": "gemini-2.5-flash",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "count"
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 64,
+          "responseMimeType": "application/json",
+          "responseJsonSchema": {
+            "type": "object",
+            "properties": {
+              "count": {
+                "type": "integer",
+                "enum": [
+                  0,
+                  1
+                ]
+              }
+            },
+            "required": [
+              "count"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "converter": "openai_chat_completions_to_gemini_generate_content",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "openai_chat_completions_to_gemini_generate_content",
+          "From": "openai",
+          "To": "gemini"
+        }
+      ]
+    }
+  },
+  {
+    "name": "responses-custom-to-chat",
+    "input": {
+      "kind": "request",
+      "from": "responses",
+      "to": "chat",
+      "request": {
+        "model": "source",
+        "max_output_tokens": 64,
+        "tools": [
+          {
+            "type": "custom",
+            "name": "shell",
+            "description": "Run shell",
+            "format": {
+              "type": "text"
+            }
+          }
+        ],
+        "tool_choice": {
+          "type": "custom",
+          "name": "shell"
+        },
+        "input": [
+          {
+            "role": "user",
+            "content": "run"
+          },
+          {
+            "type": "custom_tool_call",
+            "call_id": "shell-a",
+            "name": "shell",
+            "input": "echo hello"
+          },
+          {
+            "type": "custom_tool_call_output",
+            "call_id": "shell-a",
+            "output": "hello"
+          }
+        ]
+      },
+      "options": {
+        "model": "gpt-test",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "source",
+        "messages": [
+          {
+            "role": "user",
+            "content": "run"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "shell-a",
+                "type": "function",
+                "function": {
+                  "name": "shell",
+                  "arguments": "{\"input\":\"echo hello\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "content": "hello",
+            "tool_call_id": "shell-a"
+          }
+        ],
+        "max_completion_tokens": 64,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "description": "Run shell\n\nThis tool takes freeform text. Put the complete raw text in the \"input\" argument.",
+              "name": "shell",
+              "parameters": {
+                "additionalProperties": false,
+                "properties": {
+                  "input": {
+                    "description": "Raw input for the tool.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "input"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        ],
+        "tool_choice": {
+          "function": {
+            "name": "shell"
+          },
+          "type": "function"
+        }
+      },
+      "diagnostics": [
+        {
+          "code": "custom_tool_as_function",
+          "path": "tools[0]",
+          "message": "the target protocol has no freeform tools; custom tool \"shell\" is sent as a function with one string argument and its input format becomes a description hint",
+          "severity": "warning",
+          "from": "openai_responses",
+          "to": "openai"
+        }
+      ],
+      "converter": "openai_responses_to_openai_chat_completions",
+      "quality": "good",
+      "steps": [
+        {
+          "Converter": "openai_responses_to_openai_chat_completions",
+          "From": "openai_responses",
+          "To": "openai"
+        }
+      ]
+    }
+  },
+  {
+    "name": "responses-custom-to-claude",
+    "input": {
+      "kind": "request",
+      "from": "responses",
+      "to": "claude",
+      "request": {
+        "model": "source",
+        "max_output_tokens": 64,
+        "tools": [
+          {
+            "type": "custom",
+            "name": "shell",
+            "description": "Run shell",
+            "format": {
+              "type": "text"
+            }
+          }
+        ],
+        "tool_choice": {
+          "type": "custom",
+          "name": "shell"
+        },
+        "input": [
+          {
+            "role": "user",
+            "content": "run"
+          },
+          {
+            "type": "custom_tool_call",
+            "call_id": "shell-a",
+            "name": "shell",
+            "input": "echo hello"
+          },
+          {
+            "type": "custom_tool_call_output",
+            "call_id": "shell-a",
+            "output": "hello"
+          }
+        ]
+      },
+      "options": {
+        "model": "claude-sonnet-4-20250514",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "source",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "run"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "tool_use",
+                "id": "shell-a",
+                "name": "shell",
+                "input": {
+                  "input": "echo hello"
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "tool_result",
+                "content": "hello",
+                "tool_use_id": "shell-a"
+              }
+            ]
+          }
+        ],
+        "max_tokens": 64,
+        "tools": [
+          {
+            "name": "shell",
+            "description": "Run shell\n\nThis tool takes freeform text. Put the complete raw text in the \"input\" argument.",
+            "input_schema": {
+              "additionalProperties": false,
+              "properties": {
+                "input": {
+                  "description": "Raw input for the tool.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "input"
+              ],
+              "type": "object"
+            }
+          }
+        ],
+        "tool_choice": {
+          "name": "shell",
+          "type": "tool"
+        }
+      },
+      "diagnostics": [
+        {
+          "code": "custom_tool_as_function",
+          "path": "tools[0]",
+          "message": "the target protocol has no freeform tools; custom tool \"shell\" is sent as a function with one string argument and its input format becomes a description hint",
+          "severity": "warning",
+          "from": "openai_responses",
+          "to": "claude"
+        }
+      ],
+      "converter": "openai_responses_to_claude_messages",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "openai_responses_to_claude_messages",
+          "From": "openai_responses",
+          "To": "claude"
+        }
+      ]
+    }
+  },
+  {
+    "name": "responses-custom-to-gemini",
+    "input": {
+      "kind": "request",
+      "from": "responses",
+      "to": "gemini",
+      "request": {
+        "model": "source",
+        "max_output_tokens": 64,
+        "tools": [
+          {
+            "type": "custom",
+            "name": "shell",
+            "description": "Run shell",
+            "format": {
+              "type": "text"
+            }
+          }
+        ],
+        "tool_choice": {
+          "type": "custom",
+          "name": "shell"
+        },
+        "input": [
+          {
+            "role": "user",
+            "content": "run"
+          },
+          {
+            "type": "custom_tool_call",
+            "call_id": "shell-a",
+            "name": "shell",
+            "input": "echo hello"
+          },
+          {
+            "type": "custom_tool_call_output",
+            "call_id": "shell-a",
+            "output": "hello"
+          }
+        ]
+      },
+      "options": {
+        "model": "gemini-2.5-flash",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "run"
+              }
+            ]
+          },
+          {
+            "role": "model",
+            "parts": [
+              {
+                "functionCall": {
+                  "id": "shell-a",
+                  "name": "shell",
+                  "args": {
+                    "input": "echo hello"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "parts": [
+              {
+                "functionResponse": {
+                  "name": "shell",
+                  "response": {
+                    "content": "hello"
+                  },
+                  "id": "shell-a"
+                }
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 64
+        },
+        "tools": [
+          {
+            "functionDeclarations": [
+              {
+                "description": "Run shell\n\nThis tool takes freeform text. Put the complete raw text in the \"input\" argument.",
+                "name": "shell",
+                "parameters": {
+                  "properties": {
+                    "input": {
+                      "description": "Raw input for the tool.",
+                      "type": "STRING"
+                    }
+                  },
+                  "required": [
+                    "input"
+                  ],
+                  "type": "OBJECT"
+                }
+              }
+            ]
+          }
+        ],
+        "toolConfig": {
+          "functionCallingConfig": {
+            "mode": "ANY",
+            "allowedFunctionNames": [
+              "shell"
+            ]
+          }
+        }
+      },
+      "diagnostics": [
+        {
+          "code": "custom_tool_as_function",
+          "path": "tools[0]",
+          "message": "the target protocol has no freeform tools; custom tool \"shell\" is sent as a function with one string argument and its input format becomes a description hint",
+          "severity": "warning",
+          "from": "openai_responses",
+          "to": "gemini"
+        }
+      ],
+      "converter": "openai_responses_to_gemini_generate_content",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "openai_responses_to_gemini_generate_content",
+          "From": "openai_responses",
+          "To": "gemini"
+        }
+      ]
+    }
+  },
+  {
+    "name": "claude-tool-image-output-to-chat",
+    "input": {
+      "kind": "request",
+      "from": "claude",
+      "to": "chat",
+      "request": {
+        "model": "source",
+        "max_tokens": 64,
+        "messages": [
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "tool_use",
+                "id": "image-a",
+                "name": "camera",
+                "input": {}
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "tool_result",
+                "tool_use_id": "image-a",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "frame"
+                  },
+                  {
+                    "type": "image",
+                    "source": {
+                      "type": "base64",
+                      "media_type": "image/png",
+                      "data": "iVBORw0KGgo="
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "model": "gpt-test",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "source",
+        "messages": [
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "image-a",
+                "type": "function",
+                "function": {
+                  "name": "camera",
+                  "arguments": "{}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "content": "frame",
+            "name": "camera",
+            "tool_call_id": "image-a"
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "data:image/png;base64,iVBORw0KGgo="
+                }
+              }
+            ]
+          }
+        ],
+        "max_tokens": 64
+      },
+      "converter": "anthropic_messages_to_openai_chat_completions",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "anthropic_messages_to_openai_chat_completions",
+          "From": "claude",
+          "To": "openai"
+        }
+      ]
+    }
+  },
+  {
+    "name": "claude-tool-image-output-to-responses",
+    "input": {
+      "kind": "request",
+      "from": "claude",
+      "to": "responses",
+      "request": {
+        "model": "source",
+        "max_tokens": 64,
+        "messages": [
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "tool_use",
+                "id": "image-a",
+                "name": "camera",
+                "input": {}
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "tool_result",
+                "tool_use_id": "image-a",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "frame"
+                  },
+                  {
+                    "type": "image",
+                    "source": {
+                      "type": "base64",
+                      "media_type": "image/png",
+                      "data": "iVBORw0KGgo="
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "model": "gpt-test",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "source",
+        "input": [
+          {
+            "arguments": "{}",
+            "call_id": "image-a",
+            "name": "camera",
+            "type": "function_call"
+          },
+          {
+            "call_id": "image-a",
+            "output": [
+              {
+                "text": "frame",
+                "type": "input_text"
+              },
+              {
+                "detail": "auto",
+                "image_url": "data:image/png;base64,iVBORw0KGgo=",
+                "type": "input_image"
+              }
+            ],
+            "type": "function_call_output"
+          }
+        ],
+        "max_output_tokens": 64
+      },
+      "converter": "claude_messages_to_openai_responses",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "claude_messages_to_openai_responses",
+          "From": "claude",
+          "To": "openai_responses"
+        }
+      ]
+    }
+  },
+  {
+    "name": "claude-tool-image-output-to-gemini",
+    "input": {
+      "kind": "request",
+      "from": "claude",
+      "to": "gemini",
+      "request": {
+        "model": "source",
+        "max_tokens": 64,
+        "messages": [
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "tool_use",
+                "id": "image-a",
+                "name": "camera",
+                "input": {}
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "tool_result",
+                "tool_use_id": "image-a",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "frame"
+                  },
+                  {
+                    "type": "image",
+                    "source": {
+                      "type": "base64",
+                      "media_type": "image/png",
+                      "data": "iVBORw0KGgo="
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "model": "gemini-2.5-flash",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "contents": [
+          {
+            "role": "model",
+            "parts": [
+              {
+                "functionCall": {
+                  "id": "image-a",
+                  "name": "camera",
+                  "args": {}
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "parts": [
+              {
+                "functionResponse": {
+                  "name": "camera",
+                  "response": {
+                    "content": "frame"
+                  },
+                  "id": "image-a"
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "parts": [
+              {
+                "inlineData": {
+                  "mimeType": "image/png",
+                  "data": "iVBORw0KGgo="
+                }
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 64
+        },
+        "tools": []
+      },
+      "converter": "claude_messages_to_gemini_generate_content",
+      "quality": "discouraged",
+      "steps": [
+        {
+          "Converter": "anthropic_messages_to_openai_chat_completions",
+          "From": "claude",
+          "To": "openai"
+        },
+        {
+          "Converter": "openai_chat_completions_to_gemini_generate_content",
+          "From": "openai",
+          "To": "gemini"
+        }
+      ]
+    }
+  },
+  {
+    "name": "gemini-parallel-no-ids-to-chat",
+    "input": {
+      "kind": "request",
+      "from": "gemini",
+      "to": "chat",
+      "request": {
+        "generationConfig": {
+          "maxOutputTokens": 64
+        },
+        "contents": [
+          {
+            "role": "model",
+            "parts": [
+              {
+                "functionCall": {
+                  "name": "left",
+                  "args": {}
+                }
+              },
+              {
+                "functionCall": {
+                  "name": "right",
+                  "args": {}
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "parts": [
+              {
+                "functionResponse": {
+                  "name": "right",
+                  "response": {
+                    "result": 2
+                  }
+                }
+              },
+              {
+                "functionResponse": {
+                  "name": "left",
+                  "response": {
+                    "result": 1
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "model": "gpt-test",
+        "origin_model": "gemini-2.5-flash",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "gpt-test",
+        "messages": [
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_1",
+                "type": "function",
+                "function": {
+                  "name": "left",
+                  "arguments": "{}"
+                }
+              },
+              {
+                "id": "call_2",
+                "type": "function",
+                "function": {
+                  "name": "right",
+                  "arguments": "{}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "content": "{\"result\":2}",
+            "tool_call_id": "call_2"
+          },
+          {
+            "role": "tool",
+            "content": "{\"result\":1}",
+            "tool_call_id": "call_1"
+          }
+        ],
+        "stream": false,
+        "max_tokens": 64,
+        "reasoning_effort": "high"
+      },
+      "converter": "gemini_generate_content_to_openai_chat_completions",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "gemini_generate_content_to_openai_chat_completions",
+          "From": "gemini",
+          "To": "openai"
+        }
+      ]
+    }
+  },
+  {
+    "name": "gemini-parallel-no-ids-to-responses",
+    "input": {
+      "kind": "request",
+      "from": "gemini",
+      "to": "responses",
+      "request": {
+        "generationConfig": {
+          "maxOutputTokens": 64
+        },
+        "contents": [
+          {
+            "role": "model",
+            "parts": [
+              {
+                "functionCall": {
+                  "name": "left",
+                  "args": {}
+                }
+              },
+              {
+                "functionCall": {
+                  "name": "right",
+                  "args": {}
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "parts": [
+              {
+                "functionResponse": {
+                  "name": "right",
+                  "response": {
+                    "result": 2
+                  }
+                }
+              },
+              {
+                "functionResponse": {
+                  "name": "left",
+                  "response": {
+                    "result": 1
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "model": "gpt-test",
+        "origin_model": "gemini-2.5-flash",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "gpt-test",
+        "input": [
+          {
+            "content": "",
+            "role": "assistant"
+          },
+          {
+            "arguments": "{}",
+            "call_id": "call_1",
+            "name": "left",
+            "type": "function_call"
+          },
+          {
+            "arguments": "{}",
+            "call_id": "call_2",
+            "name": "right",
+            "type": "function_call"
+          },
+          {
+            "call_id": "call_2",
+            "output": "{\"result\":2}",
+            "type": "function_call_output"
+          },
+          {
+            "call_id": "call_1",
+            "output": "{\"result\":1}",
+            "type": "function_call_output"
+          }
+        ],
+        "max_output_tokens": 64,
+        "reasoning": {
+          "effort": "high",
+          "summary": "detailed"
+        },
+        "stream": false
+      },
+      "converter": "gemini_generate_content_to_openai_responses",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "gemini_generate_content_to_openai_chat_completions",
+          "From": "gemini",
+          "To": "openai"
+        },
+        {
+          "Converter": "openai_chat_completions_to_openai_responses",
+          "From": "openai",
+          "To": "openai_responses"
+        }
+      ]
+    }
+  },
+  {
+    "name": "gemini-parallel-no-ids-to-claude",
+    "input": {
+      "kind": "request",
+      "from": "gemini",
+      "to": "claude",
+      "request": {
+        "generationConfig": {
+          "maxOutputTokens": 64
+        },
+        "contents": [
+          {
+            "role": "model",
+            "parts": [
+              {
+                "functionCall": {
+                  "name": "left",
+                  "args": {}
+                }
+              },
+              {
+                "functionCall": {
+                  "name": "right",
+                  "args": {}
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "parts": [
+              {
+                "functionResponse": {
+                  "name": "right",
+                  "response": {
+                    "result": 2
+                  }
+                }
+              },
+              {
+                "functionResponse": {
+                  "name": "left",
+                  "response": {
+                    "result": 1
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "model": "claude-sonnet-4-20250514",
+        "origin_model": "gemini-2.5-flash",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "claude-sonnet-4-20250514",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "..."
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "text",
+                "text": "..."
+              },
+              {
+                "type": "tool_use",
+                "id": "call_1",
+                "name": "left",
+                "input": {}
+              },
+              {
+                "type": "tool_use",
+                "id": "call_2",
+                "name": "right",
+                "input": {}
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "tool_result",
+                "content": "{\"result\":2}",
+                "tool_use_id": "call_2"
+              },
+              {
+                "type": "tool_result",
+                "content": "{\"result\":1}",
+                "tool_use_id": "call_1"
+              }
+            ]
+          }
+        ],
+        "max_tokens": 1280,
+        "thinking": {
+          "type": "enabled",
+          "budget_tokens": 1024
+        }
+      },
+      "diagnostics": [
+        {
+          "code": "claude_max_tokens_raised",
+          "path": "thinking",
+          "message": "model \"claude-sonnet-4-20250514\" requires max_tokens greater than 1024 for manual thinking; raised max_tokens 64 to 1280",
+          "severity": "warning",
+          "from": "gemini",
+          "to": "claude"
+        },
+        {
+          "code": "claude_dynamic_budget_converted",
+          "path": "thinking",
+          "message": "model \"claude-sonnet-4-20250514\" does not support a dynamic budget; derived a manual budget from reasoning effort",
+          "severity": "warning",
+          "from": "gemini",
+          "to": "claude"
+        }
+      ],
+      "converter": "gemini_generate_content_to_claude_messages",
+      "quality": "discouraged",
+      "steps": [
+        {
+          "Converter": "gemini_generate_content_to_openai_chat_completions",
+          "From": "gemini",
+          "To": "openai"
+        },
+        {
+          "Converter": "openai_chat_completions_to_anthropic_messages",
+          "From": "openai",
+          "To": "claude"
+        }
+      ]
+    }
+  },
+  {
+    "name": "responses-trailing-assistant-to-chat",
+    "input": {
+      "kind": "request",
+      "from": "responses",
+      "to": "chat",
+      "request": {
+        "model": "source",
+        "max_output_tokens": 64,
+        "input": [
+          {
+            "role": "user",
+            "content": "question"
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "old answer"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "model": "gpt-test",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "source",
+        "messages": [
+          {
+            "role": "user",
+            "content": "question"
+          },
+          {
+            "role": "assistant",
+            "content": "old answer"
+          }
+        ],
+        "max_completion_tokens": 64
+      },
+      "converter": "openai_responses_to_openai_chat_completions",
+      "quality": "good",
+      "steps": [
+        {
+          "Converter": "openai_responses_to_openai_chat_completions",
+          "From": "openai_responses",
+          "To": "openai"
+        }
+      ]
+    }
+  },
+  {
+    "name": "responses-trailing-assistant-to-claude",
+    "input": {
+      "kind": "request",
+      "from": "responses",
+      "to": "claude",
+      "request": {
+        "model": "source",
+        "max_output_tokens": 64,
+        "input": [
+          {
+            "role": "user",
+            "content": "question"
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "old answer"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "model": "claude-sonnet-4-20250514",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "source",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "question"
+              }
+            ]
+          }
+        ],
+        "max_tokens": 64
+      },
+      "diagnostics": [
+        {
+          "code": "trailing_assistant_omitted",
+          "path": "input",
+          "message": "assistant output after the last user message or tool result was omitted; the target protocol would continue it as a prefill",
+          "severity": "warning",
+          "from": "openai_responses",
+          "to": "claude"
+        }
+      ],
+      "converter": "openai_responses_to_claude_messages",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "openai_responses_to_claude_messages",
+          "From": "openai_responses",
+          "To": "claude"
+        }
+      ]
+    }
+  },
+  {
+    "name": "responses-trailing-assistant-to-gemini",
+    "input": {
+      "kind": "request",
+      "from": "responses",
+      "to": "gemini",
+      "request": {
+        "model": "source",
+        "max_output_tokens": 64,
+        "input": [
+          {
+            "role": "user",
+            "content": "question"
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "old answer"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "model": "gemini-2.5-flash",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "question"
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 64
+        }
+      },
+      "diagnostics": [
+        {
+          "code": "trailing_assistant_omitted",
+          "path": "input",
+          "message": "assistant output after the last user message or tool result was omitted; the target protocol would continue it as a prefill",
+          "severity": "warning",
+          "from": "openai_responses",
+          "to": "gemini"
+        }
+      ],
+      "converter": "openai_responses_to_gemini_generate_content",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "openai_responses_to_gemini_generate_content",
+          "From": "openai_responses",
+          "To": "gemini"
+        }
+      ]
+    }
+  },
+  {
+    "name": "chat-pdf-audio-to-responses",
+    "input": {
+      "kind": "request",
+      "from": "chat",
+      "to": "responses",
+      "request": {
+        "model": "source",
+        "max_tokens": 64,
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "file",
+                "file": {
+                  "filename": "document.pdf",
+                  "file_data": "data:application/pdf;base64,JVBERi0xLjQ="
+                }
+              },
+              {
+                "type": "input_audio",
+                "input_audio": {
+                  "format": "wav",
+                  "data": "UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQgAAAAAAAAAAAAAAA=="
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "model": "gpt-test",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "source",
+        "input": [
+          {
+            "content": [
+              {
+                "file_data": "data:application/pdf;base64,JVBERi0xLjQ=",
+                "filename": "document.pdf",
+                "type": "input_file"
+              },
+              {
+                "input_audio": {
+                  "data": "UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQgAAAAAAAAAAAAAAA==",
+                  "format": "wav"
+                },
+                "type": "input_audio"
+              }
+            ],
+            "role": "user"
+          }
+        ],
+        "max_output_tokens": 64
+      },
+      "converter": "openai_chat_completions_to_openai_responses",
+      "quality": "good",
+      "steps": [
+        {
+          "Converter": "openai_chat_completions_to_openai_responses",
+          "From": "openai",
+          "To": "openai_responses"
+        }
+      ]
+    }
+  },
+  {
+    "name": "chat-pdf-audio-to-claude",
+    "input": {
+      "kind": "request",
+      "from": "chat",
+      "to": "claude",
+      "request": {
+        "model": "source",
+        "max_tokens": 64,
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "file",
+                "file": {
+                  "filename": "document.pdf",
+                  "file_data": "data:application/pdf;base64,JVBERi0xLjQ="
+                }
+              },
+              {
+                "type": "input_audio",
+                "input_audio": {
+                  "format": "wav",
+                  "data": "UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQgAAAAAAAAAAAAAAA=="
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "model": "claude-sonnet-4-20250514",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "source",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "document",
+                "source": {
+                  "type": "base64",
+                  "media_type": "application/pdf",
+                  "data": "JVBERi0xLjQ="
+                }
+              }
+            ]
+          }
+        ],
+        "max_tokens": 64
+      },
+      "diagnostics": [
+        {
+          "code": "unsupported_media_type",
+          "path": "messages.content",
+          "message": "Claude Messages cannot carry input_audio content; the part was omitted",
+          "severity": "error",
+          "from": "openai",
+          "to": "claude"
+        }
+      ],
+      "converter": "openai_chat_completions_to_anthropic_messages",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "openai_chat_completions_to_anthropic_messages",
+          "From": "openai",
+          "To": "claude"
+        }
+      ]
+    }
+  },
+  {
+    "name": "chat-pdf-audio-to-gemini",
+    "input": {
+      "kind": "request",
+      "from": "chat",
+      "to": "gemini",
+      "request": {
+        "model": "source",
+        "max_tokens": 64,
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "file",
+                "file": {
+                  "filename": "document.pdf",
+                  "file_data": "data:application/pdf;base64,JVBERi0xLjQ="
+                }
+              },
+              {
+                "type": "input_audio",
+                "input_audio": {
+                  "format": "wav",
+                  "data": "UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQgAAAAAAAAAAAAAAA=="
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "model": "gemini-2.5-flash",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "inlineData": {
+                  "mimeType": "application/pdf",
+                  "data": "JVBERi0xLjQ="
+                }
+              },
+              {
+                "inlineData": {
+                  "mimeType": "audio/wave",
+                  "data": "UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQgAAAAAAAAAAAAAAA=="
+                }
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 64
+        }
+      },
+      "converter": "openai_chat_completions_to_gemini_generate_content",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "openai_chat_completions_to_gemini_generate_content",
+          "From": "openai",
+          "To": "gemini"
+        }
+      ]
+    }
+  },
+  {
+    "name": "gemini-rich-schema-to-chat",
+    "input": {
+      "kind": "request",
+      "from": "gemini",
+      "to": "chat",
+      "request": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "schema"
+              }
+            ]
+          }
+        ],
+        "tools": [
+          {
+            "functionDeclarations": [
+              {
+                "name": "query",
+                "parameters": {
+                  "type": "OBJECT",
+                  "properties": {
+                    "name": {
+                      "type": "STRING",
+                      "nullable": true,
+                      "propertyOrdering": [
+                        "name"
+                      ]
+                    },
+                    "limit": {
+                      "type": "INTEGER",
+                      "minimum": 0
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "model": "gpt-test",
+        "origin_model": "gemini-2.5-flash",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "gpt-test",
+        "messages": [
+          {
+            "role": "user",
+            "content": "schema"
+          }
+        ],
+        "stream": false,
+        "reasoning_effort": "high",
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "query",
+              "parameters": {
+                "properties": {
+                  "limit": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object"
+              }
+            }
+          }
+        ]
+      },
+      "diagnostics": [
+        {
+          "code": "gemini_schema_keyword_dropped",
+          "path": "tools[0]",
+          "message": "JSON Schema has no equivalent for Gemini schema keywords propertyOrdering; they were dropped",
+          "severity": "warning",
+          "from": "gemini",
+          "to": "openai"
+        }
+      ],
+      "converter": "gemini_generate_content_to_openai_chat_completions",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "gemini_generate_content_to_openai_chat_completions",
+          "From": "gemini",
+          "To": "openai"
+        }
+      ]
+    }
+  },
+  {
+    "name": "gemini-rich-schema-to-responses",
+    "input": {
+      "kind": "request",
+      "from": "gemini",
+      "to": "responses",
+      "request": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "schema"
+              }
+            ]
+          }
+        ],
+        "tools": [
+          {
+            "functionDeclarations": [
+              {
+                "name": "query",
+                "parameters": {
+                  "type": "OBJECT",
+                  "properties": {
+                    "name": {
+                      "type": "STRING",
+                      "nullable": true,
+                      "propertyOrdering": [
+                        "name"
+                      ]
+                    },
+                    "limit": {
+                      "type": "INTEGER",
+                      "minimum": 0
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "model": "gpt-test",
+        "origin_model": "gemini-2.5-flash",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "gpt-test",
+        "input": [
+          {
+            "content": "schema",
+            "role": "user"
+          }
+        ],
+        "reasoning": {
+          "effort": "high",
+          "summary": "detailed"
+        },
+        "stream": false,
+        "tools": [
+          {
+            "name": "query",
+            "parameters": {
+              "properties": {
+                "limit": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "type": "object"
+            },
+            "type": "function"
+          }
+        ]
+      },
+      "diagnostics": [
+        {
+          "code": "gemini_schema_keyword_dropped",
+          "path": "tools[0]",
+          "message": "JSON Schema has no equivalent for Gemini schema keywords propertyOrdering; they were dropped",
+          "severity": "warning",
+          "from": "gemini",
+          "to": "openai_responses"
+        }
+      ],
+      "converter": "gemini_generate_content_to_openai_responses",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "gemini_generate_content_to_openai_chat_completions",
+          "From": "gemini",
+          "To": "openai"
+        },
+        {
+          "Converter": "openai_chat_completions_to_openai_responses",
+          "From": "openai",
+          "To": "openai_responses"
+        }
+      ]
+    }
+  },
+  {
+    "name": "gemini-rich-schema-to-claude",
+    "input": {
+      "kind": "request",
+      "from": "gemini",
+      "to": "claude",
+      "request": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "schema"
+              }
+            ]
+          }
+        ],
+        "tools": [
+          {
+            "functionDeclarations": [
+              {
+                "name": "query",
+                "parameters": {
+                  "type": "OBJECT",
+                  "properties": {
+                    "name": {
+                      "type": "STRING",
+                      "nullable": true,
+                      "propertyOrdering": [
+                        "name"
+                      ]
+                    },
+                    "limit": {
+                      "type": "INTEGER",
+                      "minimum": 0
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "model": "claude-sonnet-4-20250514",
+        "origin_model": "gemini-2.5-flash",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "claude-sonnet-4-20250514",
+        "messages": [
+          {
+            "role": "user",
+            "content": "schema"
+          }
+        ],
+        "max_tokens": 4096,
+        "tools": [
+          {
+            "name": "query",
+            "input_schema": {
+              "properties": {
+                "limit": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "type": "object"
+            }
+          }
+        ],
+        "thinking": {
+          "type": "enabled",
+          "budget_tokens": 3276
+        }
+      },
+      "diagnostics": [
+        {
+          "code": "claude_dynamic_budget_converted",
+          "path": "thinking",
+          "message": "model \"claude-sonnet-4-20250514\" does not support a dynamic budget; derived a manual budget from reasoning effort",
+          "severity": "warning",
+          "from": "gemini",
+          "to": "claude"
+        },
+        {
+          "code": "gemini_schema_keyword_dropped",
+          "path": "tools[0]",
+          "message": "JSON Schema has no equivalent for Gemini schema keywords propertyOrdering; they were dropped",
+          "severity": "warning",
+          "from": "gemini",
+          "to": "claude"
+        }
+      ],
+      "converter": "gemini_generate_content_to_claude_messages",
+      "quality": "discouraged",
+      "steps": [
+        {
+          "Converter": "gemini_generate_content_to_openai_chat_completions",
+          "From": "gemini",
+          "To": "openai"
+        },
+        {
+          "Converter": "openai_chat_completions_to_anthropic_messages",
+          "From": "openai",
+          "To": "claude"
+        }
+      ]
+    }
+  },
+  {
+    "name": "chat-web-search-to-responses",
+    "input": {
+      "kind": "request",
+      "from": "chat",
+      "to": "responses",
+      "request": {
+        "model": "source",
+        "max_tokens": 64,
+        "web_search_options": {
+          "search_context_size": "high",
+          "user_location": {
+            "type": "approximate",
+            "approximate": {
+              "city": "Tokyo",
+              "country": "JP",
+              "timezone": "Asia/Tokyo"
+            }
+          }
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "search"
+          }
+        ]
+      },
+      "options": {
+        "model": "gpt-test",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "source",
+        "input": [
+          {
+            "content": "search",
+            "role": "user"
+          }
+        ],
+        "max_output_tokens": 64,
+        "tools": [
+          {
+            "search_context_size": "high",
+            "type": "web_search",
+            "user_location": {
+              "city": "Tokyo",
+              "country": "JP",
+              "timezone": "Asia/Tokyo",
+              "type": "approximate"
+            }
+          }
+        ]
+      },
+      "converter": "openai_chat_completions_to_openai_responses",
+      "quality": "good",
+      "steps": [
+        {
+          "Converter": "openai_chat_completions_to_openai_responses",
+          "From": "openai",
+          "To": "openai_responses"
+        }
+      ]
+    }
+  },
+  {
+    "name": "chat-web-search-to-claude",
+    "input": {
+      "kind": "request",
+      "from": "chat",
+      "to": "claude",
+      "request": {
+        "model": "source",
+        "max_tokens": 64,
+        "web_search_options": {
+          "search_context_size": "high",
+          "user_location": {
+            "type": "approximate",
+            "approximate": {
+              "city": "Tokyo",
+              "country": "JP",
+              "timezone": "Asia/Tokyo"
+            }
+          }
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "search"
+          }
+        ]
+      },
+      "options": {
+        "model": "claude-sonnet-4-20250514",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "source",
+        "messages": [
+          {
+            "role": "user",
+            "content": "search"
+          }
+        ],
+        "max_tokens": 64,
+        "tools": [
+          {
+            "name": "web_search",
+            "type": "web_search_20250305",
+            "user_location": {
+              "city": "Tokyo",
+              "country": "JP",
+              "timezone": "Asia/Tokyo",
+              "type": "approximate"
+            }
+          }
+        ]
+      },
+      "diagnostics": [
+        {
+          "code": "unsupported_search_context_size",
+          "path": "tools[0].search_context_size",
+          "message": "Claude has no equivalent for OpenAI search_context_size; max_uses is deliberately not inferred",
+          "severity": "warning",
+          "from": "openai",
+          "to": "claude"
+        }
+      ],
+      "converter": "openai_chat_completions_to_anthropic_messages",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "openai_chat_completions_to_anthropic_messages",
+          "From": "openai",
+          "To": "claude"
+        }
+      ]
+    }
+  },
+  {
+    "name": "chat-web-search-to-gemini",
+    "input": {
+      "kind": "request",
+      "from": "chat",
+      "to": "gemini",
+      "request": {
+        "model": "source",
+        "max_tokens": 64,
+        "web_search_options": {
+          "search_context_size": "high",
+          "user_location": {
+            "type": "approximate",
+            "approximate": {
+              "city": "Tokyo",
+              "country": "JP",
+              "timezone": "Asia/Tokyo"
+            }
+          }
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "search"
+          }
+        ]
+      },
+      "options": {
+        "model": "gemini-2.5-flash",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "search"
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 64
+        },
+        "tools": [
+          {
+            "googleSearch": {}
+          }
+        ]
+      },
+      "diagnostics": [
+        {
+          "code": "unsupported_search_tuning",
+          "path": "tools[0]",
+          "message": "Gemini Google Search cannot preserve source web-search location or result tuning",
+          "severity": "warning",
+          "from": "openai",
+          "to": "gemini"
+        }
+      ],
+      "converter": "openai_chat_completions_to_gemini_generate_content",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "openai_chat_completions_to_gemini_generate_content",
+          "From": "openai",
+          "To": "gemini"
+        }
+      ]
+    }
+  },
+  {
+    "name": "responses-web-search-to-chat",
+    "input": {
+      "kind": "request",
+      "from": "responses",
+      "to": "chat",
+      "request": {
+        "model": "source",
+        "max_output_tokens": 64,
+        "tools": [
+          {
+            "type": "web_search",
+            "search_context_size": "low",
+            "user_location": {
+              "type": "approximate",
+              "city": "Paris",
+              "country": "FR"
+            },
+            "filters": {
+              "allowed_domains": [
+                "example.com"
+              ]
+            },
+            "external_web_access": false
+          }
+        ],
+        "tool_choice": {
+          "type": "web_search"
+        },
+        "input": "search"
+      },
+      "options": {
+        "model": "gpt-test",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "source",
+        "messages": [
+          {
+            "role": "user",
+            "content": "search"
+          }
+        ],
+        "max_completion_tokens": 64,
+        "web_search_options": {
+          "search_context_size": "low",
+          "user_location": {
+            "approximate": {
+              "city": "Paris",
+              "country": "FR"
+            },
+            "type": "approximate"
+          }
+        }
+      },
+      "diagnostics": [
+        {
+          "code": "unsupported_domain_filter",
+          "path": "tools[0].domains",
+          "message": "Chat Completions web_search_options cannot preserve domain access constraints",
+          "severity": "error",
+          "from": "openai_responses",
+          "to": "openai"
+        },
+        {
+          "code": "unsupported_search_controls",
+          "path": "tools[0]",
+          "message": "Chat Completions cannot preserve caller or external-access constraints",
+          "severity": "error",
+          "from": "openai_responses",
+          "to": "openai"
+        },
+        {
+          "code": "tool_choice_without_tools",
+          "path": "tool_choice",
+          "message": "the target request has no function tools, so tool_choice and parallel_tool_calls were omitted",
+          "severity": "warning",
+          "from": "openai_responses",
+          "to": "openai"
+        }
+      ],
+      "converter": "openai_responses_to_openai_chat_completions",
+      "quality": "good",
+      "steps": [
+        {
+          "Converter": "openai_responses_to_openai_chat_completions",
+          "From": "openai_responses",
+          "To": "openai"
+        }
+      ]
+    }
+  },
+  {
+    "name": "responses-web-search-to-claude",
+    "input": {
+      "kind": "request",
+      "from": "responses",
+      "to": "claude",
+      "request": {
+        "model": "source",
+        "max_output_tokens": 64,
+        "tools": [
+          {
+            "type": "web_search",
+            "search_context_size": "low",
+            "user_location": {
+              "type": "approximate",
+              "city": "Paris",
+              "country": "FR"
+            },
+            "filters": {
+              "allowed_domains": [
+                "example.com"
+              ]
+            },
+            "external_web_access": false
+          }
+        ],
+        "tool_choice": {
+          "type": "web_search"
+        },
+        "input": "search"
+      },
+      "options": {
+        "model": "claude-sonnet-4-20250514",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "source",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "search"
+              }
+            ]
+          }
+        ],
+        "max_tokens": 64,
+        "tools": [
+          {
+            "allowed_domains": [
+              "example.com"
+            ],
+            "name": "web_search",
+            "type": "web_search_20250305",
+            "user_location": {
+              "city": "Paris",
+              "country": "FR",
+              "type": "approximate"
+            }
+          }
+        ],
+        "tool_choice": {
+          "name": "web_search",
+          "type": "tool"
+        }
+      },
+      "diagnostics": [
+        {
+          "code": "unsupported_search_context_size",
+          "path": "tools[0].search_context_size",
+          "message": "Claude has no equivalent for OpenAI search_context_size; max_uses is deliberately not inferred",
+          "severity": "warning",
+          "from": "openai_responses",
+          "to": "claude"
+        },
+        {
+          "code": "unsupported_search_controls",
+          "path": "tools[0].external_web_access",
+          "message": "Claude cannot preserve OpenAI external-web access constraints",
+          "severity": "error",
+          "from": "openai_responses",
+          "to": "claude"
+        }
+      ],
+      "converter": "openai_responses_to_claude_messages",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "openai_responses_to_claude_messages",
+          "From": "openai_responses",
+          "To": "claude"
+        }
+      ]
+    }
+  },
+  {
+    "name": "responses-web-search-to-gemini",
+    "input": {
+      "kind": "request",
+      "from": "responses",
+      "to": "gemini",
+      "request": {
+        "model": "source",
+        "max_output_tokens": 64,
+        "tools": [
+          {
+            "type": "web_search",
+            "search_context_size": "low",
+            "user_location": {
+              "type": "approximate",
+              "city": "Paris",
+              "country": "FR"
+            },
+            "filters": {
+              "allowed_domains": [
+                "example.com"
+              ]
+            },
+            "external_web_access": false
+          }
+        ],
+        "tool_choice": {
+          "type": "web_search"
+        },
+        "input": "search"
+      },
+      "options": {
+        "model": "gemini-2.5-flash",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "search"
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 64
+        },
+        "tools": [
+          {
+            "googleSearch": {}
+          }
+        ]
+      },
+      "diagnostics": [
+        {
+          "code": "unsupported_search_constraints",
+          "path": "tools[0]",
+          "message": "Gemini Google Search cannot preserve source web-search access or execution constraints",
+          "severity": "error",
+          "from": "openai_responses",
+          "to": "gemini"
+        },
+        {
+          "code": "unsupported_search_tuning",
+          "path": "tools[0]",
+          "message": "Gemini Google Search cannot preserve source web-search location or result tuning",
+          "severity": "warning",
+          "from": "openai_responses",
+          "to": "gemini"
+        },
+        {
+          "code": "tool_choice_without_tools",
+          "path": "tool_choice",
+          "message": "the target request has no function tools, so tool_choice and parallel_tool_calls were omitted",
+          "severity": "warning",
+          "from": "openai_responses",
+          "to": "gemini"
+        }
+      ],
+      "converter": "openai_responses_to_gemini_generate_content",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "openai_responses_to_gemini_generate_content",
+          "From": "openai_responses",
+          "To": "gemini"
+        }
+      ]
+    }
+  },
+  {
+    "name": "claude-web-search-to-chat",
+    "input": {
+      "kind": "request",
+      "from": "claude",
+      "to": "chat",
+      "request": {
+        "model": "source",
+        "max_tokens": 64,
+        "tools": [
+          {
+            "type": "web_search_20250305",
+            "name": "web_search",
+            "max_uses": 3,
+            "allowed_domains": [
+              "example.com"
+            ],
+            "user_location": {
+              "type": "approximate",
+              "city": "Paris"
+            }
+          }
+        ],
+        "tool_choice": {
+          "type": "tool",
+          "name": "web_search"
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "search"
+          }
+        ]
+      },
+      "options": {
+        "model": "gpt-test",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "source",
+        "messages": [
+          {
+            "role": "user",
+            "content": "search"
+          }
+        ],
+        "max_tokens": 64,
+        "web_search_options": {
+          "user_location": {
+            "approximate": {
+              "city": "Paris"
+            },
+            "type": "approximate"
+          }
+        }
+      },
+      "diagnostics": [
+        {
+          "code": "unsupported_domain_filter",
+          "path": "tools[0].domains",
+          "message": "Chat Completions web_search_options cannot preserve domain access constraints",
+          "severity": "error",
+          "from": "claude",
+          "to": "openai"
+        },
+        {
+          "code": "unsupported_search_limit",
+          "path": "tools[0].max_uses",
+          "message": "Chat Completions cannot preserve Claude max_uses",
+          "severity": "error",
+          "from": "claude",
+          "to": "openai"
+        },
+        {
+          "code": "tool_choice_without_tools",
+          "path": "tool_choice",
+          "message": "the target request has no function tools, so tool_choice and parallel_tool_calls were omitted",
+          "severity": "warning",
+          "from": "claude",
+          "to": "openai"
+        }
+      ],
+      "converter": "anthropic_messages_to_openai_chat_completions",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "anthropic_messages_to_openai_chat_completions",
+          "From": "claude",
+          "To": "openai"
+        }
+      ]
+    }
+  },
+  {
+    "name": "claude-web-search-to-responses",
+    "input": {
+      "kind": "request",
+      "from": "claude",
+      "to": "responses",
+      "request": {
+        "model": "source",
+        "max_tokens": 64,
+        "tools": [
+          {
+            "type": "web_search_20250305",
+            "name": "web_search",
+            "max_uses": 3,
+            "allowed_domains": [
+              "example.com"
+            ],
+            "user_location": {
+              "type": "approximate",
+              "city": "Paris"
+            }
+          }
+        ],
+        "tool_choice": {
+          "type": "tool",
+          "name": "web_search"
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "search"
+          }
+        ]
+      },
+      "options": {
+        "model": "gpt-test",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "source",
+        "input": [
+          {
+            "content": "search",
+            "role": "user"
+          }
+        ],
+        "max_output_tokens": 64,
+        "tool_choice": {
+          "type": "web_search"
+        },
+        "tools": [
+          {
+            "filters": {
+              "allowed_domains": [
+                "example.com"
+              ]
+            },
+            "type": "web_search",
+            "user_location": {
+              "city": "Paris",
+              "type": "approximate"
+            }
+          }
+        ]
+      },
+      "diagnostics": [
+        {
+          "code": "unsupported_search_limit",
+          "path": "tools[0].max_uses",
+          "message": "OpenAI Responses cannot preserve Claude max_uses",
+          "severity": "error",
+          "from": "claude",
+          "to": "openai_responses"
+        }
+      ],
+      "converter": "claude_messages_to_openai_responses",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "claude_messages_to_openai_responses",
+          "From": "claude",
+          "To": "openai_responses"
+        }
+      ]
+    }
+  },
+  {
+    "name": "claude-web-search-to-gemini",
+    "input": {
+      "kind": "request",
+      "from": "claude",
+      "to": "gemini",
+      "request": {
+        "model": "source",
+        "max_tokens": 64,
+        "tools": [
+          {
+            "type": "web_search_20250305",
+            "name": "web_search",
+            "max_uses": 3,
+            "allowed_domains": [
+              "example.com"
+            ],
+            "user_location": {
+              "type": "approximate",
+              "city": "Paris"
+            }
+          }
+        ],
+        "tool_choice": {
+          "type": "tool",
+          "name": "web_search"
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "search"
+          }
+        ]
+      },
+      "options": {
+        "model": "gemini-2.5-flash",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "search"
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 64
+        },
+        "tools": [
+          {
+            "googleSearch": {}
+          }
+        ]
+      },
+      "diagnostics": [
+        {
+          "code": "unsupported_search_constraints",
+          "path": "tools[0]",
+          "message": "Gemini Google Search cannot preserve source web-search access or execution constraints",
+          "severity": "error",
+          "from": "claude",
+          "to": "gemini"
+        },
+        {
+          "code": "unsupported_search_tuning",
+          "path": "tools[0]",
+          "message": "Gemini Google Search cannot preserve source web-search location or result tuning",
+          "severity": "warning",
+          "from": "claude",
+          "to": "gemini"
+        },
+        {
+          "code": "tool_choice_without_tools",
+          "path": "tool_choice",
+          "message": "the target request has no function tools, so tool_choice and parallel_tool_calls were omitted",
+          "severity": "warning",
+          "from": "claude",
+          "to": "gemini"
+        }
+      ],
+      "converter": "claude_messages_to_gemini_generate_content",
+      "quality": "discouraged",
+      "steps": [
+        {
+          "Converter": "anthropic_messages_to_openai_chat_completions",
+          "From": "claude",
+          "To": "openai"
+        },
+        {
+          "Converter": "openai_chat_completions_to_gemini_generate_content",
+          "From": "openai",
+          "To": "gemini"
+        }
+      ]
+    }
+  },
+  {
+    "name": "gemini-web-search-to-chat",
+    "input": {
+      "kind": "request",
+      "from": "gemini",
+      "to": "chat",
+      "request": {
+        "generationConfig": {
+          "maxOutputTokens": 64
+        },
+        "tools": [
+          {
+            "googleSearch": {}
+          }
+        ],
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "search"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "model": "gpt-test",
+        "origin_model": "gemini-2.5-flash",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "gpt-test",
+        "messages": [
+          {
+            "role": "user",
+            "content": "search"
+          }
+        ],
+        "stream": false,
+        "max_tokens": 64,
+        "reasoning_effort": "high",
+        "web_search_options": {}
+      },
+      "converter": "gemini_generate_content_to_openai_chat_completions",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "gemini_generate_content_to_openai_chat_completions",
+          "From": "gemini",
+          "To": "openai"
+        }
+      ]
+    }
+  },
+  {
+    "name": "gemini-web-search-to-responses",
+    "input": {
+      "kind": "request",
+      "from": "gemini",
+      "to": "responses",
+      "request": {
+        "generationConfig": {
+          "maxOutputTokens": 64
+        },
+        "tools": [
+          {
+            "googleSearch": {}
+          }
+        ],
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "search"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "model": "gpt-test",
+        "origin_model": "gemini-2.5-flash",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "gpt-test",
+        "input": [
+          {
+            "content": "search",
+            "role": "user"
+          }
+        ],
+        "max_output_tokens": 64,
+        "reasoning": {
+          "effort": "high",
+          "summary": "detailed"
+        },
+        "stream": false,
+        "tools": [
+          {
+            "type": "web_search"
+          }
+        ]
+      },
+      "converter": "gemini_generate_content_to_openai_responses",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "gemini_generate_content_to_openai_chat_completions",
+          "From": "gemini",
+          "To": "openai"
+        },
+        {
+          "Converter": "openai_chat_completions_to_openai_responses",
+          "From": "openai",
+          "To": "openai_responses"
+        }
+      ]
+    }
+  },
+  {
+    "name": "gemini-web-search-to-claude",
+    "input": {
+      "kind": "request",
+      "from": "gemini",
+      "to": "claude",
+      "request": {
+        "generationConfig": {
+          "maxOutputTokens": 64
+        },
+        "tools": [
+          {
+            "googleSearch": {}
+          }
+        ],
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "search"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "model": "claude-sonnet-4-20250514",
+        "origin_model": "gemini-2.5-flash",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "claude-sonnet-4-20250514",
+        "messages": [
+          {
+            "role": "user",
+            "content": "search"
+          }
+        ],
+        "max_tokens": 1280,
+        "tools": [
+          {
+            "name": "web_search",
+            "type": "web_search_20250305"
+          }
+        ],
+        "thinking": {
+          "type": "enabled",
+          "budget_tokens": 1024
+        }
+      },
+      "diagnostics": [
+        {
+          "code": "claude_max_tokens_raised",
+          "path": "thinking",
+          "message": "model \"claude-sonnet-4-20250514\" requires max_tokens greater than 1024 for manual thinking; raised max_tokens 64 to 1280",
+          "severity": "warning",
+          "from": "gemini",
+          "to": "claude"
+        },
+        {
+          "code": "claude_dynamic_budget_converted",
+          "path": "thinking",
+          "message": "model \"claude-sonnet-4-20250514\" does not support a dynamic budget; derived a manual budget from reasoning effort",
+          "severity": "warning",
+          "from": "gemini",
+          "to": "claude"
+        }
+      ],
+      "converter": "gemini_generate_content_to_claude_messages",
+      "quality": "discouraged",
+      "steps": [
+        {
+          "Converter": "gemini_generate_content_to_openai_chat_completions",
+          "From": "gemini",
+          "To": "openai"
+        },
+        {
+          "Converter": "openai_chat_completions_to_anthropic_messages",
+          "From": "openai",
+          "To": "claude"
+        }
+      ]
+    }
+  },
+  {
+    "name": "chat-pseudo-hosted-to-responses",
+    "input": {
+      "kind": "request",
+      "from": "chat",
+      "to": "responses",
+      "request": {
+        "model": "source",
+        "max_tokens": 64,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "googleSearch"
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "codeExecution"
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "urlContext"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "search"
+          }
+        ]
+      },
+      "options": {
+        "model": "gpt-test",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "source",
+        "input": [
+          {
+            "content": "search",
+            "role": "user"
+          }
+        ],
+        "max_output_tokens": 64,
+        "tools": [
+          {
+            "type": "web_search"
+          }
+        ]
+      },
+      "diagnostics": [
+        {
+          "code": "unsupported_hosted_tool",
+          "path": "tools[1]",
+          "message": "OpenAI Responses has no verified mapping for hosted tool \"codeExecution\"",
+          "severity": "error",
+          "from": "openai",
+          "to": "openai_responses"
+        },
+        {
+          "code": "unsupported_hosted_tool",
+          "path": "tools[2]",
+          "message": "OpenAI Responses has no verified mapping for hosted tool \"urlContext\"",
+          "severity": "error",
+          "from": "openai",
+          "to": "openai_responses"
+        }
+      ],
+      "converter": "openai_chat_completions_to_openai_responses",
+      "quality": "good",
+      "steps": [
+        {
+          "Converter": "openai_chat_completions_to_openai_responses",
+          "From": "openai",
+          "To": "openai_responses"
+        }
+      ]
+    }
+  },
+  {
+    "name": "chat-pseudo-hosted-to-claude",
+    "input": {
+      "kind": "request",
+      "from": "chat",
+      "to": "claude",
+      "request": {
+        "model": "source",
+        "max_tokens": 64,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "googleSearch"
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "codeExecution"
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "urlContext"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "search"
+          }
+        ]
+      },
+      "options": {
+        "model": "claude-sonnet-4-20250514",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "source",
+        "messages": [
+          {
+            "role": "user",
+            "content": "search"
+          }
+        ],
+        "max_tokens": 64,
+        "tools": [
+          {
+            "name": "web_search",
+            "type": "web_search_20250305"
+          }
+        ]
+      },
+      "diagnostics": [
+        {
+          "code": "unsupported_hosted_tool",
+          "path": "tools[1]",
+          "message": "Claude Messages has no verified mapping for hosted tool \"codeExecution\"",
+          "severity": "error",
+          "from": "openai",
+          "to": "claude"
+        },
+        {
+          "code": "unsupported_hosted_tool",
+          "path": "tools[2]",
+          "message": "Claude Messages has no verified mapping for hosted tool \"urlContext\"",
+          "severity": "error",
+          "from": "openai",
+          "to": "claude"
+        }
+      ],
+      "converter": "openai_chat_completions_to_anthropic_messages",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "openai_chat_completions_to_anthropic_messages",
+          "From": "openai",
+          "To": "claude"
+        }
+      ]
+    }
+  },
+  {
+    "name": "chat-pseudo-hosted-to-gemini",
+    "input": {
+      "kind": "request",
+      "from": "chat",
+      "to": "gemini",
+      "request": {
+        "model": "source",
+        "max_tokens": 64,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "googleSearch"
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "codeExecution"
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "urlContext"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "search"
+          }
+        ]
+      },
+      "options": {
+        "model": "gemini-2.5-flash",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "search"
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 64
+        },
+        "tools": [
+          {
+            "googleSearch": {}
+          },
+          {
+            "codeExecution": {}
+          },
+          {
+            "urlContext": {}
+          }
+        ]
+      },
+      "converter": "openai_chat_completions_to_gemini_generate_content",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "openai_chat_completions_to_gemini_generate_content",
+          "From": "openai",
+          "To": "gemini"
+        }
+      ]
+    }
+  },
+  {
+    "name": "chat-legacy-functions-to-responses",
+    "input": {
+      "kind": "request",
+      "from": "chat",
+      "to": "responses",
+      "request": {
+        "model": "source",
+        "max_tokens": 64,
+        "functions": [
+          {
+            "name": "weather",
+            "description": "Current weather",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        ],
+        "function_call": {
+          "name": "weather"
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "legacy"
+          }
+        ]
+      },
+      "options": {
+        "model": "gpt-test",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "source",
+        "input": [
+          {
+            "content": "legacy",
+            "role": "user"
+          }
+        ],
+        "max_output_tokens": 64,
+        "tool_choice": {
+          "name": "weather",
+          "type": "function"
+        },
+        "tools": [
+          {
+            "description": "Current weather",
+            "name": "weather",
+            "parameters": {
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ],
+              "type": "object"
+            },
+            "type": "function"
+          }
+        ]
+      },
+      "converter": "openai_chat_completions_to_openai_responses",
+      "quality": "good",
+      "steps": [
+        {
+          "Converter": "openai_chat_completions_to_openai_responses",
+          "From": "openai",
+          "To": "openai_responses"
+        }
+      ]
+    }
+  },
+  {
+    "name": "chat-legacy-functions-to-claude",
+    "input": {
+      "kind": "request",
+      "from": "chat",
+      "to": "claude",
+      "request": {
+        "model": "source",
+        "max_tokens": 64,
+        "functions": [
+          {
+            "name": "weather",
+            "description": "Current weather",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        ],
+        "function_call": {
+          "name": "weather"
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "legacy"
+          }
+        ]
+      },
+      "options": {
+        "model": "claude-sonnet-4-20250514",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "source",
+        "messages": [
+          {
+            "role": "user",
+            "content": "legacy"
+          }
+        ],
+        "max_tokens": 64,
+        "tools": [
+          {
+            "name": "weather",
+            "description": "Current weather",
+            "input_schema": {
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ],
+              "type": "object"
+            }
+          }
+        ],
+        "tool_choice": {
+          "name": "weather",
+          "type": "tool"
+        }
+      },
+      "converter": "openai_chat_completions_to_anthropic_messages",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "openai_chat_completions_to_anthropic_messages",
+          "From": "openai",
+          "To": "claude"
+        }
+      ]
+    }
+  },
+  {
+    "name": "chat-legacy-functions-to-gemini",
+    "input": {
+      "kind": "request",
+      "from": "chat",
+      "to": "gemini",
+      "request": {
+        "model": "source",
+        "max_tokens": 64,
+        "functions": [
+          {
+            "name": "weather",
+            "description": "Current weather",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        ],
+        "function_call": {
+          "name": "weather"
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "legacy"
+          }
+        ]
+      },
+      "options": {
+        "model": "gemini-2.5-flash",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "legacy"
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 64
+        },
+        "tools": [
+          {
+            "functionDeclarations": [
+              {
+                "description": "Current weather",
+                "name": "weather",
+                "parameters": {
+                  "properties": {
+                    "city": {
+                      "type": "STRING"
+                    }
+                  },
+                  "required": [
+                    "city"
+                  ],
+                  "type": "OBJECT"
+                }
+              }
+            ]
+          }
+        ],
+        "toolConfig": {
+          "functionCallingConfig": {
+            "mode": "ANY",
+            "allowedFunctionNames": [
+              "weather"
+            ]
+          }
+        }
+      },
+      "converter": "openai_chat_completions_to_gemini_generate_content",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "openai_chat_completions_to_gemini_generate_content",
+          "From": "openai",
+          "To": "gemini"
+        }
+      ]
+    }
+  },
+  {
+    "name": "responses-namespaced-functions-to-chat",
+    "input": {
+      "kind": "request",
+      "from": "responses",
+      "to": "chat",
+      "request": {
+        "model": "source",
+        "max_output_tokens": 64,
+        "tools": [
+          {
+            "type": "namespace",
+            "name": "files",
+            "description": "File tools",
+            "tools": [
+              {
+                "type": "function",
+                "name": "read",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "path"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "tool_choice": {
+          "type": "function",
+          "name": "read",
+          "namespace": "files"
+        },
+        "input": [
+          {
+            "role": "user",
+            "content": "read"
+          },
+          {
+            "type": "function_call",
+            "call_id": "read-a",
+            "name": "read",
+            "namespace": "files",
+            "arguments": "{\"path\":\"a\"}"
+          },
+          {
+            "type": "function_call_output",
+            "call_id": "read-a",
+            "output": "data"
+          }
+        ]
+      },
+      "options": {
+        "model": "gpt-test",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "source",
+        "messages": [
+          {
+            "role": "user",
+            "content": "read"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "read-a",
+                "type": "function",
+                "function": {
+                  "name": "files__read",
+                  "arguments": "{\"path\":\"a\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "content": "data",
+            "tool_call_id": "read-a"
+          }
+        ],
+        "max_completion_tokens": 64,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "description": "File tools",
+              "name": "files__read",
+              "parameters": {
+                "properties": {
+                  "path": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "path"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        ],
+        "tool_choice": {
+          "function": {
+            "name": "files__read"
+          },
+          "type": "function"
+        }
+      },
+      "diagnostics": [
+        {
+          "code": "tool_namespace_flattened",
+          "path": "tools",
+          "message": "tools in namespace \"files\" are sent as functions named \"files__<name>\"",
+          "severity": "warning",
+          "from": "openai_responses",
+          "to": "openai"
+        }
+      ],
+      "converter": "openai_responses_to_openai_chat_completions",
+      "quality": "good",
+      "steps": [
+        {
+          "Converter": "openai_responses_to_openai_chat_completions",
+          "From": "openai_responses",
+          "To": "openai"
+        }
+      ]
+    }
+  },
+  {
+    "name": "responses-namespaced-functions-to-claude",
+    "input": {
+      "kind": "request",
+      "from": "responses",
+      "to": "claude",
+      "request": {
+        "model": "source",
+        "max_output_tokens": 64,
+        "tools": [
+          {
+            "type": "namespace",
+            "name": "files",
+            "description": "File tools",
+            "tools": [
+              {
+                "type": "function",
+                "name": "read",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "path"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "tool_choice": {
+          "type": "function",
+          "name": "read",
+          "namespace": "files"
+        },
+        "input": [
+          {
+            "role": "user",
+            "content": "read"
+          },
+          {
+            "type": "function_call",
+            "call_id": "read-a",
+            "name": "read",
+            "namespace": "files",
+            "arguments": "{\"path\":\"a\"}"
+          },
+          {
+            "type": "function_call_output",
+            "call_id": "read-a",
+            "output": "data"
+          }
+        ]
+      },
+      "options": {
+        "model": "claude-sonnet-4-20250514",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "model": "source",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "read"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "tool_use",
+                "id": "read-a",
+                "name": "files__read",
+                "input": {
+                  "path": "a"
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "tool_result",
+                "content": "data",
+                "tool_use_id": "read-a"
+              }
+            ]
+          }
+        ],
+        "max_tokens": 64,
+        "tools": [
+          {
+            "name": "files__read",
+            "description": "File tools",
+            "input_schema": {
+              "properties": {
+                "path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path"
+              ],
+              "type": "object"
+            }
+          }
+        ],
+        "tool_choice": {
+          "name": "files__read",
+          "type": "tool"
+        }
+      },
+      "diagnostics": [
+        {
+          "code": "tool_namespace_flattened",
+          "path": "tools",
+          "message": "tools in namespace \"files\" are sent as functions named \"files__<name>\"",
+          "severity": "warning",
+          "from": "openai_responses",
+          "to": "claude"
+        }
+      ],
+      "converter": "openai_responses_to_claude_messages",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "openai_responses_to_claude_messages",
+          "From": "openai_responses",
+          "To": "claude"
+        }
+      ]
+    }
+  },
+  {
+    "name": "responses-namespaced-functions-to-gemini",
+    "input": {
+      "kind": "request",
+      "from": "responses",
+      "to": "gemini",
+      "request": {
+        "model": "source",
+        "max_output_tokens": 64,
+        "tools": [
+          {
+            "type": "namespace",
+            "name": "files",
+            "description": "File tools",
+            "tools": [
+              {
+                "type": "function",
+                "name": "read",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "path"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "tool_choice": {
+          "type": "function",
+          "name": "read",
+          "namespace": "files"
+        },
+        "input": [
+          {
+            "role": "user",
+            "content": "read"
+          },
+          {
+            "type": "function_call",
+            "call_id": "read-a",
+            "name": "read",
+            "namespace": "files",
+            "arguments": "{\"path\":\"a\"}"
+          },
+          {
+            "type": "function_call_output",
+            "call_id": "read-a",
+            "output": "data"
+          }
+        ]
+      },
+      "options": {
+        "model": "gemini-2.5-flash",
+        "origin_model": "source",
+        "claude_default_max_tokens": 4096,
+        "gemini_supports_json_schema": true,
+        "is_stream": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "read"
+              }
+            ]
+          },
+          {
+            "role": "model",
+            "parts": [
+              {
+                "functionCall": {
+                  "id": "read-a",
+                  "name": "files__read",
+                  "args": {
+                    "path": "a"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "parts": [
+              {
+                "functionResponse": {
+                  "name": "files__read",
+                  "response": {
+                    "content": "data"
+                  },
+                  "id": "read-a"
+                }
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 64
+        },
+        "tools": [
+          {
+            "functionDeclarations": [
+              {
+                "description": "File tools",
+                "name": "files__read",
+                "parameters": {
+                  "properties": {
+                    "path": {
+                      "type": "STRING"
+                    }
+                  },
+                  "required": [
+                    "path"
+                  ],
+                  "type": "OBJECT"
+                }
+              }
+            ]
+          }
+        ],
+        "toolConfig": {
+          "functionCallingConfig": {
+            "mode": "ANY",
+            "allowedFunctionNames": [
+              "files__read"
+            ]
+          }
+        }
+      },
+      "diagnostics": [
+        {
+          "code": "tool_namespace_flattened",
+          "path": "tools",
+          "message": "tools in namespace \"files\" are sent as functions named \"files__<name>\"",
+          "severity": "warning",
+          "from": "openai_responses",
+          "to": "gemini"
+        }
+      ],
+      "converter": "openai_responses_to_gemini_generate_content",
+      "quality": "fair",
+      "steps": [
+        {
+          "Converter": "openai_responses_to_gemini_generate_content",
+          "From": "openai_responses",
+          "To": "gemini"
+        }
+      ]
+    }
+  }
+]

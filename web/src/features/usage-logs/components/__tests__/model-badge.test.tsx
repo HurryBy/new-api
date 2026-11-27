@@ -430,3 +430,63 @@ it.each([
     ).not.toBeInTheDocument()
   }
 )
+
+// A Cline subscription model always answers with its `vmc/...` virtual model
+// ID, so only the pin can decide whether the warning is justified.
+it('does not warn about a gateway virtual model ID when the pin was honoured', async () => {
+  const user = userEvent.setup()
+  const virtual = 'vmc/deepseek-v4p1-flash-1017-contributor-fallbacks'
+  render(
+    <ModelBadge
+      modelName='cline-pass/deepseek-v4.1-flash-1017'
+      responseModel={{
+        requested_model: 'cline-pass/deepseek-v4.1-flash-1017',
+        upstream_model: 'cline-pass/deepseek-v4.1-flash-1017',
+        returned_model: virtual,
+      }}
+      clineUpstream={{
+        requested: ['deepseek'],
+        final_provider: 'deepseek',
+        pinned: true,
+      }}
+    />
+  )
+  expect(screen.queryByText(/^Response model:/)).not.toBeInTheDocument()
+  await user.click(
+    screen.getByRole('button', {
+      name: 'Model: cline-pass/deepseek-v4.1-flash-1017',
+    })
+  )
+  expect(await screen.findByText('Serving Upstream')).toBeVisible()
+  expect(screen.getByText('deepseek')).toBeVisible()
+  expect(screen.getByText(/gateway virtual model ID/)).toBeVisible()
+  expect(
+    screen.queryByText(/this warning alone does not prove model substitution/)
+  ).not.toBeInTheDocument()
+})
+
+it('warns when the upstream that served the request is not the pinned one', async () => {
+  const user = userEvent.setup()
+  render(
+    <ModelBadge
+      modelName='cline-pass/deepseek-v4.1-flash-1017'
+      responseModel={{
+        requested_model: 'cline-pass/deepseek-v4.1-flash-1017',
+        upstream_model: 'cline-pass/deepseek-v4.1-flash-1017',
+        returned_model: 'vmc/deepseek-v4p1-flash-1017-contributor-fallbacks',
+      }}
+      clineUpstream={{
+        requested: ['deepseek'],
+        final_provider: 'alibaba',
+        pinned: false,
+      }}
+    />
+  )
+  expect(screen.getByText(/^Response model:/)).toBeVisible()
+  await user.click(screen.getByRole('button', { name: /^Model: / }))
+  expect(
+    await screen.findByText(
+      /this warning alone does not prove model substitution/
+    )
+  ).toBeVisible()
+})

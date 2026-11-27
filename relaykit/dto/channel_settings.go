@@ -96,6 +96,12 @@ type ClineProbeUpstreamSnapshot struct {
 type ClineUpstreamPin struct {
 	// Upstreams 是按优先级排列的上游供应商 slug 列表（如 alibaba、baseten）。
 	Upstreams []string `json:"upstreams,omitempty"`
+	// Capabilities 是随钉选下发的网关能力过滤（providerOptions.gateway.has）。
+	// 订阅模型（cline-pass/*）由网关的虚拟模型配置自行规划上游，只发 only 会被
+	// 静默忽略；带上能力过滤后请求才进入按 only 筛选的路由。取值必须是网关
+	// 认识的能力名（implicit-caching、tool-use、vision、reasoning、
+	// structured-output），见 ClinePinCapabilities。
+	Capabilities []string `json:"capabilities,omitempty"`
 	// Exclude 从上述列表中排除的供应商；也可在未配置 Upstreams 时用于收窄。
 	Exclude []string `json:"exclude,omitempty"`
 	// PinMode 为 strict 时只钉第一个（provider.only=[first]）；
@@ -103,6 +109,10 @@ type ClineUpstreamPin struct {
 	PinMode string `json:"pin_mode,omitempty"`
 	// Sort 为 cost / ttft / tps，或空 / none 表示不排序。
 	Sort string `json:"sort,omitempty"`
+	// InferenceRegion 控制是否随钉选下发区域规则
+	// （providerOptions.gateway.inferenceRegion）。空值表示默认下发，
+	// 只有显式填 off 才关闭（钉私有落点时自动关闭）。
+	InferenceRegion string `json:"inference_region,omitempty"`
 }
 
 // BindsTaskPlugin reports whether the channel is bound to the task plugin,

@@ -35,6 +35,11 @@ type RedactSetting struct {
 	// UseChannelUpstreamNames automatically adds the selected channel's upstream
 	// model name, so leaking it does not require listing it by hand.
 	UseChannelUpstreamNames bool `json:"use_channel_upstream_names"`
+	// UnifyClientModelName rewrites every model name a response declares to the
+	// model the client asked for. It is independent of Enabled: it does not use
+	// the keyword list, and an operator may want the substitution without any
+	// keyword redaction.
+	UnifyClientModelName bool `json:"unify_client_model_name"`
 }
 
 var redactSetting = RedactSetting{
@@ -44,11 +49,17 @@ var redactSetting = RedactSetting{
 	MaskErrorMessages:       true,
 	MaskModelNames:          true,
 	UseChannelUpstreamNames: true,
+	UnifyClientModelName:    true,
 }
 
 // compiled holds the active matcher so the relay path never rebuilds regexes per
 // request. A nil matcher means redaction is off.
 var compiled atomic.Pointer[matcher]
+
+// unifyClientModel mirrors RedactSetting.UnifyClientModelName for the response
+// egress. That path runs per streamed chunk and must not read the setting struct
+// while the console writes it.
+var unifyClientModel atomic.Bool
 
 // matcher is an immutable keyword/regex set built from RedactSetting.Patterns.
 type matcher struct {
@@ -149,6 +160,7 @@ func buildMatcher(setting RedactSetting) *matcher {
 
 func rebuildMatcher() {
 	compiled.Store(buildMatcher(redactSetting))
+	unifyClientModel.Store(redactSetting.UnifyClientModelName)
 	installRelaykitMasker()
 }
 
@@ -204,6 +216,14 @@ func MaskModel(name string) string {
 		return name
 	}
 	return activeMatcher().Mask(name)
+}
+
+// UnifyClientModelNames reports whether responses must declare only the model
+// the client requested. It is independent of Enabled: it uses no keyword list,
+// so an operator can replace provider-specific model names without configuring
+// any pattern.
+func UnifyClientModelNames() bool {
+	return unifyClientModel.Load()
 }
 
 // MaskErrorWithExtra redacts a user-facing error message against the configured

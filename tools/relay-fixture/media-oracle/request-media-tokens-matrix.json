@@ -1,0 +1,1730 @@
+[
+  {
+    "name": "chat-gpt-5.5-measure-stream",
+    "input": {
+      "kind": "count_request",
+      "protocol": "chat",
+      "model": "gpt-5.5",
+      "request": {
+        "model": "source",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Count images and media"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=",
+                  "detail": "high"
+                }
+              },
+              {
+                "type": "input_audio",
+                "input_audio": {
+                  "data": "UklGRgAAAAA=",
+                  "format": "wav"
+                }
+              },
+              {
+                "type": "file",
+                "file": {
+                  "filename": "local.pdf",
+                  "file_data": "data:application/pdf;base64,JVBERi0xLjQ="
+                }
+              }
+            ]
+          }
+        ],
+        "max_tokens": 64
+      },
+      "request_body": "{\"model\":\"source\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Count images and media\"},{\"type\":\"image_url\",\"image_url\":{\"url\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=\",\"detail\":\"high\"}},{\"type\":\"input_audio\",\"input_audio\":{\"data\":\"UklGRgAAAAA=\",\"format\":\"wav\"}},{\"type\":\"file\",\"file\":{\"filename\":\"local.pdf\",\"file_data\":\"data:application/pdf;base64,JVBERi0xLjQ=\"}}]}],\"max_tokens\":64}",
+      "stream": true,
+      "get_media": true,
+      "get_media_nonstream": false
+    },
+    "expected": {
+      "ok": true,
+      "tokens": 4366,
+      "meta": {
+        "combine_text": "user\nCount images and media",
+        "messages_count": 1,
+        "files": [
+          {
+            "FileType": "image",
+            "Source": {
+              "Base64Data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=",
+              "MimeType": ""
+            },
+            "Detail": "high"
+          },
+          {
+            "FileType": "audio",
+            "Source": {
+              "Base64Data": "UklGRgAAAAA=",
+              "MimeType": "audio/wav"
+            },
+            "Detail": ""
+          },
+          {
+            "FileType": "file",
+            "Source": {
+              "Base64Data": "data:application/pdf;base64,JVBERi0xLjQ=",
+              "MimeType": ""
+            },
+            "Detail": ""
+          }
+        ],
+        "max_tokens": 64
+      }
+    }
+  },
+  {
+    "name": "chat-gpt-5.5-skip-size-nonstream",
+    "input": {
+      "kind": "count_request",
+      "protocol": "chat",
+      "model": "gpt-5.5",
+      "request": {
+        "model": "source",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Count images and media"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=",
+                  "detail": "high"
+                }
+              },
+              {
+                "type": "input_audio",
+                "input_audio": {
+                  "data": "UklGRgAAAAA=",
+                  "format": "wav"
+                }
+              },
+              {
+                "type": "file",
+                "file": {
+                  "filename": "local.pdf",
+                  "file_data": "data:application/pdf;base64,JVBERi0xLjQ="
+                }
+              }
+            ]
+          }
+        ],
+        "max_tokens": 64
+      },
+      "request_body": "{\"model\":\"source\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Count images and media\"},{\"type\":\"image_url\",\"image_url\":{\"url\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=\",\"detail\":\"high\"}},{\"type\":\"input_audio\",\"input_audio\":{\"data\":\"UklGRgAAAAA=\",\"format\":\"wav\"}},{\"type\":\"file\",\"file\":{\"filename\":\"local.pdf\",\"file_data\":\"data:application/pdf;base64,JVBERi0xLjQ=\"}}]}],\"max_tokens\":64}",
+      "stream": false,
+      "get_media": false,
+      "get_media_nonstream": false
+    },
+    "expected": {
+      "ok": true,
+      "tokens": 5056,
+      "meta": {
+        "combine_text": "user\nCount images and media",
+        "messages_count": 1,
+        "files": [
+          {
+            "FileType": "image",
+            "Source": {
+              "Base64Data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=",
+              "MimeType": ""
+            },
+            "Detail": "high"
+          },
+          {
+            "FileType": "audio",
+            "Source": {
+              "Base64Data": "UklGRgAAAAA=",
+              "MimeType": "audio/wav"
+            },
+            "Detail": ""
+          },
+          {
+            "FileType": "file",
+            "Source": {
+              "Base64Data": "data:application/pdf;base64,JVBERi0xLjQ=",
+              "MimeType": ""
+            },
+            "Detail": ""
+          }
+        ],
+        "max_tokens": 64
+      }
+    }
+  },
+  {
+    "name": "chat-claude-opus-4-7-measure-stream",
+    "input": {
+      "kind": "count_request",
+      "protocol": "chat",
+      "model": "claude-opus-4-7",
+      "request": {
+        "model": "source",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Count images and media"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=",
+                  "detail": "high"
+                }
+              },
+              {
+                "type": "input_audio",
+                "input_audio": {
+                  "data": "UklGRgAAAAA=",
+                  "format": "wav"
+                }
+              },
+              {
+                "type": "file",
+                "file": {
+                  "filename": "local.pdf",
+                  "file_data": "data:application/pdf;base64,JVBERi0xLjQ="
+                }
+              }
+            ]
+          }
+        ],
+        "max_tokens": 64
+      },
+      "request_body": "{\"model\":\"source\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Count images and media\"},{\"type\":\"image_url\",\"image_url\":{\"url\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=\",\"detail\":\"high\"}},{\"type\":\"input_audio\",\"input_audio\":{\"data\":\"UklGRgAAAAA=\",\"format\":\"wav\"}},{\"type\":\"file\",\"file\":{\"filename\":\"local.pdf\",\"file_data\":\"data:application/pdf;base64,JVBERi0xLjQ=\"}}]}],\"max_tokens\":64}",
+      "stream": true,
+      "get_media": true,
+      "get_media_nonstream": false
+    },
+    "expected": {
+      "ok": true,
+      "tokens": 4372,
+      "meta": {
+        "combine_text": "user\nCount images and media",
+        "messages_count": 1,
+        "files": [
+          {
+            "FileType": "image",
+            "Source": {
+              "Base64Data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=",
+              "MimeType": ""
+            },
+            "Detail": "high"
+          },
+          {
+            "FileType": "audio",
+            "Source": {
+              "Base64Data": "UklGRgAAAAA=",
+              "MimeType": "audio/wav"
+            },
+            "Detail": ""
+          },
+          {
+            "FileType": "file",
+            "Source": {
+              "Base64Data": "data:application/pdf;base64,JVBERi0xLjQ=",
+              "MimeType": ""
+            },
+            "Detail": ""
+          }
+        ],
+        "max_tokens": 64
+      }
+    }
+  },
+  {
+    "name": "chat-claude-opus-4-7-skip-size-nonstream",
+    "input": {
+      "kind": "count_request",
+      "protocol": "chat",
+      "model": "claude-opus-4-7",
+      "request": {
+        "model": "source",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Count images and media"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=",
+                  "detail": "high"
+                }
+              },
+              {
+                "type": "input_audio",
+                "input_audio": {
+                  "data": "UklGRgAAAAA=",
+                  "format": "wav"
+                }
+              },
+              {
+                "type": "file",
+                "file": {
+                  "filename": "local.pdf",
+                  "file_data": "data:application/pdf;base64,JVBERi0xLjQ="
+                }
+              }
+            ]
+          }
+        ],
+        "max_tokens": 64
+      },
+      "request_body": "{\"model\":\"source\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Count images and media\"},{\"type\":\"image_url\",\"image_url\":{\"url\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=\",\"detail\":\"high\"}},{\"type\":\"input_audio\",\"input_audio\":{\"data\":\"UklGRgAAAAA=\",\"format\":\"wav\"}},{\"type\":\"file\",\"file\":{\"filename\":\"local.pdf\",\"file_data\":\"data:application/pdf;base64,JVBERi0xLjQ=\"}}]}],\"max_tokens\":64}",
+      "stream": false,
+      "get_media": false,
+      "get_media_nonstream": false
+    },
+    "expected": {
+      "ok": true,
+      "tokens": 5740,
+      "meta": {
+        "combine_text": "user\nCount images and media",
+        "messages_count": 1,
+        "files": [
+          {
+            "FileType": "image",
+            "Source": {
+              "Base64Data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=",
+              "MimeType": ""
+            },
+            "Detail": "high"
+          },
+          {
+            "FileType": "audio",
+            "Source": {
+              "Base64Data": "UklGRgAAAAA=",
+              "MimeType": "audio/wav"
+            },
+            "Detail": ""
+          },
+          {
+            "FileType": "file",
+            "Source": {
+              "Base64Data": "data:application/pdf;base64,JVBERi0xLjQ=",
+              "MimeType": ""
+            },
+            "Detail": ""
+          }
+        ],
+        "max_tokens": 64
+      }
+    }
+  },
+  {
+    "name": "chat-gemini-3.5-flash-measure-stream",
+    "input": {
+      "kind": "count_request",
+      "protocol": "chat",
+      "model": "gemini-3.5-flash",
+      "request": {
+        "model": "source",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Count images and media"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=",
+                  "detail": "high"
+                }
+              },
+              {
+                "type": "input_audio",
+                "input_audio": {
+                  "data": "UklGRgAAAAA=",
+                  "format": "wav"
+                }
+              },
+              {
+                "type": "file",
+                "file": {
+                  "filename": "local.pdf",
+                  "file_data": "data:application/pdf;base64,JVBERi0xLjQ="
+                }
+              }
+            ]
+          }
+        ],
+        "max_tokens": 64
+      },
+      "request_body": "{\"model\":\"source\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Count images and media\"},{\"type\":\"image_url\",\"image_url\":{\"url\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=\",\"detail\":\"high\"}},{\"type\":\"input_audio\",\"input_audio\":{\"data\":\"UklGRgAAAAA=\",\"format\":\"wav\"}},{\"type\":\"file\",\"file\":{\"filename\":\"local.pdf\",\"file_data\":\"data:application/pdf;base64,JVBERi0xLjQ=\"}}]}],\"max_tokens\":64}",
+      "stream": true,
+      "get_media": true,
+      "get_media_nonstream": false
+    },
+    "expected": {
+      "ok": true,
+      "tokens": 5484,
+      "meta": {
+        "combine_text": "user\nCount images and media",
+        "messages_count": 1,
+        "files": [
+          {
+            "FileType": "image",
+            "Source": {
+              "Base64Data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=",
+              "MimeType": ""
+            },
+            "Detail": "high"
+          },
+          {
+            "FileType": "audio",
+            "Source": {
+              "Base64Data": "UklGRgAAAAA=",
+              "MimeType": "audio/wav"
+            },
+            "Detail": ""
+          },
+          {
+            "FileType": "file",
+            "Source": {
+              "Base64Data": "data:application/pdf;base64,JVBERi0xLjQ=",
+              "MimeType": ""
+            },
+            "Detail": ""
+          }
+        ],
+        "max_tokens": 64
+      }
+    }
+  },
+  {
+    "name": "chat-gemini-3.5-flash-skip-size-nonstream",
+    "input": {
+      "kind": "count_request",
+      "protocol": "chat",
+      "model": "gemini-3.5-flash",
+      "request": {
+        "model": "source",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Count images and media"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=",
+                  "detail": "high"
+                }
+              },
+              {
+                "type": "input_audio",
+                "input_audio": {
+                  "data": "UklGRgAAAAA=",
+                  "format": "wav"
+                }
+              },
+              {
+                "type": "file",
+                "file": {
+                  "filename": "local.pdf",
+                  "file_data": "data:application/pdf;base64,JVBERi0xLjQ="
+                }
+              }
+            ]
+          }
+        ],
+        "max_tokens": 64
+      },
+      "request_body": "{\"model\":\"source\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Count images and media\"},{\"type\":\"image_url\",\"image_url\":{\"url\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=\",\"detail\":\"high\"}},{\"type\":\"input_audio\",\"input_audio\":{\"data\":\"UklGRgAAAAA=\",\"format\":\"wav\"}},{\"type\":\"file\",\"file\":{\"filename\":\"local.pdf\",\"file_data\":\"data:application/pdf;base64,JVBERi0xLjQ=\"}}]}],\"max_tokens\":64}",
+      "stream": false,
+      "get_media": false,
+      "get_media_nonstream": false
+    },
+    "expected": {
+      "ok": true,
+      "tokens": 5484,
+      "meta": {
+        "combine_text": "user\nCount images and media",
+        "messages_count": 1,
+        "files": [
+          {
+            "FileType": "image",
+            "Source": {
+              "Base64Data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=",
+              "MimeType": ""
+            },
+            "Detail": "high"
+          },
+          {
+            "FileType": "audio",
+            "Source": {
+              "Base64Data": "UklGRgAAAAA=",
+              "MimeType": "audio/wav"
+            },
+            "Detail": ""
+          },
+          {
+            "FileType": "file",
+            "Source": {
+              "Base64Data": "data:application/pdf;base64,JVBERi0xLjQ=",
+              "MimeType": ""
+            },
+            "Detail": ""
+          }
+        ],
+        "max_tokens": 64
+      }
+    }
+  },
+  {
+    "name": "responses-gpt-5.5-measure-stream",
+    "input": {
+      "kind": "count_request",
+      "protocol": "responses",
+      "model": "gpt-5.5",
+      "request": {
+        "model": "source",
+        "input": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "input_text",
+                "text": "Count images and media"
+              },
+              {
+                "type": "input_image",
+                "image_url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=",
+                "detail": "high"
+              },
+              {
+                "type": "input_file",
+                "file_url": "data:application/pdf;base64,JVBERi0xLjQ="
+              }
+            ]
+          }
+        ],
+        "max_output_tokens": 64
+      },
+      "request_body": "{\"model\":\"source\",\"input\":[{\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Count images and media\"},{\"type\":\"input_image\",\"image_url\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=\",\"detail\":\"high\"},{\"type\":\"input_file\",\"file_url\":\"data:application/pdf;base64,JVBERi0xLjQ=\"}]}],\"max_output_tokens\":64}",
+      "stream": true,
+      "get_media": true,
+      "get_media_nonstream": false
+    },
+    "expected": {
+      "ok": true,
+      "tokens": 4102,
+      "meta": {
+        "combine_text": "Count images and media",
+        "files": [
+          {
+            "FileType": "image",
+            "Source": {
+              "Base64Data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=",
+              "MimeType": ""
+            },
+            "Detail": ""
+          },
+          {
+            "FileType": "file",
+            "Source": {
+              "Base64Data": "data:application/pdf;base64,JVBERi0xLjQ=",
+              "MimeType": ""
+            },
+            "Detail": ""
+          }
+        ],
+        "max_tokens": 64
+      }
+    }
+  },
+  {
+    "name": "responses-gpt-5.5-skip-size-nonstream",
+    "input": {
+      "kind": "count_request",
+      "protocol": "responses",
+      "model": "gpt-5.5",
+      "request": {
+        "model": "source",
+        "input": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "input_text",
+                "text": "Count images and media"
+              },
+              {
+                "type": "input_image",
+                "image_url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=",
+                "detail": "high"
+              },
+              {
+                "type": "input_file",
+                "file_url": "data:application/pdf;base64,JVBERi0xLjQ="
+              }
+            ]
+          }
+        ],
+        "max_output_tokens": 64
+      },
+      "request_body": "{\"model\":\"source\",\"input\":[{\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Count images and media\"},{\"type\":\"input_image\",\"image_url\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=\",\"detail\":\"high\"},{\"type\":\"input_file\",\"file_url\":\"data:application/pdf;base64,JVBERi0xLjQ=\"}]}],\"max_output_tokens\":64}",
+      "stream": false,
+      "get_media": false,
+      "get_media_nonstream": false
+    },
+    "expected": {
+      "ok": true,
+      "tokens": 5329,
+      "meta": {
+        "combine_text": "Count images and media",
+        "files": [
+          {
+            "FileType": "image",
+            "Source": {
+              "Base64Data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=",
+              "MimeType": ""
+            },
+            "Detail": ""
+          },
+          {
+            "FileType": "file",
+            "Source": {
+              "Base64Data": "data:application/pdf;base64,JVBERi0xLjQ=",
+              "MimeType": ""
+            },
+            "Detail": ""
+          }
+        ],
+        "max_tokens": 64
+      }
+    }
+  },
+  {
+    "name": "responses-claude-opus-4-7-measure-stream",
+    "input": {
+      "kind": "count_request",
+      "protocol": "responses",
+      "model": "claude-opus-4-7",
+      "request": {
+        "model": "source",
+        "input": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "input_text",
+                "text": "Count images and media"
+              },
+              {
+                "type": "input_image",
+                "image_url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=",
+                "detail": "high"
+              },
+              {
+                "type": "input_file",
+                "file_url": "data:application/pdf;base64,JVBERi0xLjQ="
+              }
+            ]
+          }
+        ],
+        "max_output_tokens": 64
+      },
+      "request_body": "{\"model\":\"source\",\"input\":[{\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Count images and media\"},{\"type\":\"input_image\",\"image_url\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=\",\"detail\":\"high\"},{\"type\":\"input_file\",\"file_url\":\"data:application/pdf;base64,JVBERi0xLjQ=\"}]}],\"max_output_tokens\":64}",
+      "stream": true,
+      "get_media": true,
+      "get_media_nonstream": false
+    },
+    "expected": {
+      "ok": true,
+      "tokens": 4107,
+      "meta": {
+        "combine_text": "Count images and media",
+        "files": [
+          {
+            "FileType": "image",
+            "Source": {
+              "Base64Data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=",
+              "MimeType": ""
+            },
+            "Detail": ""
+          },
+          {
+            "FileType": "file",
+            "Source": {
+              "Base64Data": "data:application/pdf;base64,JVBERi0xLjQ=",
+              "MimeType": ""
+            },
+            "Detail": ""
+          }
+        ],
+        "max_tokens": 64
+      }
+    }
+  },
+  {
+    "name": "responses-claude-opus-4-7-skip-size-nonstream",
+    "input": {
+      "kind": "count_request",
+      "protocol": "responses",
+      "model": "claude-opus-4-7",
+      "request": {
+        "model": "source",
+        "input": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "input_text",
+                "text": "Count images and media"
+              },
+              {
+                "type": "input_image",
+                "image_url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=",
+                "detail": "high"
+              },
+              {
+                "type": "input_file",
+                "file_url": "data:application/pdf;base64,JVBERi0xLjQ="
+              }
+            ]
+          }
+        ],
+        "max_output_tokens": 64
+      },
+      "request_body": "{\"model\":\"source\",\"input\":[{\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Count images and media\"},{\"type\":\"input_image\",\"image_url\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=\",\"detail\":\"high\"},{\"type\":\"input_file\",\"file_url\":\"data:application/pdf;base64,JVBERi0xLjQ=\"}]}],\"max_output_tokens\":64}",
+      "stream": false,
+      "get_media": false,
+      "get_media_nonstream": false
+    },
+    "expected": {
+      "ok": true,
+      "tokens": 5475,
+      "meta": {
+        "combine_text": "Count images and media",
+        "files": [
+          {
+            "FileType": "image",
+            "Source": {
+              "Base64Data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=",
+              "MimeType": ""
+            },
+            "Detail": ""
+          },
+          {
+            "FileType": "file",
+            "Source": {
+              "Base64Data": "data:application/pdf;base64,JVBERi0xLjQ=",
+              "MimeType": ""
+            },
+            "Detail": ""
+          }
+        ],
+        "max_tokens": 64
+      }
+    }
+  },
+  {
+    "name": "responses-gemini-3.5-flash-measure-stream",
+    "input": {
+      "kind": "count_request",
+      "protocol": "responses",
+      "model": "gemini-3.5-flash",
+      "request": {
+        "model": "source",
+        "input": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "input_text",
+                "text": "Count images and media"
+              },
+              {
+                "type": "input_image",
+                "image_url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=",
+                "detail": "high"
+              },
+              {
+                "type": "input_file",
+                "file_url": "data:application/pdf;base64,JVBERi0xLjQ="
+              }
+            ]
+          }
+        ],
+        "max_output_tokens": 64
+      },
+      "request_body": "{\"model\":\"source\",\"input\":[{\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Count images and media\"},{\"type\":\"input_image\",\"image_url\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=\",\"detail\":\"high\"},{\"type\":\"input_file\",\"file_url\":\"data:application/pdf;base64,JVBERi0xLjQ=\"}]}],\"max_output_tokens\":64}",
+      "stream": true,
+      "get_media": true,
+      "get_media_nonstream": false
+    },
+    "expected": {
+      "ok": true,
+      "tokens": 5220,
+      "meta": {
+        "combine_text": "Count images and media",
+        "files": [
+          {
+            "FileType": "image",
+            "Source": {
+              "Base64Data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=",
+              "MimeType": ""
+            },
+            "Detail": ""
+          },
+          {
+            "FileType": "file",
+            "Source": {
+              "Base64Data": "data:application/pdf;base64,JVBERi0xLjQ=",
+              "MimeType": ""
+            },
+            "Detail": ""
+          }
+        ],
+        "max_tokens": 64
+      }
+    }
+  },
+  {
+    "name": "responses-gemini-3.5-flash-skip-size-nonstream",
+    "input": {
+      "kind": "count_request",
+      "protocol": "responses",
+      "model": "gemini-3.5-flash",
+      "request": {
+        "model": "source",
+        "input": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "input_text",
+                "text": "Count images and media"
+              },
+              {
+                "type": "input_image",
+                "image_url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=",
+                "detail": "high"
+              },
+              {
+                "type": "input_file",
+                "file_url": "data:application/pdf;base64,JVBERi0xLjQ="
+              }
+            ]
+          }
+        ],
+        "max_output_tokens": 64
+      },
+      "request_body": "{\"model\":\"source\",\"input\":[{\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Count images and media\"},{\"type\":\"input_image\",\"image_url\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=\",\"detail\":\"high\"},{\"type\":\"input_file\",\"file_url\":\"data:application/pdf;base64,JVBERi0xLjQ=\"}]}],\"max_output_tokens\":64}",
+      "stream": false,
+      "get_media": false,
+      "get_media_nonstream": false
+    },
+    "expected": {
+      "ok": true,
+      "tokens": 5220,
+      "meta": {
+        "combine_text": "Count images and media",
+        "files": [
+          {
+            "FileType": "image",
+            "Source": {
+              "Base64Data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=",
+              "MimeType": ""
+            },
+            "Detail": ""
+          },
+          {
+            "FileType": "file",
+            "Source": {
+              "Base64Data": "data:application/pdf;base64,JVBERi0xLjQ=",
+              "MimeType": ""
+            },
+            "Detail": ""
+          }
+        ],
+        "max_tokens": 64
+      }
+    }
+  },
+  {
+    "name": "claude-gpt-5.5-measure-stream",
+    "input": {
+      "kind": "count_request",
+      "protocol": "claude",
+      "model": "gpt-5.5",
+      "request": {
+        "model": "source",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Count images and media"
+              },
+              {
+                "type": "image",
+                "source": {
+                  "type": "base64",
+                  "media_type": "image/png",
+                  "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII="
+                }
+              },
+              {
+                "type": "document",
+                "source": {
+                  "type": "base64",
+                  "media_type": "application/pdf",
+                  "data": "JVBERi0xLjQ="
+                }
+              }
+            ]
+          }
+        ],
+        "max_tokens": 64
+      },
+      "request_body": "{\"model\":\"source\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Count images and media\"},{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"media_type\":\"image/png\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=\"}},{\"type\":\"document\",\"source\":{\"type\":\"base64\",\"media_type\":\"application/pdf\",\"data\":\"JVBERi0xLjQ=\"}}]}],\"max_tokens\":64}",
+      "stream": true,
+      "get_media": true,
+      "get_media_nonstream": false
+    },
+    "expected": {
+      "ok": true,
+      "tokens": 8,
+      "meta": {
+        "token_type": "tokenizer",
+        "combine_text": "user\nCount images and media",
+        "messages_count": 1,
+        "files": [
+          {
+            "FileType": "image",
+            "Source": {
+              "Base64Data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=",
+              "MimeType": "image/png"
+            },
+            "Detail": ""
+          }
+        ],
+        "max_tokens": 64
+      }
+    }
+  },
+  {
+    "name": "claude-gpt-5.5-skip-size-nonstream",
+    "input": {
+      "kind": "count_request",
+      "protocol": "claude",
+      "model": "gpt-5.5",
+      "request": {
+        "model": "source",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Count images and media"
+              },
+              {
+                "type": "image",
+                "source": {
+                  "type": "base64",
+                  "media_type": "image/png",
+                  "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII="
+                }
+              },
+              {
+                "type": "document",
+                "source": {
+                  "type": "base64",
+                  "media_type": "application/pdf",
+                  "data": "JVBERi0xLjQ="
+                }
+              }
+            ]
+          }
+        ],
+        "max_tokens": 64
+      },
+      "request_body": "{\"model\":\"source\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Count images and media\"},{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"media_type\":\"image/png\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=\"}},{\"type\":\"document\",\"source\":{\"type\":\"base64\",\"media_type\":\"application/pdf\",\"data\":\"JVBERi0xLjQ=\"}}]}],\"max_tokens\":64}",
+      "stream": false,
+      "get_media": false,
+      "get_media_nonstream": false
+    },
+    "expected": {
+      "ok": true,
+      "tokens": 1235,
+      "meta": {
+        "token_type": "tokenizer",
+        "combine_text": "user\nCount images and media",
+        "messages_count": 1,
+        "files": [
+          {
+            "FileType": "image",
+            "Source": {
+              "Base64Data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=",
+              "MimeType": "image/png"
+            },
+            "Detail": ""
+          }
+        ],
+        "max_tokens": 64
+      }
+    }
+  },
+  {
+    "name": "claude-claude-opus-4-7-measure-stream",
+    "input": {
+      "kind": "count_request",
+      "protocol": "claude",
+      "model": "claude-opus-4-7",
+      "request": {
+        "model": "source",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Count images and media"
+              },
+              {
+                "type": "image",
+                "source": {
+                  "type": "base64",
+                  "media_type": "image/png",
+                  "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII="
+                }
+              },
+              {
+                "type": "document",
+                "source": {
+                  "type": "base64",
+                  "media_type": "application/pdf",
+                  "data": "JVBERi0xLjQ="
+                }
+              }
+            ]
+          }
+        ],
+        "max_tokens": 64
+      },
+      "request_body": "{\"model\":\"source\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Count images and media\"},{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"media_type\":\"image/png\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=\"}},{\"type\":\"document\",\"source\":{\"type\":\"base64\",\"media_type\":\"application/pdf\",\"data\":\"JVBERi0xLjQ=\"}}]}],\"max_tokens\":64}",
+      "stream": true,
+      "get_media": true,
+      "get_media_nonstream": false
+    },
+    "expected": {
+      "ok": true,
+      "tokens": 14,
+      "meta": {
+        "token_type": "tokenizer",
+        "combine_text": "user\nCount images and media",
+        "messages_count": 1,
+        "files": [
+          {
+            "FileType": "image",
+            "Source": {
+              "Base64Data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=",
+              "MimeType": "image/png"
+            },
+            "Detail": ""
+          }
+        ],
+        "max_tokens": 64
+      }
+    }
+  },
+  {
+    "name": "claude-claude-opus-4-7-skip-size-nonstream",
+    "input": {
+      "kind": "count_request",
+      "protocol": "claude",
+      "model": "claude-opus-4-7",
+      "request": {
+        "model": "source",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Count images and media"
+              },
+              {
+                "type": "image",
+                "source": {
+                  "type": "base64",
+                  "media_type": "image/png",
+                  "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII="
+                }
+              },
+              {
+                "type": "document",
+                "source": {
+                  "type": "base64",
+                  "media_type": "application/pdf",
+                  "data": "JVBERi0xLjQ="
+                }
+              }
+            ]
+          }
+        ],
+        "max_tokens": 64
+      },
+      "request_body": "{\"model\":\"source\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Count images and media\"},{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"media_type\":\"image/png\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=\"}},{\"type\":\"document\",\"source\":{\"type\":\"base64\",\"media_type\":\"application/pdf\",\"data\":\"JVBERi0xLjQ=\"}}]}],\"max_tokens\":64}",
+      "stream": false,
+      "get_media": false,
+      "get_media_nonstream": false
+    },
+    "expected": {
+      "ok": true,
+      "tokens": 1382,
+      "meta": {
+        "token_type": "tokenizer",
+        "combine_text": "user\nCount images and media",
+        "messages_count": 1,
+        "files": [
+          {
+            "FileType": "image",
+            "Source": {
+              "Base64Data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=",
+              "MimeType": "image/png"
+            },
+            "Detail": ""
+          }
+        ],
+        "max_tokens": 64
+      }
+    }
+  },
+  {
+    "name": "claude-gemini-3.5-flash-measure-stream",
+    "input": {
+      "kind": "count_request",
+      "protocol": "claude",
+      "model": "gemini-3.5-flash",
+      "request": {
+        "model": "source",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Count images and media"
+              },
+              {
+                "type": "image",
+                "source": {
+                  "type": "base64",
+                  "media_type": "image/png",
+                  "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII="
+                }
+              },
+              {
+                "type": "document",
+                "source": {
+                  "type": "base64",
+                  "media_type": "application/pdf",
+                  "data": "JVBERi0xLjQ="
+                }
+              }
+            ]
+          }
+        ],
+        "max_tokens": 64
+      },
+      "request_body": "{\"model\":\"source\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Count images and media\"},{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"media_type\":\"image/png\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=\"}},{\"type\":\"document\",\"source\":{\"type\":\"base64\",\"media_type\":\"application/pdf\",\"data\":\"JVBERi0xLjQ=\"}}]}],\"max_tokens\":64}",
+      "stream": true,
+      "get_media": true,
+      "get_media_nonstream": false
+    },
+    "expected": {
+      "ok": true,
+      "tokens": 1126,
+      "meta": {
+        "token_type": "tokenizer",
+        "combine_text": "user\nCount images and media",
+        "messages_count": 1,
+        "files": [
+          {
+            "FileType": "image",
+            "Source": {
+              "Base64Data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=",
+              "MimeType": "image/png"
+            },
+            "Detail": ""
+          }
+        ],
+        "max_tokens": 64
+      }
+    }
+  },
+  {
+    "name": "claude-gemini-3.5-flash-skip-size-nonstream",
+    "input": {
+      "kind": "count_request",
+      "protocol": "claude",
+      "model": "gemini-3.5-flash",
+      "request": {
+        "model": "source",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Count images and media"
+              },
+              {
+                "type": "image",
+                "source": {
+                  "type": "base64",
+                  "media_type": "image/png",
+                  "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII="
+                }
+              },
+              {
+                "type": "document",
+                "source": {
+                  "type": "base64",
+                  "media_type": "application/pdf",
+                  "data": "JVBERi0xLjQ="
+                }
+              }
+            ]
+          }
+        ],
+        "max_tokens": 64
+      },
+      "request_body": "{\"model\":\"source\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Count images and media\"},{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"media_type\":\"image/png\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=\"}},{\"type\":\"document\",\"source\":{\"type\":\"base64\",\"media_type\":\"application/pdf\",\"data\":\"JVBERi0xLjQ=\"}}]}],\"max_tokens\":64}",
+      "stream": false,
+      "get_media": false,
+      "get_media_nonstream": false
+    },
+    "expected": {
+      "ok": true,
+      "tokens": 1126,
+      "meta": {
+        "token_type": "tokenizer",
+        "combine_text": "user\nCount images and media",
+        "messages_count": 1,
+        "files": [
+          {
+            "FileType": "image",
+            "Source": {
+              "Base64Data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=",
+              "MimeType": "image/png"
+            },
+            "Detail": ""
+          }
+        ],
+        "max_tokens": 64
+      }
+    }
+  },
+  {
+    "name": "gemini-gpt-5.5-measure-stream",
+    "input": {
+      "kind": "count_request",
+      "protocol": "gemini",
+      "model": "gpt-5.5",
+      "request": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Count images and media"
+              },
+              {
+                "inlineData": {
+                  "mimeType": "image/png",
+                  "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII="
+                }
+              },
+              {
+                "inlineData": {
+                  "mimeType": "audio/wav",
+                  "data": "UklGRgAAAAA="
+                }
+              },
+              {
+                "inlineData": {
+                  "mimeType": "application/pdf",
+                  "data": "JVBERi0xLjQ="
+                }
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 64,
+          "mediaResolution": "MEDIA_RESOLUTION_HIGH"
+        }
+      },
+      "request_body": "{\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Count images and media\"},{\"inlineData\":{\"mimeType\":\"image/png\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=\"}},{\"inlineData\":{\"mimeType\":\"audio/wav\",\"data\":\"UklGRgAAAAA=\"}},{\"inlineData\":{\"mimeType\":\"application/pdf\",\"data\":\"JVBERi0xLjQ=\"}}]}],\"generationConfig\":{\"maxOutputTokens\":64,\"mediaResolution\":\"MEDIA_RESOLUTION_HIGH\"}}",
+      "stream": true,
+      "get_media": true,
+      "get_media_nonstream": false
+    },
+    "expected": {
+      "ok": true,
+      "tokens": 4358,
+      "meta": {
+        "combine_text": "Count images and media",
+        "files": [
+          {
+            "FileType": "image",
+            "Source": {
+              "Base64Data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=",
+              "MimeType": "image/png"
+            },
+            "Detail": "MEDIA_RESOLUTION_HIGH"
+          },
+          {
+            "FileType": "audio",
+            "Source": {
+              "Base64Data": "UklGRgAAAAA=",
+              "MimeType": "audio/wav"
+            },
+            "Detail": "MEDIA_RESOLUTION_HIGH"
+          },
+          {
+            "FileType": "file",
+            "Source": {
+              "Base64Data": "JVBERi0xLjQ=",
+              "MimeType": "application/pdf"
+            },
+            "Detail": "MEDIA_RESOLUTION_HIGH"
+          }
+        ],
+        "max_tokens": 64
+      }
+    }
+  },
+  {
+    "name": "gemini-gpt-5.5-skip-size-nonstream",
+    "input": {
+      "kind": "count_request",
+      "protocol": "gemini",
+      "model": "gpt-5.5",
+      "request": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Count images and media"
+              },
+              {
+                "inlineData": {
+                  "mimeType": "image/png",
+                  "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII="
+                }
+              },
+              {
+                "inlineData": {
+                  "mimeType": "audio/wav",
+                  "data": "UklGRgAAAAA="
+                }
+              },
+              {
+                "inlineData": {
+                  "mimeType": "application/pdf",
+                  "data": "JVBERi0xLjQ="
+                }
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 64,
+          "mediaResolution": "MEDIA_RESOLUTION_HIGH"
+        }
+      },
+      "request_body": "{\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Count images and media\"},{\"inlineData\":{\"mimeType\":\"image/png\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=\"}},{\"inlineData\":{\"mimeType\":\"audio/wav\",\"data\":\"UklGRgAAAAA=\"}},{\"inlineData\":{\"mimeType\":\"application/pdf\",\"data\":\"JVBERi0xLjQ=\"}}]}],\"generationConfig\":{\"maxOutputTokens\":64,\"mediaResolution\":\"MEDIA_RESOLUTION_HIGH\"}}",
+      "stream": false,
+      "get_media": false,
+      "get_media_nonstream": false
+    },
+    "expected": {
+      "ok": true,
+      "tokens": 5585,
+      "meta": {
+        "combine_text": "Count images and media",
+        "files": [
+          {
+            "FileType": "image",
+            "Source": {
+              "Base64Data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=",
+              "MimeType": "image/png"
+            },
+            "Detail": "MEDIA_RESOLUTION_HIGH"
+          },
+          {
+            "FileType": "audio",
+            "Source": {
+              "Base64Data": "UklGRgAAAAA=",
+              "MimeType": "audio/wav"
+            },
+            "Detail": "MEDIA_RESOLUTION_HIGH"
+          },
+          {
+            "FileType": "file",
+            "Source": {
+              "Base64Data": "JVBERi0xLjQ=",
+              "MimeType": "application/pdf"
+            },
+            "Detail": "MEDIA_RESOLUTION_HIGH"
+          }
+        ],
+        "max_tokens": 64
+      }
+    }
+  },
+  {
+    "name": "gemini-claude-opus-4-7-measure-stream",
+    "input": {
+      "kind": "count_request",
+      "protocol": "gemini",
+      "model": "claude-opus-4-7",
+      "request": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Count images and media"
+              },
+              {
+                "inlineData": {
+                  "mimeType": "image/png",
+                  "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII="
+                }
+              },
+              {
+                "inlineData": {
+                  "mimeType": "audio/wav",
+                  "data": "UklGRgAAAAA="
+                }
+              },
+              {
+                "inlineData": {
+                  "mimeType": "application/pdf",
+                  "data": "JVBERi0xLjQ="
+                }
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 64,
+          "mediaResolution": "MEDIA_RESOLUTION_HIGH"
+        }
+      },
+      "request_body": "{\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Count images and media\"},{\"inlineData\":{\"mimeType\":\"image/png\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=\"}},{\"inlineData\":{\"mimeType\":\"audio/wav\",\"data\":\"UklGRgAAAAA=\"}},{\"inlineData\":{\"mimeType\":\"application/pdf\",\"data\":\"JVBERi0xLjQ=\"}}]}],\"generationConfig\":{\"maxOutputTokens\":64,\"mediaResolution\":\"MEDIA_RESOLUTION_HIGH\"}}",
+      "stream": true,
+      "get_media": true,
+      "get_media_nonstream": false
+    },
+    "expected": {
+      "ok": true,
+      "tokens": 4363,
+      "meta": {
+        "combine_text": "Count images and media",
+        "files": [
+          {
+            "FileType": "image",
+            "Source": {
+              "Base64Data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=",
+              "MimeType": "image/png"
+            },
+            "Detail": "MEDIA_RESOLUTION_HIGH"
+          },
+          {
+            "FileType": "audio",
+            "Source": {
+              "Base64Data": "UklGRgAAAAA=",
+              "MimeType": "audio/wav"
+            },
+            "Detail": "MEDIA_RESOLUTION_HIGH"
+          },
+          {
+            "FileType": "file",
+            "Source": {
+              "Base64Data": "JVBERi0xLjQ=",
+              "MimeType": "application/pdf"
+            },
+            "Detail": "MEDIA_RESOLUTION_HIGH"
+          }
+        ],
+        "max_tokens": 64
+      }
+    }
+  },
+  {
+    "name": "gemini-claude-opus-4-7-skip-size-nonstream",
+    "input": {
+      "kind": "count_request",
+      "protocol": "gemini",
+      "model": "claude-opus-4-7",
+      "request": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Count images and media"
+              },
+              {
+                "inlineData": {
+                  "mimeType": "image/png",
+                  "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII="
+                }
+              },
+              {
+                "inlineData": {
+                  "mimeType": "audio/wav",
+                  "data": "UklGRgAAAAA="
+                }
+              },
+              {
+                "inlineData": {
+                  "mimeType": "application/pdf",
+                  "data": "JVBERi0xLjQ="
+                }
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 64,
+          "mediaResolution": "MEDIA_RESOLUTION_HIGH"
+        }
+      },
+      "request_body": "{\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Count images and media\"},{\"inlineData\":{\"mimeType\":\"image/png\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=\"}},{\"inlineData\":{\"mimeType\":\"audio/wav\",\"data\":\"UklGRgAAAAA=\"}},{\"inlineData\":{\"mimeType\":\"application/pdf\",\"data\":\"JVBERi0xLjQ=\"}}]}],\"generationConfig\":{\"maxOutputTokens\":64,\"mediaResolution\":\"MEDIA_RESOLUTION_HIGH\"}}",
+      "stream": false,
+      "get_media": false,
+      "get_media_nonstream": false
+    },
+    "expected": {
+      "ok": true,
+      "tokens": 5731,
+      "meta": {
+        "combine_text": "Count images and media",
+        "files": [
+          {
+            "FileType": "image",
+            "Source": {
+              "Base64Data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=",
+              "MimeType": "image/png"
+            },
+            "Detail": "MEDIA_RESOLUTION_HIGH"
+          },
+          {
+            "FileType": "audio",
+            "Source": {
+              "Base64Data": "UklGRgAAAAA=",
+              "MimeType": "audio/wav"
+            },
+            "Detail": "MEDIA_RESOLUTION_HIGH"
+          },
+          {
+            "FileType": "file",
+            "Source": {
+              "Base64Data": "JVBERi0xLjQ=",
+              "MimeType": "application/pdf"
+            },
+            "Detail": "MEDIA_RESOLUTION_HIGH"
+          }
+        ],
+        "max_tokens": 64
+      }
+    }
+  },
+  {
+    "name": "gemini-gemini-3.5-flash-measure-stream",
+    "input": {
+      "kind": "count_request",
+      "protocol": "gemini",
+      "model": "gemini-3.5-flash",
+      "request": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Count images and media"
+              },
+              {
+                "inlineData": {
+                  "mimeType": "image/png",
+                  "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII="
+                }
+              },
+              {
+                "inlineData": {
+                  "mimeType": "audio/wav",
+                  "data": "UklGRgAAAAA="
+                }
+              },
+              {
+                "inlineData": {
+                  "mimeType": "application/pdf",
+                  "data": "JVBERi0xLjQ="
+                }
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 64,
+          "mediaResolution": "MEDIA_RESOLUTION_HIGH"
+        }
+      },
+      "request_body": "{\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Count images and media\"},{\"inlineData\":{\"mimeType\":\"image/png\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=\"}},{\"inlineData\":{\"mimeType\":\"audio/wav\",\"data\":\"UklGRgAAAAA=\"}},{\"inlineData\":{\"mimeType\":\"application/pdf\",\"data\":\"JVBERi0xLjQ=\"}}]}],\"generationConfig\":{\"maxOutputTokens\":64,\"mediaResolution\":\"MEDIA_RESOLUTION_HIGH\"}}",
+      "stream": true,
+      "get_media": true,
+      "get_media_nonstream": false
+    },
+    "expected": {
+      "ok": true,
+      "tokens": 5476,
+      "meta": {
+        "combine_text": "Count images and media",
+        "files": [
+          {
+            "FileType": "image",
+            "Source": {
+              "Base64Data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=",
+              "MimeType": "image/png"
+            },
+            "Detail": "MEDIA_RESOLUTION_HIGH"
+          },
+          {
+            "FileType": "audio",
+            "Source": {
+              "Base64Data": "UklGRgAAAAA=",
+              "MimeType": "audio/wav"
+            },
+            "Detail": "MEDIA_RESOLUTION_HIGH"
+          },
+          {
+            "FileType": "file",
+            "Source": {
+              "Base64Data": "JVBERi0xLjQ=",
+              "MimeType": "application/pdf"
+            },
+            "Detail": "MEDIA_RESOLUTION_HIGH"
+          }
+        ],
+        "max_tokens": 64
+      }
+    }
+  },
+  {
+    "name": "gemini-gemini-3.5-flash-skip-size-nonstream",
+    "input": {
+      "kind": "count_request",
+      "protocol": "gemini",
+      "model": "gemini-3.5-flash",
+      "request": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Count images and media"
+              },
+              {
+                "inlineData": {
+                  "mimeType": "image/png",
+                  "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII="
+                }
+              },
+              {
+                "inlineData": {
+                  "mimeType": "audio/wav",
+                  "data": "UklGRgAAAAA="
+                }
+              },
+              {
+                "inlineData": {
+                  "mimeType": "application/pdf",
+                  "data": "JVBERi0xLjQ="
+                }
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 64,
+          "mediaResolution": "MEDIA_RESOLUTION_HIGH"
+        }
+      },
+      "request_body": "{\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Count images and media\"},{\"inlineData\":{\"mimeType\":\"image/png\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=\"}},{\"inlineData\":{\"mimeType\":\"audio/wav\",\"data\":\"UklGRgAAAAA=\"}},{\"inlineData\":{\"mimeType\":\"application/pdf\",\"data\":\"JVBERi0xLjQ=\"}}]}],\"generationConfig\":{\"maxOutputTokens\":64,\"mediaResolution\":\"MEDIA_RESOLUTION_HIGH\"}}",
+      "stream": false,
+      "get_media": false,
+      "get_media_nonstream": false
+    },
+    "expected": {
+      "ok": true,
+      "tokens": 5476,
+      "meta": {
+        "combine_text": "Count images and media",
+        "files": [
+          {
+            "FileType": "image",
+            "Source": {
+              "Base64Data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2WQAAAAASUVORK5CYII=",
+              "MimeType": "image/png"
+            },
+            "Detail": "MEDIA_RESOLUTION_HIGH"
+          },
+          {
+            "FileType": "audio",
+            "Source": {
+              "Base64Data": "UklGRgAAAAA=",
+              "MimeType": "audio/wav"
+            },
+            "Detail": "MEDIA_RESOLUTION_HIGH"
+          },
+          {
+            "FileType": "file",
+            "Source": {
+              "Base64Data": "JVBERi0xLjQ=",
+              "MimeType": "application/pdf"
+            },
+            "Detail": "MEDIA_RESOLUTION_HIGH"
+          }
+        ],
+        "max_tokens": 64
+      }
+    }
+  }
+]

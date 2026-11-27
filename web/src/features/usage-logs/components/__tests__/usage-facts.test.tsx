@@ -96,10 +96,12 @@ function rowValue(label: string): string | null {
 
 test('shows the recorded request and response models in log details', () => {
   const queryClient = renderDetails({
-    response_model: {
-      requested_model: 'requested-model',
-      upstream_model: 'mapped-model',
-      returned_model: 'unexpected-model',
+    admin_info: {
+      response_model: {
+        requested_model: 'requested-model',
+        upstream_model: 'mapped-model',
+        returned_model: 'unexpected-model',
+      },
     },
   })
   expect(screen.getByText('Response model: unexpected-model')).toBeVisible()

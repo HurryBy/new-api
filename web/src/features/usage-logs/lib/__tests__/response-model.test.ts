@@ -19,6 +19,7 @@ For commercial licensing, please contact support@quantumnous.com
 import { describe, expect, test } from 'vitest'
 
 import {
+  isGatewayVirtualModel,
   isResponseModelMismatch,
   type ResponseModelObservation,
 } from '../response-model'
@@ -86,5 +87,56 @@ describe('isResponseModelMismatch', () => {
   test('returns false without an observation or a returned model', () => {
     expect(isResponseModelMismatch(undefined)).toBe(false)
     expect(isResponseModelMismatch(observation(''))).toBe(false)
+  })
+
+  // A Cline subscription model always answers with its virtual model ID
+  // (`vmc/...`), so that name proves nothing. Once a pin was sent, only whether
+  // the gateway honoured it decides the warning.
+  test.each([
+    ['deepseek', ['deepseek'], false],
+    ['baseten', ['baseten'], false],
+    ['alibaba', ['deepseek', 'alibaba'], false],
+    ['alibaba', ['deepseek'], true],
+  ])(
+    'compares the pin, not the virtual model ID (final %s, pinned %s -> mismatch %s)',
+    (finalProvider, requested, expected) => {
+      expect(
+        isResponseModelMismatch(
+          observation('vmc/deepseek-v4p1-flash-1017-contributor-fallbacks'),
+          { requested, final_provider: finalProvider }
+        )
+      ).toBe(expected)
+    }
+  )
+
+  test('does not warn when a pin was sent but the gateway named no upstream', () => {
+    expect(
+      isResponseModelMismatch(
+        observation('vmc/deepseek-v4p1-flash-1017-contributor-fallbacks'),
+        { requested: ['deepseek'] }
+      )
+    ).toBe(false)
+  })
+
+  test('falls back to the model-name rule when no pin was sent', () => {
+    expect(
+      isResponseModelMismatch(
+        observation('vmc/deepseek-v4p1-flash-1017-contributor-fallbacks'),
+        { final_provider: 'openai-compatible-private' }
+      )
+    ).toBe(true)
+  })
+})
+
+describe('isGatewayVirtualModel', () => {
+  test.each([
+    ['vmc/deepseek-v4p1-flash-1017-contributor-fallbacks', true],
+    ['VMC/anything', true],
+    [' vmC/anything ', true],
+    ['deepseek/deepseek-v4.1-flash-1017', false],
+    ['', false],
+    [undefined, false],
+  ])('classifies %s as virtual: %s', (model, expected) => {
+    expect(isGatewayVirtualModel(model)).toBe(expected)
   })
 })

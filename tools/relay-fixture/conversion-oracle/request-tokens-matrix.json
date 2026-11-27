@@ -1,0 +1,4169 @@
+[
+  {
+    "name": "chat-basic-zero-system-gpt-4o-mini",
+    "request_body": "{\"model\":\"source\",\"max_tokens\":64,\"temperature\":0,\"top_p\":0,\"stream\":true,\"messages\":[{\"role\":\"system\",\"content\":\"System instruction\"},{\"role\":\"user\",\"content\":\"Hello\"}]}",
+    "input": {
+      "kind": "token_request",
+      "from": "chat",
+      "request": {
+        "model": "source",
+        "max_tokens": 64,
+        "temperature": 0,
+        "top_p": 0,
+        "stream": true,
+        "messages": [
+          {
+            "role": "system",
+            "content": "System instruction"
+          },
+          {
+            "role": "user",
+            "content": "Hello"
+          }
+        ]
+      },
+      "request_body": "{\"model\":\"source\",\"max_tokens\":64,\"temperature\":0,\"top_p\":0,\"stream\":true,\"messages\":[{\"role\":\"system\",\"content\":\"System instruction\"},{\"role\":\"user\",\"content\":\"Hello\"}]}",
+      "options": {
+        "model": "gpt-4o-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 8,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 9,
+        "meta": {
+          "combine_text": "system\nSystem instruction\nuser\nHello",
+          "messages_count": 2,
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 17
+      }
+    }
+  },
+  {
+    "name": "chat-basic-zero-system-claude-opus-4-7",
+    "request_body": "{\"model\":\"source\",\"max_tokens\":64,\"temperature\":0,\"top_p\":0,\"stream\":true,\"messages\":[{\"role\":\"system\",\"content\":\"System instruction\"},{\"role\":\"user\",\"content\":\"Hello\"}]}",
+    "input": {
+      "kind": "token_request",
+      "from": "chat",
+      "request": {
+        "model": "source",
+        "max_tokens": 64,
+        "temperature": 0,
+        "top_p": 0,
+        "stream": true,
+        "messages": [
+          {
+            "role": "system",
+            "content": "System instruction"
+          },
+          {
+            "role": "user",
+            "content": "Hello"
+          }
+        ]
+      },
+      "request_body": "{\"model\":\"source\",\"max_tokens\":64,\"temperature\":0,\"top_p\":0,\"stream\":true,\"messages\":[{\"role\":\"system\",\"content\":\"System instruction\"},{\"role\":\"user\",\"content\":\"Hello\"}]}",
+      "options": {
+        "model": "claude-opus-4-7"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 12,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 9,
+        "meta": {
+          "combine_text": "system\nSystem instruction\nuser\nHello",
+          "messages_count": 2,
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 21
+      }
+    }
+  },
+  {
+    "name": "chat-basic-zero-system-gemini-2.0-flash",
+    "request_body": "{\"model\":\"source\",\"max_tokens\":64,\"temperature\":0,\"top_p\":0,\"stream\":true,\"messages\":[{\"role\":\"system\",\"content\":\"System instruction\"},{\"role\":\"user\",\"content\":\"Hello\"}]}",
+    "input": {
+      "kind": "token_request",
+      "from": "chat",
+      "request": {
+        "model": "source",
+        "max_tokens": 64,
+        "temperature": 0,
+        "top_p": 0,
+        "stream": true,
+        "messages": [
+          {
+            "role": "system",
+            "content": "System instruction"
+          },
+          {
+            "role": "user",
+            "content": "Hello"
+          }
+        ]
+      },
+      "request_body": "{\"model\":\"source\",\"max_tokens\":64,\"temperature\":0,\"top_p\":0,\"stream\":true,\"messages\":[{\"role\":\"system\",\"content\":\"System instruction\"},{\"role\":\"user\",\"content\":\"Hello\"}]}",
+      "options": {
+        "model": "gemini-2.0-flash"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 9,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 9,
+        "meta": {
+          "combine_text": "system\nSystem instruction\nuser\nHello",
+          "messages_count": 2,
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 18
+      }
+    }
+  },
+  {
+    "name": "responses-basic-zero-system-gpt-4o-mini",
+    "request_body": "{\"model\":\"source\",\"max_output_tokens\":64,\"temperature\":0,\"top_p\":0,\"stream\":true,\"instructions\":\"System instruction\",\"input\":\"Hello\",\"store\":false,\"parallel_tool_calls\":false}",
+    "input": {
+      "kind": "token_request",
+      "from": "responses",
+      "request": {
+        "model": "source",
+        "max_output_tokens": 64,
+        "temperature": 0,
+        "top_p": 0,
+        "stream": true,
+        "instructions": "System instruction",
+        "input": "Hello",
+        "store": false,
+        "parallel_tool_calls": false
+      },
+      "request_body": "{\"model\":\"source\",\"max_output_tokens\":64,\"temperature\":0,\"top_p\":0,\"stream\":true,\"instructions\":\"System instruction\",\"input\":\"Hello\",\"store\":false,\"parallel_tool_calls\":false}",
+      "options": {
+        "model": "gpt-4o-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 4,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 0,
+        "meta": {
+          "combine_text": "Hello\nSystem instruction",
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 4
+      }
+    }
+  },
+  {
+    "name": "responses-basic-zero-system-claude-opus-4-7",
+    "request_body": "{\"model\":\"source\",\"max_output_tokens\":64,\"temperature\":0,\"top_p\":0,\"stream\":true,\"instructions\":\"System instruction\",\"input\":\"Hello\",\"store\":false,\"parallel_tool_calls\":false}",
+    "input": {
+      "kind": "token_request",
+      "from": "responses",
+      "request": {
+        "model": "source",
+        "max_output_tokens": 64,
+        "temperature": 0,
+        "top_p": 0,
+        "stream": true,
+        "instructions": "System instruction",
+        "input": "Hello",
+        "store": false,
+        "parallel_tool_calls": false
+      },
+      "request_body": "{\"model\":\"source\",\"max_output_tokens\":64,\"temperature\":0,\"top_p\":0,\"stream\":true,\"instructions\":\"System instruction\",\"input\":\"Hello\",\"store\":false,\"parallel_tool_calls\":false}",
+      "options": {
+        "model": "claude-opus-4-7"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 7,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 0,
+        "meta": {
+          "combine_text": "Hello\nSystem instruction",
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 7
+      }
+    }
+  },
+  {
+    "name": "responses-basic-zero-system-gemini-2.0-flash",
+    "request_body": "{\"model\":\"source\",\"max_output_tokens\":64,\"temperature\":0,\"top_p\":0,\"stream\":true,\"instructions\":\"System instruction\",\"input\":\"Hello\",\"store\":false,\"parallel_tool_calls\":false}",
+    "input": {
+      "kind": "token_request",
+      "from": "responses",
+      "request": {
+        "model": "source",
+        "max_output_tokens": 64,
+        "temperature": 0,
+        "top_p": 0,
+        "stream": true,
+        "instructions": "System instruction",
+        "input": "Hello",
+        "store": false,
+        "parallel_tool_calls": false
+      },
+      "request_body": "{\"model\":\"source\",\"max_output_tokens\":64,\"temperature\":0,\"top_p\":0,\"stream\":true,\"instructions\":\"System instruction\",\"input\":\"Hello\",\"store\":false,\"parallel_tool_calls\":false}",
+      "options": {
+        "model": "gemini-2.0-flash"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 4,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 0,
+        "meta": {
+          "combine_text": "Hello\nSystem instruction",
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 4
+      }
+    }
+  },
+  {
+    "name": "claude-basic-zero-system-gpt-4o-mini",
+    "request_body": "{\"model\":\"source\",\"max_tokens\":64,\"temperature\":0,\"top_p\":0,\"stream\":true,\"system\":\"System instruction\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}]}",
+    "input": {
+      "kind": "token_request",
+      "from": "claude",
+      "request": {
+        "model": "source",
+        "max_tokens": 64,
+        "temperature": 0,
+        "top_p": 0,
+        "stream": true,
+        "system": "System instruction",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello"
+          }
+        ]
+      },
+      "request_body": "{\"model\":\"source\",\"max_tokens\":64,\"temperature\":0,\"top_p\":0,\"stream\":true,\"system\":\"System instruction\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}]}",
+      "options": {
+        "model": "gpt-4o-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 6,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 0,
+        "meta": {
+          "token_type": "tokenizer",
+          "combine_text": "System instruction\nuser\nHello",
+          "messages_count": 1,
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 6
+      }
+    }
+  },
+  {
+    "name": "claude-basic-zero-system-claude-opus-4-7",
+    "request_body": "{\"model\":\"source\",\"max_tokens\":64,\"temperature\":0,\"top_p\":0,\"stream\":true,\"system\":\"System instruction\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}]}",
+    "input": {
+      "kind": "token_request",
+      "from": "claude",
+      "request": {
+        "model": "source",
+        "max_tokens": 64,
+        "temperature": 0,
+        "top_p": 0,
+        "stream": true,
+        "system": "System instruction",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello"
+          }
+        ]
+      },
+      "request_body": "{\"model\":\"source\",\"max_tokens\":64,\"temperature\":0,\"top_p\":0,\"stream\":true,\"system\":\"System instruction\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}]}",
+      "options": {
+        "model": "claude-opus-4-7"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 10,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 0,
+        "meta": {
+          "token_type": "tokenizer",
+          "combine_text": "System instruction\nuser\nHello",
+          "messages_count": 1,
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 10
+      }
+    }
+  },
+  {
+    "name": "claude-basic-zero-system-gemini-2.0-flash",
+    "request_body": "{\"model\":\"source\",\"max_tokens\":64,\"temperature\":0,\"top_p\":0,\"stream\":true,\"system\":\"System instruction\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}]}",
+    "input": {
+      "kind": "token_request",
+      "from": "claude",
+      "request": {
+        "model": "source",
+        "max_tokens": 64,
+        "temperature": 0,
+        "top_p": 0,
+        "stream": true,
+        "system": "System instruction",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello"
+          }
+        ]
+      },
+      "request_body": "{\"model\":\"source\",\"max_tokens\":64,\"temperature\":0,\"top_p\":0,\"stream\":true,\"system\":\"System instruction\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}]}",
+      "options": {
+        "model": "gemini-2.0-flash"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 7,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 0,
+        "meta": {
+          "token_type": "tokenizer",
+          "combine_text": "System instruction\nuser\nHello",
+          "messages_count": 1,
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 7
+      }
+    }
+  },
+  {
+    "name": "gemini-basic-zero-system-gpt-4o-mini",
+    "request_body": "{\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}],\"systemInstruction\":{\"parts\":[{\"text\":\"System instruction\"}]},\"generationConfig\":{\"maxOutputTokens\":64,\"temperature\":0,\"topP\":0}}",
+    "input": {
+      "kind": "token_request",
+      "from": "gemini",
+      "request": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Hello"
+              }
+            ]
+          }
+        ],
+        "systemInstruction": {
+          "parts": [
+            {
+              "text": "System instruction"
+            }
+          ]
+        },
+        "generationConfig": {
+          "maxOutputTokens": 64,
+          "temperature": 0,
+          "topP": 0
+        }
+      },
+      "request_body": "{\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}],\"systemInstruction\":{\"parts\":[{\"text\":\"System instruction\"}]},\"generationConfig\":{\"maxOutputTokens\":64,\"temperature\":0,\"topP\":0}}",
+      "options": {
+        "model": "gpt-4o-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 4,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 0,
+        "meta": {
+          "combine_text": "System instruction\nHello",
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 4
+      }
+    }
+  },
+  {
+    "name": "gemini-basic-zero-system-claude-opus-4-7",
+    "request_body": "{\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}],\"systemInstruction\":{\"parts\":[{\"text\":\"System instruction\"}]},\"generationConfig\":{\"maxOutputTokens\":64,\"temperature\":0,\"topP\":0}}",
+    "input": {
+      "kind": "token_request",
+      "from": "gemini",
+      "request": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Hello"
+              }
+            ]
+          }
+        ],
+        "systemInstruction": {
+          "parts": [
+            {
+              "text": "System instruction"
+            }
+          ]
+        },
+        "generationConfig": {
+          "maxOutputTokens": 64,
+          "temperature": 0,
+          "topP": 0
+        }
+      },
+      "request_body": "{\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}],\"systemInstruction\":{\"parts\":[{\"text\":\"System instruction\"}]},\"generationConfig\":{\"maxOutputTokens\":64,\"temperature\":0,\"topP\":0}}",
+      "options": {
+        "model": "claude-opus-4-7"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 7,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 0,
+        "meta": {
+          "combine_text": "System instruction\nHello",
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 7
+      }
+    }
+  },
+  {
+    "name": "gemini-basic-zero-system-gemini-2.0-flash",
+    "request_body": "{\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}],\"systemInstruction\":{\"parts\":[{\"text\":\"System instruction\"}]},\"generationConfig\":{\"maxOutputTokens\":64,\"temperature\":0,\"topP\":0}}",
+    "input": {
+      "kind": "token_request",
+      "from": "gemini",
+      "request": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Hello"
+              }
+            ]
+          }
+        ],
+        "systemInstruction": {
+          "parts": [
+            {
+              "text": "System instruction"
+            }
+          ]
+        },
+        "generationConfig": {
+          "maxOutputTokens": 64,
+          "temperature": 0,
+          "topP": 0
+        }
+      },
+      "request_body": "{\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}],\"systemInstruction\":{\"parts\":[{\"text\":\"System instruction\"}]},\"generationConfig\":{\"maxOutputTokens\":64,\"temperature\":0,\"topP\":0}}",
+      "options": {
+        "model": "gemini-2.0-flash"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 4,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 0,
+        "meta": {
+          "combine_text": "System instruction\nHello",
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 4
+      }
+    }
+  },
+  {
+    "name": "chat-name-parallel-tools-gpt-4o-mini",
+    "request_body": "{\"model\":\"gpt-4o-mini\",\"messages\":[{\"role\":\"system\",\"content\":\"Use tools\"},{\"role\":\"user\",\"name\":\"Ada\",\"content\":\"Hello 世界\"},{\"role\":\"assistant\",\"tool_calls\":[{\"id\":\"a\",\"type\":\"function\",\"function\":{\"name\":\"weather\",\"arguments\":\"{\\\"city\\\":\\\"Paris\\\"}\"}},{\"id\":\"b\",\"type\":\"function\",\"function\":{\"name\":\"clock\",\"arguments\":\"{}\"}}]},{\"role\":\"tool\",\"tool_call_id\":\"b\",\"content\":\"UTC\"},{\"role\":\"tool\",\"tool_call_id\":\"a\",\"content\":\"20°C\"}],\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"weather\",\"description\":\"Read weather\",\"parameters\":{\"type\":\"object\",\"properties\":{\"city\":{\"type\":\"string\"}},\"required\":[\"city\"]}}}],\"max_tokens\":64,\"max_completion_tokens\":0}",
+    "input": {
+      "kind": "token_request",
+      "from": "chat",
+      "request": {
+        "model": "gpt-4o-mini",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Use tools"
+          },
+          {
+            "role": "user",
+            "name": "Ada",
+            "content": "Hello 世界"
+          },
+          {
+            "role": "assistant",
+            "tool_calls": [
+              {
+                "id": "a",
+                "type": "function",
+                "function": {
+                  "name": "weather",
+                  "arguments": "{\"city\":\"Paris\"}"
+                }
+              },
+              {
+                "id": "b",
+                "type": "function",
+                "function": {
+                  "name": "clock",
+                  "arguments": "{}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "b",
+            "content": "UTC"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "a",
+            "content": "20°C"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "weather",
+              "description": "Read weather",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          }
+        ],
+        "max_tokens": 64,
+        "max_completion_tokens": 0
+      },
+      "request_body": "{\"model\":\"gpt-4o-mini\",\"messages\":[{\"role\":\"system\",\"content\":\"Use tools\"},{\"role\":\"user\",\"name\":\"Ada\",\"content\":\"Hello 世界\"},{\"role\":\"assistant\",\"tool_calls\":[{\"id\":\"a\",\"type\":\"function\",\"function\":{\"name\":\"weather\",\"arguments\":\"{\\\"city\\\":\\\"Paris\\\"}\"}},{\"id\":\"b\",\"type\":\"function\",\"function\":{\"name\":\"clock\",\"arguments\":\"{}\"}}]},{\"role\":\"tool\",\"tool_call_id\":\"b\",\"content\":\"UTC\"},{\"role\":\"tool\",\"tool_call_id\":\"a\",\"content\":\"20°C\"}],\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"weather\",\"description\":\"Read weather\",\"parameters\":{\"type\":\"object\",\"properties\":{\"city\":{\"type\":\"string\"}},\"required\":[\"city\"]}}}],\"max_tokens\":64,\"max_completion_tokens\":0}",
+      "options": {
+        "model": "gpt-4o-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 57,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 29,
+        "meta": {
+          "combine_text": "system\nUse tools\nuser\nAda\nHello 世界\nassistant\nweather\n{\"city\":\"Paris\"}\nclock\n{}\ntool\nUTC\ntool\n20°C\nweather\nRead weather\n{\"properties\":{\"city\":{\"type\":\"string\"}},\"required\":[\"city\"],\"type\":\"object\"}",
+          "tools_count": 1,
+          "name_count": 1,
+          "messages_count": 5,
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 86
+      }
+    }
+  },
+  {
+    "name": "chat-name-parallel-tools-claude-opus-4-7",
+    "request_body": "{\"model\":\"gpt-4o-mini\",\"messages\":[{\"role\":\"system\",\"content\":\"Use tools\"},{\"role\":\"user\",\"name\":\"Ada\",\"content\":\"Hello 世界\"},{\"role\":\"assistant\",\"tool_calls\":[{\"id\":\"a\",\"type\":\"function\",\"function\":{\"name\":\"weather\",\"arguments\":\"{\\\"city\\\":\\\"Paris\\\"}\"}},{\"id\":\"b\",\"type\":\"function\",\"function\":{\"name\":\"clock\",\"arguments\":\"{}\"}}]},{\"role\":\"tool\",\"tool_call_id\":\"b\",\"content\":\"UTC\"},{\"role\":\"tool\",\"tool_call_id\":\"a\",\"content\":\"20°C\"}],\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"weather\",\"description\":\"Read weather\",\"parameters\":{\"type\":\"object\",\"properties\":{\"city\":{\"type\":\"string\"}},\"required\":[\"city\"]}}}],\"max_tokens\":64,\"max_completion_tokens\":0}",
+    "input": {
+      "kind": "token_request",
+      "from": "chat",
+      "request": {
+        "model": "gpt-4o-mini",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Use tools"
+          },
+          {
+            "role": "user",
+            "name": "Ada",
+            "content": "Hello 世界"
+          },
+          {
+            "role": "assistant",
+            "tool_calls": [
+              {
+                "id": "a",
+                "type": "function",
+                "function": {
+                  "name": "weather",
+                  "arguments": "{\"city\":\"Paris\"}"
+                }
+              },
+              {
+                "id": "b",
+                "type": "function",
+                "function": {
+                  "name": "clock",
+                  "arguments": "{}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "b",
+            "content": "UTC"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "a",
+            "content": "20°C"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "weather",
+              "description": "Read weather",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          }
+        ],
+        "max_tokens": 64,
+        "max_completion_tokens": 0
+      },
+      "request_body": "{\"model\":\"gpt-4o-mini\",\"messages\":[{\"role\":\"system\",\"content\":\"Use tools\"},{\"role\":\"user\",\"name\":\"Ada\",\"content\":\"Hello 世界\"},{\"role\":\"assistant\",\"tool_calls\":[{\"id\":\"a\",\"type\":\"function\",\"function\":{\"name\":\"weather\",\"arguments\":\"{\\\"city\\\":\\\"Paris\\\"}\"}},{\"id\":\"b\",\"type\":\"function\",\"function\":{\"name\":\"clock\",\"arguments\":\"{}\"}}]},{\"role\":\"tool\",\"tool_call_id\":\"b\",\"content\":\"UTC\"},{\"role\":\"tool\",\"tool_call_id\":\"a\",\"content\":\"20°C\"}],\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"weather\",\"description\":\"Read weather\",\"parameters\":{\"type\":\"object\",\"properties\":{\"city\":{\"type\":\"string\"}},\"required\":[\"city\"]}}}],\"max_tokens\":64,\"max_completion_tokens\":0}",
+      "options": {
+        "model": "claude-opus-4-7"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 111,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 29,
+        "meta": {
+          "combine_text": "system\nUse tools\nuser\nAda\nHello 世界\nassistant\nweather\n{\"city\":\"Paris\"}\nclock\n{}\ntool\nUTC\ntool\n20°C\nweather\nRead weather\n{\"properties\":{\"city\":{\"type\":\"string\"}},\"required\":[\"city\"],\"type\":\"object\"}",
+          "tools_count": 1,
+          "name_count": 1,
+          "messages_count": 5,
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 140
+      }
+    }
+  },
+  {
+    "name": "chat-name-parallel-tools-gemini-2.0-flash",
+    "request_body": "{\"model\":\"gpt-4o-mini\",\"messages\":[{\"role\":\"system\",\"content\":\"Use tools\"},{\"role\":\"user\",\"name\":\"Ada\",\"content\":\"Hello 世界\"},{\"role\":\"assistant\",\"tool_calls\":[{\"id\":\"a\",\"type\":\"function\",\"function\":{\"name\":\"weather\",\"arguments\":\"{\\\"city\\\":\\\"Paris\\\"}\"}},{\"id\":\"b\",\"type\":\"function\",\"function\":{\"name\":\"clock\",\"arguments\":\"{}\"}}]},{\"role\":\"tool\",\"tool_call_id\":\"b\",\"content\":\"UTC\"},{\"role\":\"tool\",\"tool_call_id\":\"a\",\"content\":\"20°C\"}],\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"weather\",\"description\":\"Read weather\",\"parameters\":{\"type\":\"object\",\"properties\":{\"city\":{\"type\":\"string\"}},\"required\":[\"city\"]}}}],\"max_tokens\":64,\"max_completion_tokens\":0}",
+    "input": {
+      "kind": "token_request",
+      "from": "chat",
+      "request": {
+        "model": "gpt-4o-mini",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Use tools"
+          },
+          {
+            "role": "user",
+            "name": "Ada",
+            "content": "Hello 世界"
+          },
+          {
+            "role": "assistant",
+            "tool_calls": [
+              {
+                "id": "a",
+                "type": "function",
+                "function": {
+                  "name": "weather",
+                  "arguments": "{\"city\":\"Paris\"}"
+                }
+              },
+              {
+                "id": "b",
+                "type": "function",
+                "function": {
+                  "name": "clock",
+                  "arguments": "{}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "b",
+            "content": "UTC"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "a",
+            "content": "20°C"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "weather",
+              "description": "Read weather",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          }
+        ],
+        "max_tokens": 64,
+        "max_completion_tokens": 0
+      },
+      "request_body": "{\"model\":\"gpt-4o-mini\",\"messages\":[{\"role\":\"system\",\"content\":\"Use tools\"},{\"role\":\"user\",\"name\":\"Ada\",\"content\":\"Hello 世界\"},{\"role\":\"assistant\",\"tool_calls\":[{\"id\":\"a\",\"type\":\"function\",\"function\":{\"name\":\"weather\",\"arguments\":\"{\\\"city\\\":\\\"Paris\\\"}\"}},{\"id\":\"b\",\"type\":\"function\",\"function\":{\"name\":\"clock\",\"arguments\":\"{}\"}}]},{\"role\":\"tool\",\"tool_call_id\":\"b\",\"content\":\"UTC\"},{\"role\":\"tool\",\"tool_call_id\":\"a\",\"content\":\"20°C\"}],\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"weather\",\"description\":\"Read weather\",\"parameters\":{\"type\":\"object\",\"properties\":{\"city\":{\"type\":\"string\"}},\"required\":[\"city\"]}}}],\"max_tokens\":64,\"max_completion_tokens\":0}",
+      "options": {
+        "model": "gemini-2.0-flash"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 79,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 29,
+        "meta": {
+          "combine_text": "system\nUse tools\nuser\nAda\nHello 世界\nassistant\nweather\n{\"city\":\"Paris\"}\nclock\n{}\ntool\nUTC\ntool\n20°C\nweather\nRead weather\n{\"properties\":{\"city\":{\"type\":\"string\"}},\"required\":[\"city\"],\"type\":\"object\"}",
+          "tools_count": 1,
+          "name_count": 1,
+          "messages_count": 5,
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 108
+      }
+    }
+  },
+  {
+    "name": "chat-multimodal-media-gpt-4o-mini",
+    "request_body": "{\"model\":\"gpt-4o-mini\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"See this image\"},{\"type\":\"image_url\",\"image_url\":{\"url\":\"data:image/png;base64,aGVsbG8=\",\"detail\":\"high\"}},{\"type\":\"input_audio\",\"input_audio\":{\"data\":\"aGVsbG8=\",\"format\":\"wav\"}},{\"type\":\"file\",\"file\":{\"filename\":\"local.txt\",\"file_data\":\"data:text/plain;base64,aGVsbG8=\"}}]}],\"max_tokens\":64}",
+    "input": {
+      "kind": "token_request",
+      "from": "chat",
+      "request": {
+        "model": "gpt-4o-mini",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "See this image"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "data:image/png;base64,aGVsbG8=",
+                  "detail": "high"
+                }
+              },
+              {
+                "type": "input_audio",
+                "input_audio": {
+                  "data": "aGVsbG8=",
+                  "format": "wav"
+                }
+              },
+              {
+                "type": "file",
+                "file": {
+                  "filename": "local.txt",
+                  "file_data": "data:text/plain;base64,aGVsbG8="
+                }
+              }
+            ]
+          }
+        ],
+        "max_tokens": 64
+      },
+      "request_body": "{\"model\":\"gpt-4o-mini\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"See this image\"},{\"type\":\"image_url\",\"image_url\":{\"url\":\"data:image/png;base64,aGVsbG8=\",\"detail\":\"high\"}},{\"type\":\"input_audio\",\"input_audio\":{\"data\":\"aGVsbG8=\",\"format\":\"wav\"}},{\"type\":\"file\",\"file\":{\"filename\":\"local.txt\",\"file_data\":\"data:text/plain;base64,aGVsbG8=\"}}]}],\"max_tokens\":64}",
+      "options": {
+        "model": "gpt-4o-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 5,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 6,
+        "meta": {
+          "combine_text": "user\nSee this image",
+          "messages_count": 1,
+          "files": [
+            {
+              "FileType": "image",
+              "Source": {
+                "Base64Data": "data:image/png;base64,aGVsbG8=",
+                "MimeType": ""
+              },
+              "Detail": "high"
+            },
+            {
+              "FileType": "audio",
+              "Source": {
+                "Base64Data": "aGVsbG8=",
+                "MimeType": "audio/wav"
+              },
+              "Detail": ""
+            },
+            {
+              "FileType": "file",
+              "Source": {
+                "Base64Data": "data:text/plain;base64,aGVsbG8=",
+                "MimeType": ""
+              },
+              "Detail": ""
+            }
+          ],
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 11
+      }
+    }
+  },
+  {
+    "name": "chat-multimodal-media-claude-opus-4-7",
+    "request_body": "{\"model\":\"gpt-4o-mini\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"See this image\"},{\"type\":\"image_url\",\"image_url\":{\"url\":\"data:image/png;base64,aGVsbG8=\",\"detail\":\"high\"}},{\"type\":\"input_audio\",\"input_audio\":{\"data\":\"aGVsbG8=\",\"format\":\"wav\"}},{\"type\":\"file\",\"file\":{\"filename\":\"local.txt\",\"file_data\":\"data:text/plain;base64,aGVsbG8=\"}}]}],\"max_tokens\":64}",
+    "input": {
+      "kind": "token_request",
+      "from": "chat",
+      "request": {
+        "model": "gpt-4o-mini",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "See this image"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "data:image/png;base64,aGVsbG8=",
+                  "detail": "high"
+                }
+              },
+              {
+                "type": "input_audio",
+                "input_audio": {
+                  "data": "aGVsbG8=",
+                  "format": "wav"
+                }
+              },
+              {
+                "type": "file",
+                "file": {
+                  "filename": "local.txt",
+                  "file_data": "data:text/plain;base64,aGVsbG8="
+                }
+              }
+            ]
+          }
+        ],
+        "max_tokens": 64
+      },
+      "request_body": "{\"model\":\"gpt-4o-mini\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"See this image\"},{\"type\":\"image_url\",\"image_url\":{\"url\":\"data:image/png;base64,aGVsbG8=\",\"detail\":\"high\"}},{\"type\":\"input_audio\",\"input_audio\":{\"data\":\"aGVsbG8=\",\"format\":\"wav\"}},{\"type\":\"file\",\"file\":{\"filename\":\"local.txt\",\"file_data\":\"data:text/plain;base64,aGVsbG8=\"}}]}],\"max_tokens\":64}",
+      "options": {
+        "model": "claude-opus-4-7"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 8,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 6,
+        "meta": {
+          "combine_text": "user\nSee this image",
+          "messages_count": 1,
+          "files": [
+            {
+              "FileType": "image",
+              "Source": {
+                "Base64Data": "data:image/png;base64,aGVsbG8=",
+                "MimeType": ""
+              },
+              "Detail": "high"
+            },
+            {
+              "FileType": "audio",
+              "Source": {
+                "Base64Data": "aGVsbG8=",
+                "MimeType": "audio/wav"
+              },
+              "Detail": ""
+            },
+            {
+              "FileType": "file",
+              "Source": {
+                "Base64Data": "data:text/plain;base64,aGVsbG8=",
+                "MimeType": ""
+              },
+              "Detail": ""
+            }
+          ],
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 14
+      }
+    }
+  },
+  {
+    "name": "chat-multimodal-media-gemini-2.0-flash",
+    "request_body": "{\"model\":\"gpt-4o-mini\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"See this image\"},{\"type\":\"image_url\",\"image_url\":{\"url\":\"data:image/png;base64,aGVsbG8=\",\"detail\":\"high\"}},{\"type\":\"input_audio\",\"input_audio\":{\"data\":\"aGVsbG8=\",\"format\":\"wav\"}},{\"type\":\"file\",\"file\":{\"filename\":\"local.txt\",\"file_data\":\"data:text/plain;base64,aGVsbG8=\"}}]}],\"max_tokens\":64}",
+    "input": {
+      "kind": "token_request",
+      "from": "chat",
+      "request": {
+        "model": "gpt-4o-mini",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "See this image"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "data:image/png;base64,aGVsbG8=",
+                  "detail": "high"
+                }
+              },
+              {
+                "type": "input_audio",
+                "input_audio": {
+                  "data": "aGVsbG8=",
+                  "format": "wav"
+                }
+              },
+              {
+                "type": "file",
+                "file": {
+                  "filename": "local.txt",
+                  "file_data": "data:text/plain;base64,aGVsbG8="
+                }
+              }
+            ]
+          }
+        ],
+        "max_tokens": 64
+      },
+      "request_body": "{\"model\":\"gpt-4o-mini\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"See this image\"},{\"type\":\"image_url\",\"image_url\":{\"url\":\"data:image/png;base64,aGVsbG8=\",\"detail\":\"high\"}},{\"type\":\"input_audio\",\"input_audio\":{\"data\":\"aGVsbG8=\",\"format\":\"wav\"}},{\"type\":\"file\",\"file\":{\"filename\":\"local.txt\",\"file_data\":\"data:text/plain;base64,aGVsbG8=\"}}]}],\"max_tokens\":64}",
+      "options": {
+        "model": "gemini-2.0-flash"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 5,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 6,
+        "meta": {
+          "combine_text": "user\nSee this image",
+          "messages_count": 1,
+          "files": [
+            {
+              "FileType": "image",
+              "Source": {
+                "Base64Data": "data:image/png;base64,aGVsbG8=",
+                "MimeType": ""
+              },
+              "Detail": "high"
+            },
+            {
+              "FileType": "audio",
+              "Source": {
+                "Base64Data": "aGVsbG8=",
+                "MimeType": "audio/wav"
+              },
+              "Detail": ""
+            },
+            {
+              "FileType": "file",
+              "Source": {
+                "Base64Data": "data:text/plain;base64,aGVsbG8=",
+                "MimeType": ""
+              },
+              "Detail": ""
+            }
+          ],
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 11
+      }
+    }
+  },
+  {
+    "name": "responses-raw-json-metadata-tool-output-gpt-4o-mini",
+    "request_body": "{\"model\":\"gpt-4o-mini\",\"input\":[{\"type\":\"message\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Hello\"}]},{\"type\":\"function_call\",\"call_id\":\"a\",\"name\":\"weather\",\"arguments\":\"{\\\"city\\\":\\\"Paris\\\"}\"},{\"type\":\"function_call_output\",\"call_id\":\"a\",\"output\":\"20°C\"}],\"instructions\":\"System instruction\",\"metadata\":{\"user\":\"Ada\",\"correlation\":7},\"tools\":[{\"type\":\"function\",\"name\":\"weather\",\"parameters\":{\"type\":\"object\"}}],\"tool_choice\":{\"type\":\"function\",\"name\":\"weather\"},\"text\":{\"format\":{\"type\":\"json_object\"}},\"max_output_tokens\":64}",
+    "input": {
+      "kind": "token_request",
+      "from": "responses",
+      "request": {
+        "model": "gpt-4o-mini",
+        "input": [
+          {
+            "type": "message",
+            "role": "user",
+            "content": [
+              {
+                "type": "input_text",
+                "text": "Hello"
+              }
+            ]
+          },
+          {
+            "type": "function_call",
+            "call_id": "a",
+            "name": "weather",
+            "arguments": "{\"city\":\"Paris\"}"
+          },
+          {
+            "type": "function_call_output",
+            "call_id": "a",
+            "output": "20°C"
+          }
+        ],
+        "instructions": "System instruction",
+        "metadata": {
+          "user": "Ada",
+          "correlation": 7
+        },
+        "tools": [
+          {
+            "type": "function",
+            "name": "weather",
+            "parameters": {
+              "type": "object"
+            }
+          }
+        ],
+        "tool_choice": {
+          "type": "function",
+          "name": "weather"
+        },
+        "text": {
+          "format": {
+            "type": "json_object"
+          }
+        },
+        "max_output_tokens": 64
+      },
+      "request_body": "{\"model\":\"gpt-4o-mini\",\"input\":[{\"type\":\"message\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Hello\"}]},{\"type\":\"function_call\",\"call_id\":\"a\",\"name\":\"weather\",\"arguments\":\"{\\\"city\\\":\\\"Paris\\\"}\"},{\"type\":\"function_call_output\",\"call_id\":\"a\",\"output\":\"20°C\"}],\"instructions\":\"System instruction\",\"metadata\":{\"user\":\"Ada\",\"correlation\":7},\"tools\":[{\"type\":\"function\",\"name\":\"weather\",\"parameters\":{\"type\":\"object\"}}],\"tool_choice\":{\"type\":\"function\",\"name\":\"weather\"},\"text\":{\"format\":{\"type\":\"json_object\"}},\"max_output_tokens\":64}",
+      "options": {
+        "model": "gpt-4o-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 60,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 0,
+        "meta": {
+          "combine_text": "Hello\nweather\n{\"city\":\"Paris\"}\n20°C\nSystem instruction\n{\"user\":\"Ada\",\"correlation\":7}\n{\"format\":{\"type\":\"json_object\"}}\n{\"type\":\"function\",\"name\":\"weather\"}\n[{\"type\":\"function\",\"name\":\"weather\",\"parameters\":{\"type\":\"object\"}}]",
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 60
+      }
+    }
+  },
+  {
+    "name": "responses-raw-json-metadata-tool-output-claude-opus-4-7",
+    "request_body": "{\"model\":\"gpt-4o-mini\",\"input\":[{\"type\":\"message\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Hello\"}]},{\"type\":\"function_call\",\"call_id\":\"a\",\"name\":\"weather\",\"arguments\":\"{\\\"city\\\":\\\"Paris\\\"}\"},{\"type\":\"function_call_output\",\"call_id\":\"a\",\"output\":\"20°C\"}],\"instructions\":\"System instruction\",\"metadata\":{\"user\":\"Ada\",\"correlation\":7},\"tools\":[{\"type\":\"function\",\"name\":\"weather\",\"parameters\":{\"type\":\"object\"}}],\"tool_choice\":{\"type\":\"function\",\"name\":\"weather\"},\"text\":{\"format\":{\"type\":\"json_object\"}},\"max_output_tokens\":64}",
+    "input": {
+      "kind": "token_request",
+      "from": "responses",
+      "request": {
+        "model": "gpt-4o-mini",
+        "input": [
+          {
+            "type": "message",
+            "role": "user",
+            "content": [
+              {
+                "type": "input_text",
+                "text": "Hello"
+              }
+            ]
+          },
+          {
+            "type": "function_call",
+            "call_id": "a",
+            "name": "weather",
+            "arguments": "{\"city\":\"Paris\"}"
+          },
+          {
+            "type": "function_call_output",
+            "call_id": "a",
+            "output": "20°C"
+          }
+        ],
+        "instructions": "System instruction",
+        "metadata": {
+          "user": "Ada",
+          "correlation": 7
+        },
+        "tools": [
+          {
+            "type": "function",
+            "name": "weather",
+            "parameters": {
+              "type": "object"
+            }
+          }
+        ],
+        "tool_choice": {
+          "type": "function",
+          "name": "weather"
+        },
+        "text": {
+          "format": {
+            "type": "json_object"
+          }
+        },
+        "max_output_tokens": 64
+      },
+      "request_body": "{\"model\":\"gpt-4o-mini\",\"input\":[{\"type\":\"message\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Hello\"}]},{\"type\":\"function_call\",\"call_id\":\"a\",\"name\":\"weather\",\"arguments\":\"{\\\"city\\\":\\\"Paris\\\"}\"},{\"type\":\"function_call_output\",\"call_id\":\"a\",\"output\":\"20°C\"}],\"instructions\":\"System instruction\",\"metadata\":{\"user\":\"Ada\",\"correlation\":7},\"tools\":[{\"type\":\"function\",\"name\":\"weather\",\"parameters\":{\"type\":\"object\"}}],\"tool_choice\":{\"type\":\"function\",\"name\":\"weather\"},\"text\":{\"format\":{\"type\":\"json_object\"}},\"max_output_tokens\":64}",
+      "options": {
+        "model": "claude-opus-4-7"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 126,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 0,
+        "meta": {
+          "combine_text": "Hello\nweather\n{\"city\":\"Paris\"}\n20°C\nSystem instruction\n{\"user\":\"Ada\",\"correlation\":7}\n{\"format\":{\"type\":\"json_object\"}}\n{\"type\":\"function\",\"name\":\"weather\"}\n[{\"type\":\"function\",\"name\":\"weather\",\"parameters\":{\"type\":\"object\"}}]",
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 126
+      }
+    }
+  },
+  {
+    "name": "responses-raw-json-metadata-tool-output-gemini-2.0-flash",
+    "request_body": "{\"model\":\"gpt-4o-mini\",\"input\":[{\"type\":\"message\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Hello\"}]},{\"type\":\"function_call\",\"call_id\":\"a\",\"name\":\"weather\",\"arguments\":\"{\\\"city\\\":\\\"Paris\\\"}\"},{\"type\":\"function_call_output\",\"call_id\":\"a\",\"output\":\"20°C\"}],\"instructions\":\"System instruction\",\"metadata\":{\"user\":\"Ada\",\"correlation\":7},\"tools\":[{\"type\":\"function\",\"name\":\"weather\",\"parameters\":{\"type\":\"object\"}}],\"tool_choice\":{\"type\":\"function\",\"name\":\"weather\"},\"text\":{\"format\":{\"type\":\"json_object\"}},\"max_output_tokens\":64}",
+    "input": {
+      "kind": "token_request",
+      "from": "responses",
+      "request": {
+        "model": "gpt-4o-mini",
+        "input": [
+          {
+            "type": "message",
+            "role": "user",
+            "content": [
+              {
+                "type": "input_text",
+                "text": "Hello"
+              }
+            ]
+          },
+          {
+            "type": "function_call",
+            "call_id": "a",
+            "name": "weather",
+            "arguments": "{\"city\":\"Paris\"}"
+          },
+          {
+            "type": "function_call_output",
+            "call_id": "a",
+            "output": "20°C"
+          }
+        ],
+        "instructions": "System instruction",
+        "metadata": {
+          "user": "Ada",
+          "correlation": 7
+        },
+        "tools": [
+          {
+            "type": "function",
+            "name": "weather",
+            "parameters": {
+              "type": "object"
+            }
+          }
+        ],
+        "tool_choice": {
+          "type": "function",
+          "name": "weather"
+        },
+        "text": {
+          "format": {
+            "type": "json_object"
+          }
+        },
+        "max_output_tokens": 64
+      },
+      "request_body": "{\"model\":\"gpt-4o-mini\",\"input\":[{\"type\":\"message\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Hello\"}]},{\"type\":\"function_call\",\"call_id\":\"a\",\"name\":\"weather\",\"arguments\":\"{\\\"city\\\":\\\"Paris\\\"}\"},{\"type\":\"function_call_output\",\"call_id\":\"a\",\"output\":\"20°C\"}],\"instructions\":\"System instruction\",\"metadata\":{\"user\":\"Ada\",\"correlation\":7},\"tools\":[{\"type\":\"function\",\"name\":\"weather\",\"parameters\":{\"type\":\"object\"}}],\"tool_choice\":{\"type\":\"function\",\"name\":\"weather\"},\"text\":{\"format\":{\"type\":\"json_object\"}},\"max_output_tokens\":64}",
+      "options": {
+        "model": "gemini-2.0-flash"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 92,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 0,
+        "meta": {
+          "combine_text": "Hello\nweather\n{\"city\":\"Paris\"}\n20°C\nSystem instruction\n{\"user\":\"Ada\",\"correlation\":7}\n{\"format\":{\"type\":\"json_object\"}}\n{\"type\":\"function\",\"name\":\"weather\"}\n[{\"type\":\"function\",\"name\":\"weather\",\"parameters\":{\"type\":\"object\"}}]",
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 92
+      }
+    }
+  },
+  {
+    "name": "responses-image-url-and-file-url-gpt-4o-mini",
+    "request_body": "{\"model\":\"gpt-4o-mini\",\"input\":[{\"type\":\"message\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Describe\"},{\"type\":\"input_image\",\"image_url\":\"https://example.invalid/image.png\",\"detail\":\"low\"},{\"type\":\"input_file\",\"file_url\":\"https://example.invalid/file.pdf\"}]}],\"max_output_tokens\":64}",
+    "input": {
+      "kind": "token_request",
+      "from": "responses",
+      "request": {
+        "model": "gpt-4o-mini",
+        "input": [
+          {
+            "type": "message",
+            "role": "user",
+            "content": [
+              {
+                "type": "input_text",
+                "text": "Describe"
+              },
+              {
+                "type": "input_image",
+                "image_url": "https://example.invalid/image.png",
+                "detail": "low"
+              },
+              {
+                "type": "input_file",
+                "file_url": "https://example.invalid/file.pdf"
+              }
+            ]
+          }
+        ],
+        "max_output_tokens": 64
+      },
+      "request_body": "{\"model\":\"gpt-4o-mini\",\"input\":[{\"type\":\"message\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Describe\"},{\"type\":\"input_image\",\"image_url\":\"https://example.invalid/image.png\",\"detail\":\"low\"},{\"type\":\"input_file\",\"file_url\":\"https://example.invalid/file.pdf\"}]}],\"max_output_tokens\":64}",
+      "options": {
+        "model": "gpt-4o-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 1,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 0,
+        "meta": {
+          "combine_text": "Describe",
+          "files": [
+            {
+              "FileType": "image",
+              "Source": {
+                "URL": "https://example.invalid/image.png"
+              },
+              "Detail": ""
+            },
+            {
+              "FileType": "file",
+              "Source": {
+                "URL": "https://example.invalid/file.pdf"
+              },
+              "Detail": ""
+            }
+          ],
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 1
+      }
+    }
+  },
+  {
+    "name": "responses-image-url-and-file-url-claude-opus-4-7",
+    "request_body": "{\"model\":\"gpt-4o-mini\",\"input\":[{\"type\":\"message\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Describe\"},{\"type\":\"input_image\",\"image_url\":\"https://example.invalid/image.png\",\"detail\":\"low\"},{\"type\":\"input_file\",\"file_url\":\"https://example.invalid/file.pdf\"}]}],\"max_output_tokens\":64}",
+    "input": {
+      "kind": "token_request",
+      "from": "responses",
+      "request": {
+        "model": "gpt-4o-mini",
+        "input": [
+          {
+            "type": "message",
+            "role": "user",
+            "content": [
+              {
+                "type": "input_text",
+                "text": "Describe"
+              },
+              {
+                "type": "input_image",
+                "image_url": "https://example.invalid/image.png",
+                "detail": "low"
+              },
+              {
+                "type": "input_file",
+                "file_url": "https://example.invalid/file.pdf"
+              }
+            ]
+          }
+        ],
+        "max_output_tokens": 64
+      },
+      "request_body": "{\"model\":\"gpt-4o-mini\",\"input\":[{\"type\":\"message\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Describe\"},{\"type\":\"input_image\",\"image_url\":\"https://example.invalid/image.png\",\"detail\":\"low\"},{\"type\":\"input_file\",\"file_url\":\"https://example.invalid/file.pdf\"}]}],\"max_output_tokens\":64}",
+      "options": {
+        "model": "claude-opus-4-7"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 2,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 0,
+        "meta": {
+          "combine_text": "Describe",
+          "files": [
+            {
+              "FileType": "image",
+              "Source": {
+                "URL": "https://example.invalid/image.png"
+              },
+              "Detail": ""
+            },
+            {
+              "FileType": "file",
+              "Source": {
+                "URL": "https://example.invalid/file.pdf"
+              },
+              "Detail": ""
+            }
+          ],
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 2
+      }
+    }
+  },
+  {
+    "name": "responses-image-url-and-file-url-gemini-2.0-flash",
+    "request_body": "{\"model\":\"gpt-4o-mini\",\"input\":[{\"type\":\"message\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Describe\"},{\"type\":\"input_image\",\"image_url\":\"https://example.invalid/image.png\",\"detail\":\"low\"},{\"type\":\"input_file\",\"file_url\":\"https://example.invalid/file.pdf\"}]}],\"max_output_tokens\":64}",
+    "input": {
+      "kind": "token_request",
+      "from": "responses",
+      "request": {
+        "model": "gpt-4o-mini",
+        "input": [
+          {
+            "type": "message",
+            "role": "user",
+            "content": [
+              {
+                "type": "input_text",
+                "text": "Describe"
+              },
+              {
+                "type": "input_image",
+                "image_url": "https://example.invalid/image.png",
+                "detail": "low"
+              },
+              {
+                "type": "input_file",
+                "file_url": "https://example.invalid/file.pdf"
+              }
+            ]
+          }
+        ],
+        "max_output_tokens": 64
+      },
+      "request_body": "{\"model\":\"gpt-4o-mini\",\"input\":[{\"type\":\"message\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Describe\"},{\"type\":\"input_image\",\"image_url\":\"https://example.invalid/image.png\",\"detail\":\"low\"},{\"type\":\"input_file\",\"file_url\":\"https://example.invalid/file.pdf\"}]}],\"max_output_tokens\":64}",
+      "options": {
+        "model": "gemini-2.0-flash"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 1,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 0,
+        "meta": {
+          "combine_text": "Describe",
+          "files": [
+            {
+              "FileType": "image",
+              "Source": {
+                "URL": "https://example.invalid/image.png"
+              },
+              "Detail": ""
+            },
+            {
+              "FileType": "file",
+              "Source": {
+                "URL": "https://example.invalid/file.pdf"
+              },
+              "Detail": ""
+            }
+          ],
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 1
+      }
+    }
+  },
+  {
+    "name": "claude-tool-reasoning-replay-gpt-4o-mini",
+    "request_body": "{\"model\":\"claude-sonnet-4-20250514\",\"system\":[{\"type\":\"text\",\"text\":\"First system\"},{\"type\":\"text\",\"text\":\"Second system\"}],\"messages\":[{\"role\":\"user\",\"content\":\"Call a tool\"},{\"role\":\"assistant\",\"content\":[{\"type\":\"thinking\",\"thinking\":\"Reasoning\",\"signature\":\"signature\"},{\"type\":\"tool_use\",\"id\":\"a\",\"name\":\"weather\",\"input\":{\"city\":\"Paris\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"a\",\"content\":[{\"type\":\"text\",\"text\":\"20°C\"},{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"media_type\":\"image/png\",\"data\":\"aGVsbG8=\"}}]}]}],\"tools\":[{\"name\":\"weather\",\"description\":\"Read weather\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"city\":{\"type\":\"string\"}}}}],\"max_tokens\":64}",
+    "input": {
+      "kind": "token_request",
+      "from": "claude",
+      "request": {
+        "model": "claude-sonnet-4-20250514",
+        "system": [
+          {
+            "type": "text",
+            "text": "First system"
+          },
+          {
+            "type": "text",
+            "text": "Second system"
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Call a tool"
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "thinking",
+                "thinking": "Reasoning",
+                "signature": "signature"
+              },
+              {
+                "type": "tool_use",
+                "id": "a",
+                "name": "weather",
+                "input": {
+                  "city": "Paris"
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "tool_result",
+                "tool_use_id": "a",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "20°C"
+                  },
+                  {
+                    "type": "image",
+                    "source": {
+                      "type": "base64",
+                      "media_type": "image/png",
+                      "data": "aGVsbG8="
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "tools": [
+          {
+            "name": "weather",
+            "description": "Read weather",
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        ],
+        "max_tokens": 64
+      },
+      "request_body": "{\"model\":\"claude-sonnet-4-20250514\",\"system\":[{\"type\":\"text\",\"text\":\"First system\"},{\"type\":\"text\",\"text\":\"Second system\"}],\"messages\":[{\"role\":\"user\",\"content\":\"Call a tool\"},{\"role\":\"assistant\",\"content\":[{\"type\":\"thinking\",\"thinking\":\"Reasoning\",\"signature\":\"signature\"},{\"type\":\"tool_use\",\"id\":\"a\",\"name\":\"weather\",\"input\":{\"city\":\"Paris\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"a\",\"content\":[{\"type\":\"text\",\"text\":\"20°C\"},{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"media_type\":\"image/png\",\"data\":\"aGVsbG8=\"}}]}]}],\"tools\":[{\"name\":\"weather\",\"description\":\"Read weather\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"city\":{\"type\":\"string\"}}}}],\"max_tokens\":64}",
+      "options": {
+        "model": "gpt-4o-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 45,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 0,
+        "meta": {
+          "token_type": "tokenizer",
+          "combine_text": "First system\nSecond system\nuser\nCall a tool\nassistant\nweather\n{\"city\":\"Paris\"}\nuser\n20°C\nweather\nRead weather\n{\"properties\":{\"city\":{\"type\":\"string\"}},\"type\":\"object\"}",
+          "tools_count": 1,
+          "messages_count": 3,
+          "files": [
+            {
+              "FileType": "image",
+              "Source": {
+                "Base64Data": "aGVsbG8=",
+                "MimeType": "image/png"
+              },
+              "Detail": ""
+            }
+          ],
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 45
+      }
+    }
+  },
+  {
+    "name": "claude-tool-reasoning-replay-claude-opus-4-7",
+    "request_body": "{\"model\":\"claude-sonnet-4-20250514\",\"system\":[{\"type\":\"text\",\"text\":\"First system\"},{\"type\":\"text\",\"text\":\"Second system\"}],\"messages\":[{\"role\":\"user\",\"content\":\"Call a tool\"},{\"role\":\"assistant\",\"content\":[{\"type\":\"thinking\",\"thinking\":\"Reasoning\",\"signature\":\"signature\"},{\"type\":\"tool_use\",\"id\":\"a\",\"name\":\"weather\",\"input\":{\"city\":\"Paris\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"a\",\"content\":[{\"type\":\"text\",\"text\":\"20°C\"},{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"media_type\":\"image/png\",\"data\":\"aGVsbG8=\"}}]}]}],\"tools\":[{\"name\":\"weather\",\"description\":\"Read weather\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"city\":{\"type\":\"string\"}}}}],\"max_tokens\":64}",
+    "input": {
+      "kind": "token_request",
+      "from": "claude",
+      "request": {
+        "model": "claude-sonnet-4-20250514",
+        "system": [
+          {
+            "type": "text",
+            "text": "First system"
+          },
+          {
+            "type": "text",
+            "text": "Second system"
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Call a tool"
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "thinking",
+                "thinking": "Reasoning",
+                "signature": "signature"
+              },
+              {
+                "type": "tool_use",
+                "id": "a",
+                "name": "weather",
+                "input": {
+                  "city": "Paris"
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "tool_result",
+                "tool_use_id": "a",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "20°C"
+                  },
+                  {
+                    "type": "image",
+                    "source": {
+                      "type": "base64",
+                      "media_type": "image/png",
+                      "data": "aGVsbG8="
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "tools": [
+          {
+            "name": "weather",
+            "description": "Read weather",
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        ],
+        "max_tokens": 64
+      },
+      "request_body": "{\"model\":\"claude-sonnet-4-20250514\",\"system\":[{\"type\":\"text\",\"text\":\"First system\"},{\"type\":\"text\",\"text\":\"Second system\"}],\"messages\":[{\"role\":\"user\",\"content\":\"Call a tool\"},{\"role\":\"assistant\",\"content\":[{\"type\":\"thinking\",\"thinking\":\"Reasoning\",\"signature\":\"signature\"},{\"type\":\"tool_use\",\"id\":\"a\",\"name\":\"weather\",\"input\":{\"city\":\"Paris\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"a\",\"content\":[{\"type\":\"text\",\"text\":\"20°C\"},{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"media_type\":\"image/png\",\"data\":\"aGVsbG8=\"}}]}]}],\"tools\":[{\"name\":\"weather\",\"description\":\"Read weather\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"city\":{\"type\":\"string\"}}}}],\"max_tokens\":64}",
+      "options": {
+        "model": "claude-opus-4-7"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 87,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 0,
+        "meta": {
+          "token_type": "tokenizer",
+          "combine_text": "First system\nSecond system\nuser\nCall a tool\nassistant\nweather\n{\"city\":\"Paris\"}\nuser\n20°C\nweather\nRead weather\n{\"properties\":{\"city\":{\"type\":\"string\"}},\"type\":\"object\"}",
+          "tools_count": 1,
+          "messages_count": 3,
+          "files": [
+            {
+              "FileType": "image",
+              "Source": {
+                "Base64Data": "aGVsbG8=",
+                "MimeType": "image/png"
+              },
+              "Detail": ""
+            }
+          ],
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 87
+      }
+    }
+  },
+  {
+    "name": "claude-tool-reasoning-replay-gemini-2.0-flash",
+    "request_body": "{\"model\":\"claude-sonnet-4-20250514\",\"system\":[{\"type\":\"text\",\"text\":\"First system\"},{\"type\":\"text\",\"text\":\"Second system\"}],\"messages\":[{\"role\":\"user\",\"content\":\"Call a tool\"},{\"role\":\"assistant\",\"content\":[{\"type\":\"thinking\",\"thinking\":\"Reasoning\",\"signature\":\"signature\"},{\"type\":\"tool_use\",\"id\":\"a\",\"name\":\"weather\",\"input\":{\"city\":\"Paris\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"a\",\"content\":[{\"type\":\"text\",\"text\":\"20°C\"},{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"media_type\":\"image/png\",\"data\":\"aGVsbG8=\"}}]}]}],\"tools\":[{\"name\":\"weather\",\"description\":\"Read weather\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"city\":{\"type\":\"string\"}}}}],\"max_tokens\":64}",
+    "input": {
+      "kind": "token_request",
+      "from": "claude",
+      "request": {
+        "model": "claude-sonnet-4-20250514",
+        "system": [
+          {
+            "type": "text",
+            "text": "First system"
+          },
+          {
+            "type": "text",
+            "text": "Second system"
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Call a tool"
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "thinking",
+                "thinking": "Reasoning",
+                "signature": "signature"
+              },
+              {
+                "type": "tool_use",
+                "id": "a",
+                "name": "weather",
+                "input": {
+                  "city": "Paris"
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "tool_result",
+                "tool_use_id": "a",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "20°C"
+                  },
+                  {
+                    "type": "image",
+                    "source": {
+                      "type": "base64",
+                      "media_type": "image/png",
+                      "data": "aGVsbG8="
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "tools": [
+          {
+            "name": "weather",
+            "description": "Read weather",
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        ],
+        "max_tokens": 64
+      },
+      "request_body": "{\"model\":\"claude-sonnet-4-20250514\",\"system\":[{\"type\":\"text\",\"text\":\"First system\"},{\"type\":\"text\",\"text\":\"Second system\"}],\"messages\":[{\"role\":\"user\",\"content\":\"Call a tool\"},{\"role\":\"assistant\",\"content\":[{\"type\":\"thinking\",\"thinking\":\"Reasoning\",\"signature\":\"signature\"},{\"type\":\"tool_use\",\"id\":\"a\",\"name\":\"weather\",\"input\":{\"city\":\"Paris\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"a\",\"content\":[{\"type\":\"text\",\"text\":\"20°C\"},{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"media_type\":\"image/png\",\"data\":\"aGVsbG8=\"}}]}]}],\"tools\":[{\"name\":\"weather\",\"description\":\"Read weather\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"city\":{\"type\":\"string\"}}}}],\"max_tokens\":64}",
+      "options": {
+        "model": "gemini-2.0-flash"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 61,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 0,
+        "meta": {
+          "token_type": "tokenizer",
+          "combine_text": "First system\nSecond system\nuser\nCall a tool\nassistant\nweather\n{\"city\":\"Paris\"}\nuser\n20°C\nweather\nRead weather\n{\"properties\":{\"city\":{\"type\":\"string\"}},\"type\":\"object\"}",
+          "tools_count": 1,
+          "messages_count": 3,
+          "files": [
+            {
+              "FileType": "image",
+              "Source": {
+                "Base64Data": "aGVsbG8=",
+                "MimeType": "image/png"
+              },
+              "Detail": ""
+            }
+          ],
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 61
+      }
+    }
+  },
+  {
+    "name": "claude-media-and-text-documents-gpt-4o-mini",
+    "request_body": "{\"model\":\"claude-sonnet-4-20250514\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Look\"},{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"media_type\":\"image/png\",\"data\":\"aGVsbG8=\"}},{\"type\":\"document\",\"source\":{\"type\":\"text\",\"media_type\":\"text/plain\",\"data\":\"Document words\"}}]}],\"max_tokens\":0}",
+    "input": {
+      "kind": "token_request",
+      "from": "claude",
+      "request": {
+        "model": "claude-sonnet-4-20250514",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Look"
+              },
+              {
+                "type": "image",
+                "source": {
+                  "type": "base64",
+                  "media_type": "image/png",
+                  "data": "aGVsbG8="
+                }
+              },
+              {
+                "type": "document",
+                "source": {
+                  "type": "text",
+                  "media_type": "text/plain",
+                  "data": "Document words"
+                }
+              }
+            ]
+          }
+        ],
+        "max_tokens": 0
+      },
+      "request_body": "{\"model\":\"claude-sonnet-4-20250514\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Look\"},{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"media_type\":\"image/png\",\"data\":\"aGVsbG8=\"}},{\"type\":\"document\",\"source\":{\"type\":\"text\",\"media_type\":\"text/plain\",\"data\":\"Document words\"}}]}],\"max_tokens\":0}",
+      "options": {
+        "model": "gpt-4o-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 3,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 0,
+        "meta": {
+          "token_type": "tokenizer",
+          "combine_text": "user\nLook",
+          "messages_count": 1,
+          "files": [
+            {
+              "FileType": "image",
+              "Source": {
+                "Base64Data": "aGVsbG8=",
+                "MimeType": "image/png"
+              },
+              "Detail": ""
+            }
+          ]
+        },
+        "text_and_message_tokens": 3
+      }
+    }
+  },
+  {
+    "name": "claude-media-and-text-documents-claude-opus-4-7",
+    "request_body": "{\"model\":\"claude-sonnet-4-20250514\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Look\"},{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"media_type\":\"image/png\",\"data\":\"aGVsbG8=\"}},{\"type\":\"document\",\"source\":{\"type\":\"text\",\"media_type\":\"text/plain\",\"data\":\"Document words\"}}]}],\"max_tokens\":0}",
+    "input": {
+      "kind": "token_request",
+      "from": "claude",
+      "request": {
+        "model": "claude-sonnet-4-20250514",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Look"
+              },
+              {
+                "type": "image",
+                "source": {
+                  "type": "base64",
+                  "media_type": "image/png",
+                  "data": "aGVsbG8="
+                }
+              },
+              {
+                "type": "document",
+                "source": {
+                  "type": "text",
+                  "media_type": "text/plain",
+                  "data": "Document words"
+                }
+              }
+            ]
+          }
+        ],
+        "max_tokens": 0
+      },
+      "request_body": "{\"model\":\"claude-sonnet-4-20250514\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Look\"},{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"media_type\":\"image/png\",\"data\":\"aGVsbG8=\"}},{\"type\":\"document\",\"source\":{\"type\":\"text\",\"media_type\":\"text/plain\",\"data\":\"Document words\"}}]}],\"max_tokens\":0}",
+      "options": {
+        "model": "claude-opus-4-7"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 5,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 0,
+        "meta": {
+          "token_type": "tokenizer",
+          "combine_text": "user\nLook",
+          "messages_count": 1,
+          "files": [
+            {
+              "FileType": "image",
+              "Source": {
+                "Base64Data": "aGVsbG8=",
+                "MimeType": "image/png"
+              },
+              "Detail": ""
+            }
+          ]
+        },
+        "text_and_message_tokens": 5
+      }
+    }
+  },
+  {
+    "name": "claude-media-and-text-documents-gemini-2.0-flash",
+    "request_body": "{\"model\":\"claude-sonnet-4-20250514\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Look\"},{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"media_type\":\"image/png\",\"data\":\"aGVsbG8=\"}},{\"type\":\"document\",\"source\":{\"type\":\"text\",\"media_type\":\"text/plain\",\"data\":\"Document words\"}}]}],\"max_tokens\":0}",
+    "input": {
+      "kind": "token_request",
+      "from": "claude",
+      "request": {
+        "model": "claude-sonnet-4-20250514",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Look"
+              },
+              {
+                "type": "image",
+                "source": {
+                  "type": "base64",
+                  "media_type": "image/png",
+                  "data": "aGVsbG8="
+                }
+              },
+              {
+                "type": "document",
+                "source": {
+                  "type": "text",
+                  "media_type": "text/plain",
+                  "data": "Document words"
+                }
+              }
+            ]
+          }
+        ],
+        "max_tokens": 0
+      },
+      "request_body": "{\"model\":\"claude-sonnet-4-20250514\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Look\"},{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"media_type\":\"image/png\",\"data\":\"aGVsbG8=\"}},{\"type\":\"document\",\"source\":{\"type\":\"text\",\"media_type\":\"text/plain\",\"data\":\"Document words\"}}]}],\"max_tokens\":0}",
+      "options": {
+        "model": "gemini-2.0-flash"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 4,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 0,
+        "meta": {
+          "token_type": "tokenizer",
+          "combine_text": "user\nLook",
+          "messages_count": 1,
+          "files": [
+            {
+              "FileType": "image",
+              "Source": {
+                "Base64Data": "aGVsbG8=",
+                "MimeType": "image/png"
+              },
+              "Detail": ""
+            }
+          ]
+        },
+        "text_and_message_tokens": 4
+      }
+    }
+  },
+  {
+    "name": "gemini-function-response-sorted-values-gpt-4o-mini",
+    "request_body": "{\"contents\":[{\"role\":\"model\",\"parts\":[{\"functionCall\":{\"name\":\"weather\",\"args\":{\"city\":\"Paris\"},\"id\":\"a\"}}]},{\"role\":\"user\",\"parts\":[{\"functionResponse\":{\"name\":\"weather\",\"response\":{\"z\":{\"temperature\":20},\"a\":\"plain unescaped text\"},\"parts\":[{\"inlineData\":{\"mimeType\":\"image/png\",\"data\":\"aGVsbG8=\"}}]}}]}],\"systemInstruction\":{\"parts\":[{\"text\":\"System\"}]},\"tools\":[{\"functionDeclarations\":[{\"name\":\"weather\",\"description\":\"Read weather\",\"parameters\":{\"type\":\"OBJECT\",\"properties\":{\"city\":{\"type\":\"STRING\"}}}}]}],\"generationConfig\":{\"maxOutputTokens\":64,\"mediaResolution\":\"MEDIA_RESOLUTION_HIGH\"}}",
+    "input": {
+      "kind": "token_request",
+      "from": "gemini",
+      "request": {
+        "contents": [
+          {
+            "role": "model",
+            "parts": [
+              {
+                "functionCall": {
+                  "name": "weather",
+                  "args": {
+                    "city": "Paris"
+                  },
+                  "id": "a"
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "parts": [
+              {
+                "functionResponse": {
+                  "name": "weather",
+                  "response": {
+                    "z": {
+                      "temperature": 20
+                    },
+                    "a": "plain unescaped text"
+                  },
+                  "parts": [
+                    {
+                      "inlineData": {
+                        "mimeType": "image/png",
+                        "data": "aGVsbG8="
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "systemInstruction": {
+          "parts": [
+            {
+              "text": "System"
+            }
+          ]
+        },
+        "tools": [
+          {
+            "functionDeclarations": [
+              {
+                "name": "weather",
+                "description": "Read weather",
+                "parameters": {
+                  "type": "OBJECT",
+                  "properties": {
+                    "city": {
+                      "type": "STRING"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 64,
+          "mediaResolution": "MEDIA_RESOLUTION_HIGH"
+        }
+      },
+      "request_body": "{\"contents\":[{\"role\":\"model\",\"parts\":[{\"functionCall\":{\"name\":\"weather\",\"args\":{\"city\":\"Paris\"},\"id\":\"a\"}}]},{\"role\":\"user\",\"parts\":[{\"functionResponse\":{\"name\":\"weather\",\"response\":{\"z\":{\"temperature\":20},\"a\":\"plain unescaped text\"},\"parts\":[{\"inlineData\":{\"mimeType\":\"image/png\",\"data\":\"aGVsbG8=\"}}]}}]}],\"systemInstruction\":{\"parts\":[{\"text\":\"System\"}]},\"tools\":[{\"functionDeclarations\":[{\"name\":\"weather\",\"description\":\"Read weather\",\"parameters\":{\"type\":\"OBJECT\",\"properties\":{\"city\":{\"type\":\"STRING\"}}}}]}],\"generationConfig\":{\"maxOutputTokens\":64,\"mediaResolution\":\"MEDIA_RESOLUTION_HIGH\"}}",
+      "options": {
+        "model": "gpt-4o-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 53,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 0,
+        "meta": {
+          "combine_text": "System\nweather\n{\"city\":\"Paris\"}\nweather\nplain unescaped text\n{\"temperature\":20}\n[{\"functionDeclarations\":[{\"name\":\"weather\",\"description\":\"Read weather\",\"parameters\":{\"type\":\"OBJECT\",\"properties\":{\"city\":{\"type\":\"STRING\"}}}}]}]",
+          "files": [
+            {
+              "FileType": "image",
+              "Source": {
+                "Base64Data": "aGVsbG8=",
+                "MimeType": "image/png"
+              },
+              "Detail": "MEDIA_RESOLUTION_HIGH"
+            }
+          ],
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 53
+      }
+    }
+  },
+  {
+    "name": "gemini-function-response-sorted-values-claude-opus-4-7",
+    "request_body": "{\"contents\":[{\"role\":\"model\",\"parts\":[{\"functionCall\":{\"name\":\"weather\",\"args\":{\"city\":\"Paris\"},\"id\":\"a\"}}]},{\"role\":\"user\",\"parts\":[{\"functionResponse\":{\"name\":\"weather\",\"response\":{\"z\":{\"temperature\":20},\"a\":\"plain unescaped text\"},\"parts\":[{\"inlineData\":{\"mimeType\":\"image/png\",\"data\":\"aGVsbG8=\"}}]}}]}],\"systemInstruction\":{\"parts\":[{\"text\":\"System\"}]},\"tools\":[{\"functionDeclarations\":[{\"name\":\"weather\",\"description\":\"Read weather\",\"parameters\":{\"type\":\"OBJECT\",\"properties\":{\"city\":{\"type\":\"STRING\"}}}}]}],\"generationConfig\":{\"maxOutputTokens\":64,\"mediaResolution\":\"MEDIA_RESOLUTION_HIGH\"}}",
+    "input": {
+      "kind": "token_request",
+      "from": "gemini",
+      "request": {
+        "contents": [
+          {
+            "role": "model",
+            "parts": [
+              {
+                "functionCall": {
+                  "name": "weather",
+                  "args": {
+                    "city": "Paris"
+                  },
+                  "id": "a"
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "parts": [
+              {
+                "functionResponse": {
+                  "name": "weather",
+                  "response": {
+                    "z": {
+                      "temperature": 20
+                    },
+                    "a": "plain unescaped text"
+                  },
+                  "parts": [
+                    {
+                      "inlineData": {
+                        "mimeType": "image/png",
+                        "data": "aGVsbG8="
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "systemInstruction": {
+          "parts": [
+            {
+              "text": "System"
+            }
+          ]
+        },
+        "tools": [
+          {
+            "functionDeclarations": [
+              {
+                "name": "weather",
+                "description": "Read weather",
+                "parameters": {
+                  "type": "OBJECT",
+                  "properties": {
+                    "city": {
+                      "type": "STRING"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 64,
+          "mediaResolution": "MEDIA_RESOLUTION_HIGH"
+        }
+      },
+      "request_body": "{\"contents\":[{\"role\":\"model\",\"parts\":[{\"functionCall\":{\"name\":\"weather\",\"args\":{\"city\":\"Paris\"},\"id\":\"a\"}}]},{\"role\":\"user\",\"parts\":[{\"functionResponse\":{\"name\":\"weather\",\"response\":{\"z\":{\"temperature\":20},\"a\":\"plain unescaped text\"},\"parts\":[{\"inlineData\":{\"mimeType\":\"image/png\",\"data\":\"aGVsbG8=\"}}]}}]}],\"systemInstruction\":{\"parts\":[{\"text\":\"System\"}]},\"tools\":[{\"functionDeclarations\":[{\"name\":\"weather\",\"description\":\"Read weather\",\"parameters\":{\"type\":\"OBJECT\",\"properties\":{\"city\":{\"type\":\"STRING\"}}}}]}],\"generationConfig\":{\"maxOutputTokens\":64,\"mediaResolution\":\"MEDIA_RESOLUTION_HIGH\"}}",
+      "options": {
+        "model": "claude-opus-4-7"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 105,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 0,
+        "meta": {
+          "combine_text": "System\nweather\n{\"city\":\"Paris\"}\nweather\nplain unescaped text\n{\"temperature\":20}\n[{\"functionDeclarations\":[{\"name\":\"weather\",\"description\":\"Read weather\",\"parameters\":{\"type\":\"OBJECT\",\"properties\":{\"city\":{\"type\":\"STRING\"}}}}]}]",
+          "files": [
+            {
+              "FileType": "image",
+              "Source": {
+                "Base64Data": "aGVsbG8=",
+                "MimeType": "image/png"
+              },
+              "Detail": "MEDIA_RESOLUTION_HIGH"
+            }
+          ],
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 105
+      }
+    }
+  },
+  {
+    "name": "gemini-function-response-sorted-values-gemini-2.0-flash",
+    "request_body": "{\"contents\":[{\"role\":\"model\",\"parts\":[{\"functionCall\":{\"name\":\"weather\",\"args\":{\"city\":\"Paris\"},\"id\":\"a\"}}]},{\"role\":\"user\",\"parts\":[{\"functionResponse\":{\"name\":\"weather\",\"response\":{\"z\":{\"temperature\":20},\"a\":\"plain unescaped text\"},\"parts\":[{\"inlineData\":{\"mimeType\":\"image/png\",\"data\":\"aGVsbG8=\"}}]}}]}],\"systemInstruction\":{\"parts\":[{\"text\":\"System\"}]},\"tools\":[{\"functionDeclarations\":[{\"name\":\"weather\",\"description\":\"Read weather\",\"parameters\":{\"type\":\"OBJECT\",\"properties\":{\"city\":{\"type\":\"STRING\"}}}}]}],\"generationConfig\":{\"maxOutputTokens\":64,\"mediaResolution\":\"MEDIA_RESOLUTION_HIGH\"}}",
+    "input": {
+      "kind": "token_request",
+      "from": "gemini",
+      "request": {
+        "contents": [
+          {
+            "role": "model",
+            "parts": [
+              {
+                "functionCall": {
+                  "name": "weather",
+                  "args": {
+                    "city": "Paris"
+                  },
+                  "id": "a"
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "parts": [
+              {
+                "functionResponse": {
+                  "name": "weather",
+                  "response": {
+                    "z": {
+                      "temperature": 20
+                    },
+                    "a": "plain unescaped text"
+                  },
+                  "parts": [
+                    {
+                      "inlineData": {
+                        "mimeType": "image/png",
+                        "data": "aGVsbG8="
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "systemInstruction": {
+          "parts": [
+            {
+              "text": "System"
+            }
+          ]
+        },
+        "tools": [
+          {
+            "functionDeclarations": [
+              {
+                "name": "weather",
+                "description": "Read weather",
+                "parameters": {
+                  "type": "OBJECT",
+                  "properties": {
+                    "city": {
+                      "type": "STRING"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 64,
+          "mediaResolution": "MEDIA_RESOLUTION_HIGH"
+        }
+      },
+      "request_body": "{\"contents\":[{\"role\":\"model\",\"parts\":[{\"functionCall\":{\"name\":\"weather\",\"args\":{\"city\":\"Paris\"},\"id\":\"a\"}}]},{\"role\":\"user\",\"parts\":[{\"functionResponse\":{\"name\":\"weather\",\"response\":{\"z\":{\"temperature\":20},\"a\":\"plain unescaped text\"},\"parts\":[{\"inlineData\":{\"mimeType\":\"image/png\",\"data\":\"aGVsbG8=\"}}]}}]}],\"systemInstruction\":{\"parts\":[{\"text\":\"System\"}]},\"tools\":[{\"functionDeclarations\":[{\"name\":\"weather\",\"description\":\"Read weather\",\"parameters\":{\"type\":\"OBJECT\",\"properties\":{\"city\":{\"type\":\"STRING\"}}}}]}],\"generationConfig\":{\"maxOutputTokens\":64,\"mediaResolution\":\"MEDIA_RESOLUTION_HIGH\"}}",
+      "options": {
+        "model": "gemini-2.0-flash"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 76,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 0,
+        "meta": {
+          "combine_text": "System\nweather\n{\"city\":\"Paris\"}\nweather\nplain unescaped text\n{\"temperature\":20}\n[{\"functionDeclarations\":[{\"name\":\"weather\",\"description\":\"Read weather\",\"parameters\":{\"type\":\"OBJECT\",\"properties\":{\"city\":{\"type\":\"STRING\"}}}}]}]",
+          "files": [
+            {
+              "FileType": "image",
+              "Source": {
+                "Base64Data": "aGVsbG8=",
+                "MimeType": "image/png"
+              },
+              "Detail": "MEDIA_RESOLUTION_HIGH"
+            }
+          ],
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 76
+      }
+    }
+  },
+  {
+    "name": "gemini-inline-and-file-media-gpt-4o-mini",
+    "request_body": "{\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Images\"},{\"inlineData\":{\"mimeType\":\"image/png\",\"data\":\"aGVsbG8=\"},\"mediaResolution\":\"MEDIA_RESOLUTION_LOW\"},{\"fileData\":{\"mimeType\":\"image/png\",\"fileUri\":\"https://example.invalid/img.png\"}},{\"inlineData\":{\"mimeType\":\"audio/wav\",\"data\":\"aGVsbG8=\"}}]}],\"generationConfig\":{\"max_output_tokens\":0,\"maxOutputTokens\":64}}",
+    "input": {
+      "kind": "token_request",
+      "from": "gemini",
+      "request": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Images"
+              },
+              {
+                "inlineData": {
+                  "mimeType": "image/png",
+                  "data": "aGVsbG8="
+                },
+                "mediaResolution": "MEDIA_RESOLUTION_LOW"
+              },
+              {
+                "fileData": {
+                  "mimeType": "image/png",
+                  "fileUri": "https://example.invalid/img.png"
+                }
+              },
+              {
+                "inlineData": {
+                  "mimeType": "audio/wav",
+                  "data": "aGVsbG8="
+                }
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "max_output_tokens": 0,
+          "maxOutputTokens": 64
+        }
+      },
+      "request_body": "{\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Images\"},{\"inlineData\":{\"mimeType\":\"image/png\",\"data\":\"aGVsbG8=\"},\"mediaResolution\":\"MEDIA_RESOLUTION_LOW\"},{\"fileData\":{\"mimeType\":\"image/png\",\"fileUri\":\"https://example.invalid/img.png\"}},{\"inlineData\":{\"mimeType\":\"audio/wav\",\"data\":\"aGVsbG8=\"}}]}],\"generationConfig\":{\"max_output_tokens\":0,\"maxOutputTokens\":64}}",
+      "options": {
+        "model": "gpt-4o-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 1,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 0,
+        "meta": {
+          "combine_text": "Images",
+          "files": [
+            {
+              "FileType": "image",
+              "Source": {
+                "Base64Data": "aGVsbG8=",
+                "MimeType": "image/png"
+              },
+              "Detail": ""
+            },
+            {
+              "FileType": "audio",
+              "Source": {
+                "Base64Data": "aGVsbG8=",
+                "MimeType": "audio/wav"
+              },
+              "Detail": ""
+            }
+          ]
+        },
+        "text_and_message_tokens": 1
+      }
+    }
+  },
+  {
+    "name": "gemini-inline-and-file-media-claude-opus-4-7",
+    "request_body": "{\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Images\"},{\"inlineData\":{\"mimeType\":\"image/png\",\"data\":\"aGVsbG8=\"},\"mediaResolution\":\"MEDIA_RESOLUTION_LOW\"},{\"fileData\":{\"mimeType\":\"image/png\",\"fileUri\":\"https://example.invalid/img.png\"}},{\"inlineData\":{\"mimeType\":\"audio/wav\",\"data\":\"aGVsbG8=\"}}]}],\"generationConfig\":{\"max_output_tokens\":0,\"maxOutputTokens\":64}}",
+    "input": {
+      "kind": "token_request",
+      "from": "gemini",
+      "request": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Images"
+              },
+              {
+                "inlineData": {
+                  "mimeType": "image/png",
+                  "data": "aGVsbG8="
+                },
+                "mediaResolution": "MEDIA_RESOLUTION_LOW"
+              },
+              {
+                "fileData": {
+                  "mimeType": "image/png",
+                  "fileUri": "https://example.invalid/img.png"
+                }
+              },
+              {
+                "inlineData": {
+                  "mimeType": "audio/wav",
+                  "data": "aGVsbG8="
+                }
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "max_output_tokens": 0,
+          "maxOutputTokens": 64
+        }
+      },
+      "request_body": "{\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Images\"},{\"inlineData\":{\"mimeType\":\"image/png\",\"data\":\"aGVsbG8=\"},\"mediaResolution\":\"MEDIA_RESOLUTION_LOW\"},{\"fileData\":{\"mimeType\":\"image/png\",\"fileUri\":\"https://example.invalid/img.png\"}},{\"inlineData\":{\"mimeType\":\"audio/wav\",\"data\":\"aGVsbG8=\"}}]}],\"generationConfig\":{\"max_output_tokens\":0,\"maxOutputTokens\":64}}",
+      "options": {
+        "model": "claude-opus-4-7"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 2,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 0,
+        "meta": {
+          "combine_text": "Images",
+          "files": [
+            {
+              "FileType": "image",
+              "Source": {
+                "Base64Data": "aGVsbG8=",
+                "MimeType": "image/png"
+              },
+              "Detail": ""
+            },
+            {
+              "FileType": "audio",
+              "Source": {
+                "Base64Data": "aGVsbG8=",
+                "MimeType": "audio/wav"
+              },
+              "Detail": ""
+            }
+          ]
+        },
+        "text_and_message_tokens": 2
+      }
+    }
+  },
+  {
+    "name": "gemini-inline-and-file-media-gemini-2.0-flash",
+    "request_body": "{\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Images\"},{\"inlineData\":{\"mimeType\":\"image/png\",\"data\":\"aGVsbG8=\"},\"mediaResolution\":\"MEDIA_RESOLUTION_LOW\"},{\"fileData\":{\"mimeType\":\"image/png\",\"fileUri\":\"https://example.invalid/img.png\"}},{\"inlineData\":{\"mimeType\":\"audio/wav\",\"data\":\"aGVsbG8=\"}}]}],\"generationConfig\":{\"max_output_tokens\":0,\"maxOutputTokens\":64}}",
+    "input": {
+      "kind": "token_request",
+      "from": "gemini",
+      "request": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Images"
+              },
+              {
+                "inlineData": {
+                  "mimeType": "image/png",
+                  "data": "aGVsbG8="
+                },
+                "mediaResolution": "MEDIA_RESOLUTION_LOW"
+              },
+              {
+                "fileData": {
+                  "mimeType": "image/png",
+                  "fileUri": "https://example.invalid/img.png"
+                }
+              },
+              {
+                "inlineData": {
+                  "mimeType": "audio/wav",
+                  "data": "aGVsbG8="
+                }
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "max_output_tokens": 0,
+          "maxOutputTokens": 64
+        }
+      },
+      "request_body": "{\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Images\"},{\"inlineData\":{\"mimeType\":\"image/png\",\"data\":\"aGVsbG8=\"},\"mediaResolution\":\"MEDIA_RESOLUTION_LOW\"},{\"fileData\":{\"mimeType\":\"image/png\",\"fileUri\":\"https://example.invalid/img.png\"}},{\"inlineData\":{\"mimeType\":\"audio/wav\",\"data\":\"aGVsbG8=\"}}]}],\"generationConfig\":{\"max_output_tokens\":0,\"maxOutputTokens\":64}}",
+      "options": {
+        "model": "gemini-2.0-flash"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 1,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 0,
+        "meta": {
+          "combine_text": "Images",
+          "files": [
+            {
+              "FileType": "image",
+              "Source": {
+                "Base64Data": "aGVsbG8=",
+                "MimeType": "image/png"
+              },
+              "Detail": ""
+            },
+            {
+              "FileType": "audio",
+              "Source": {
+                "Base64Data": "aGVsbG8=",
+                "MimeType": "audio/wav"
+              },
+              "Detail": ""
+            }
+          ]
+        },
+        "text_and_message_tokens": 1
+      }
+    }
+  },
+  {
+    "name": "responses-raw-json-whitespace-order-gpt-4o-mini",
+    "request_body": "{\"model\":\"gpt-4o-mini\",\"input\":\"Hello\",\"metadata\": { \"z\": 7, \"a\": \"<>&\" },\"tools\": [ { \"parameters\": { \"z\": true, \"a\": false }, \"name\": \"weather\", \"type\": \"function\" } ],\"tool_choice\": { \"name\": \"weather\", \"type\": \"function\" },\"max_output_tokens\":64}",
+    "input": {
+      "kind": "token_request",
+      "from": "responses",
+      "request": {
+        "model": "gpt-4o-mini",
+        "input": "Hello",
+        "metadata": {
+          "z": 7,
+          "a": "<>&"
+        },
+        "tools": [
+          {
+            "parameters": {
+              "z": true,
+              "a": false
+            },
+            "name": "weather",
+            "type": "function"
+          }
+        ],
+        "tool_choice": {
+          "name": "weather",
+          "type": "function"
+        },
+        "max_output_tokens": 64
+      },
+      "request_body": "{\"model\":\"gpt-4o-mini\",\"input\":\"Hello\",\"metadata\": { \"z\": 7, \"a\": \"<>&\" },\"tools\": [ { \"parameters\": { \"z\": true, \"a\": false }, \"name\": \"weather\", \"type\": \"function\" } ],\"tool_choice\": { \"name\": \"weather\", \"type\": \"function\" },\"max_output_tokens\":64}",
+      "options": {
+        "model": "gpt-4o-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 60,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 0,
+        "meta": {
+          "combine_text": "Hello\n{ \"z\": 7, \"a\": \"<>&\" }\n{ \"name\": \"weather\", \"type\": \"function\" }\n[ { \"parameters\": { \"z\": true, \"a\": false }, \"name\": \"weather\", \"type\": \"function\" } ]",
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 60
+      }
+    }
+  },
+  {
+    "name": "responses-raw-json-whitespace-order-claude-opus-4-7",
+    "request_body": "{\"model\":\"gpt-4o-mini\",\"input\":\"Hello\",\"metadata\": { \"z\": 7, \"a\": \"<>&\" },\"tools\": [ { \"parameters\": { \"z\": true, \"a\": false }, \"name\": \"weather\", \"type\": \"function\" } ],\"tool_choice\": { \"name\": \"weather\", \"type\": \"function\" },\"max_output_tokens\":64}",
+    "input": {
+      "kind": "token_request",
+      "from": "responses",
+      "request": {
+        "model": "gpt-4o-mini",
+        "input": "Hello",
+        "metadata": {
+          "z": 7,
+          "a": "<>&"
+        },
+        "tools": [
+          {
+            "parameters": {
+              "z": true,
+              "a": false
+            },
+            "name": "weather",
+            "type": "function"
+          }
+        ],
+        "tool_choice": {
+          "name": "weather",
+          "type": "function"
+        },
+        "max_output_tokens": 64
+      },
+      "request_body": "{\"model\":\"gpt-4o-mini\",\"input\":\"Hello\",\"metadata\": { \"z\": 7, \"a\": \"<>&\" },\"tools\": [ { \"parameters\": { \"z\": true, \"a\": false }, \"name\": \"weather\", \"type\": \"function\" } ],\"tool_choice\": { \"name\": \"weather\", \"type\": \"function\" },\"max_output_tokens\":64}",
+      "options": {
+        "model": "claude-opus-4-7"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 90,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 0,
+        "meta": {
+          "combine_text": "Hello\n{ \"z\": 7, \"a\": \"<>&\" }\n{ \"name\": \"weather\", \"type\": \"function\" }\n[ { \"parameters\": { \"z\": true, \"a\": false }, \"name\": \"weather\", \"type\": \"function\" } ]",
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 90
+      }
+    }
+  },
+  {
+    "name": "responses-raw-json-whitespace-order-gemini-2.0-flash",
+    "request_body": "{\"model\":\"gpt-4o-mini\",\"input\":\"Hello\",\"metadata\": { \"z\": 7, \"a\": \"<>&\" },\"tools\": [ { \"parameters\": { \"z\": true, \"a\": false }, \"name\": \"weather\", \"type\": \"function\" } ],\"tool_choice\": { \"name\": \"weather\", \"type\": \"function\" },\"max_output_tokens\":64}",
+    "input": {
+      "kind": "token_request",
+      "from": "responses",
+      "request": {
+        "model": "gpt-4o-mini",
+        "input": "Hello",
+        "metadata": {
+          "z": 7,
+          "a": "<>&"
+        },
+        "tools": [
+          {
+            "parameters": {
+              "z": true,
+              "a": false
+            },
+            "name": "weather",
+            "type": "function"
+          }
+        ],
+        "tool_choice": {
+          "name": "weather",
+          "type": "function"
+        },
+        "max_output_tokens": 64
+      },
+      "request_body": "{\"model\":\"gpt-4o-mini\",\"input\":\"Hello\",\"metadata\": { \"z\": 7, \"a\": \"<>&\" },\"tools\": [ { \"parameters\": { \"z\": true, \"a\": false }, \"name\": \"weather\", \"type\": \"function\" } ],\"tool_choice\": { \"name\": \"weather\", \"type\": \"function\" },\"max_output_tokens\":64}",
+      "options": {
+        "model": "gemini-2.0-flash"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 63,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 0,
+        "meta": {
+          "combine_text": "Hello\n{ \"z\": 7, \"a\": \"<>&\" }\n{ \"name\": \"weather\", \"type\": \"function\" }\n[ { \"parameters\": { \"z\": true, \"a\": false }, \"name\": \"weather\", \"type\": \"function\" } ]",
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 63
+      }
+    }
+  },
+  {
+    "name": "gemini-raw-gemini-tool-whitespace-gpt-4o-mini",
+    "request_body": "{\"contents\":[{\"parts\":[{\"text\":\"Hello\"}],\"role\":\"user\"}],\"tools\": [ { \"functionDeclarations\": [ { \"description\": \"<>&\", \"name\": \"weather\", \"parameters\": { \"properties\": { \"city\": { \"type\": \"STRING\" } }, \"type\": \"OBJECT\" } } ] } ],\"generationConfig\":{\"maxOutputTokens\":64}}",
+    "input": {
+      "kind": "token_request",
+      "from": "gemini",
+      "request": {
+        "contents": [
+          {
+            "parts": [
+              {
+                "text": "Hello"
+              }
+            ],
+            "role": "user"
+          }
+        ],
+        "tools": [
+          {
+            "functionDeclarations": [
+              {
+                "description": "<>&",
+                "name": "weather",
+                "parameters": {
+                  "properties": {
+                    "city": {
+                      "type": "STRING"
+                    }
+                  },
+                  "type": "OBJECT"
+                }
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 64
+        }
+      },
+      "request_body": "{\"contents\":[{\"parts\":[{\"text\":\"Hello\"}],\"role\":\"user\"}],\"tools\": [ { \"functionDeclarations\": [ { \"description\": \"<>&\", \"name\": \"weather\", \"parameters\": { \"properties\": { \"city\": { \"type\": \"STRING\" } }, \"type\": \"OBJECT\" } } ] } ],\"generationConfig\":{\"maxOutputTokens\":64}}",
+      "options": {
+        "model": "gpt-4o-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 53,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 0,
+        "meta": {
+          "combine_text": "Hello\n[ { \"functionDeclarations\": [ { \"description\": \"<>&\", \"name\": \"weather\", \"parameters\": { \"properties\": { \"city\": { \"type\": \"STRING\" } }, \"type\": \"OBJECT\" } } ] } ]",
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 53
+      }
+    }
+  },
+  {
+    "name": "gemini-raw-gemini-tool-whitespace-claude-opus-4-7",
+    "request_body": "{\"contents\":[{\"parts\":[{\"text\":\"Hello\"}],\"role\":\"user\"}],\"tools\": [ { \"functionDeclarations\": [ { \"description\": \"<>&\", \"name\": \"weather\", \"parameters\": { \"properties\": { \"city\": { \"type\": \"STRING\" } }, \"type\": \"OBJECT\" } } ] } ],\"generationConfig\":{\"maxOutputTokens\":64}}",
+    "input": {
+      "kind": "token_request",
+      "from": "gemini",
+      "request": {
+        "contents": [
+          {
+            "parts": [
+              {
+                "text": "Hello"
+              }
+            ],
+            "role": "user"
+          }
+        ],
+        "tools": [
+          {
+            "functionDeclarations": [
+              {
+                "description": "<>&",
+                "name": "weather",
+                "parameters": {
+                  "properties": {
+                    "city": {
+                      "type": "STRING"
+                    }
+                  },
+                  "type": "OBJECT"
+                }
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 64
+        }
+      },
+      "request_body": "{\"contents\":[{\"parts\":[{\"text\":\"Hello\"}],\"role\":\"user\"}],\"tools\": [ { \"functionDeclarations\": [ { \"description\": \"<>&\", \"name\": \"weather\", \"parameters\": { \"properties\": { \"city\": { \"type\": \"STRING\" } }, \"type\": \"OBJECT\" } } ] } ],\"generationConfig\":{\"maxOutputTokens\":64}}",
+      "options": {
+        "model": "claude-opus-4-7"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 77,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 0,
+        "meta": {
+          "combine_text": "Hello\n[ { \"functionDeclarations\": [ { \"description\": \"<>&\", \"name\": \"weather\", \"parameters\": { \"properties\": { \"city\": { \"type\": \"STRING\" } }, \"type\": \"OBJECT\" } } ] } ]",
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 77
+      }
+    }
+  },
+  {
+    "name": "gemini-raw-gemini-tool-whitespace-gemini-2.0-flash",
+    "request_body": "{\"contents\":[{\"parts\":[{\"text\":\"Hello\"}],\"role\":\"user\"}],\"tools\": [ { \"functionDeclarations\": [ { \"description\": \"<>&\", \"name\": \"weather\", \"parameters\": { \"properties\": { \"city\": { \"type\": \"STRING\" } }, \"type\": \"OBJECT\" } } ] } ],\"generationConfig\":{\"maxOutputTokens\":64}}",
+    "input": {
+      "kind": "token_request",
+      "from": "gemini",
+      "request": {
+        "contents": [
+          {
+            "parts": [
+              {
+                "text": "Hello"
+              }
+            ],
+            "role": "user"
+          }
+        ],
+        "tools": [
+          {
+            "functionDeclarations": [
+              {
+                "description": "<>&",
+                "name": "weather",
+                "parameters": {
+                  "properties": {
+                    "city": {
+                      "type": "STRING"
+                    }
+                  },
+                  "type": "OBJECT"
+                }
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 64
+        }
+      },
+      "request_body": "{\"contents\":[{\"parts\":[{\"text\":\"Hello\"}],\"role\":\"user\"}],\"tools\": [ { \"functionDeclarations\": [ { \"description\": \"<>&\", \"name\": \"weather\", \"parameters\": { \"properties\": { \"city\": { \"type\": \"STRING\" } }, \"type\": \"OBJECT\" } } ] } ],\"generationConfig\":{\"maxOutputTokens\":64}}",
+      "options": {
+        "model": "gemini-2.0-flash"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 52,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 0,
+        "meta": {
+          "combine_text": "Hello\n[ { \"functionDeclarations\": [ { \"description\": \"<>&\", \"name\": \"weather\", \"parameters\": { \"properties\": { \"city\": { \"type\": \"STRING\" } }, \"type\": \"OBJECT\" } } ] } ]",
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 52
+      }
+    }
+  },
+  {
+    "name": "chat-dynamic-custom-tool-null-name-gpt-4o-mini",
+    "request_body": "{\"model\":\"gpt-4o-mini\",\"messages\":[{\"role\":\"system\",\"content\":null,\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"dynamic\",\"parameters\":{\"type\":\"object\"}}}]},{\"role\":\"user\",\"name\":\"\",\"content\":null},{\"role\":\"assistant\",\"tool_calls\":[{\"id\":\"custom\",\"type\":\"custom\",\"custom\":{\"name\":\"apply_patch\",\"input\":\"Patch <>&\"}}]}],\"tools\":[{\"type\":\"custom\",\"custom\":{\"name\":\"apply_patch\",\"description\":\"Patch <>&\",\"format\":{\"type\":\"text\"}}}],\"max_tokens\":64}",
+    "input": {
+      "kind": "token_request",
+      "from": "chat",
+      "request": {
+        "model": "gpt-4o-mini",
+        "messages": [
+          {
+            "role": "system",
+            "content": null,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "dynamic",
+                  "parameters": {
+                    "type": "object"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "name": "",
+            "content": null
+          },
+          {
+            "role": "assistant",
+            "tool_calls": [
+              {
+                "id": "custom",
+                "type": "custom",
+                "custom": {
+                  "name": "apply_patch",
+                  "input": "Patch <>&"
+                }
+              }
+            ]
+          }
+        ],
+        "tools": [
+          {
+            "type": "custom",
+            "custom": {
+              "name": "apply_patch",
+              "description": "Patch <>&",
+              "format": {
+                "type": "text"
+              }
+            }
+          }
+        ],
+        "max_tokens": 64
+      },
+      "request_body": "{\"model\":\"gpt-4o-mini\",\"messages\":[{\"role\":\"system\",\"content\":null,\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"dynamic\",\"parameters\":{\"type\":\"object\"}}}]},{\"role\":\"user\",\"name\":\"\",\"content\":null},{\"role\":\"assistant\",\"tool_calls\":[{\"id\":\"custom\",\"type\":\"custom\",\"custom\":{\"name\":\"apply_patch\",\"input\":\"Patch <>&\"}}]}],\"tools\":[{\"type\":\"custom\",\"custom\":{\"name\":\"apply_patch\",\"description\":\"Patch <>&\",\"format\":{\"type\":\"text\"}}}],\"max_tokens\":64}",
+      "options": {
+        "model": "gpt-4o-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 43,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 28,
+        "meta": {
+          "combine_text": "system\nuser\nassistant\n{\"name\":\"apply_patch\",\"input\":\"Patch <>&\"}\ndynamic\n{\"type\":\"object\"}\n{\"name\":\"apply_patch\",\"description\":\"Patch <>&\",\"format\":{\"type\":\"text\"}}",
+          "tools_count": 2,
+          "messages_count": 3,
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 71
+      }
+    }
+  },
+  {
+    "name": "chat-dynamic-custom-tool-null-name-claude-opus-4-7",
+    "request_body": "{\"model\":\"gpt-4o-mini\",\"messages\":[{\"role\":\"system\",\"content\":null,\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"dynamic\",\"parameters\":{\"type\":\"object\"}}}]},{\"role\":\"user\",\"name\":\"\",\"content\":null},{\"role\":\"assistant\",\"tool_calls\":[{\"id\":\"custom\",\"type\":\"custom\",\"custom\":{\"name\":\"apply_patch\",\"input\":\"Patch <>&\"}}]}],\"tools\":[{\"type\":\"custom\",\"custom\":{\"name\":\"apply_patch\",\"description\":\"Patch <>&\",\"format\":{\"type\":\"text\"}}}],\"max_tokens\":64}",
+    "input": {
+      "kind": "token_request",
+      "from": "chat",
+      "request": {
+        "model": "gpt-4o-mini",
+        "messages": [
+          {
+            "role": "system",
+            "content": null,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "dynamic",
+                  "parameters": {
+                    "type": "object"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "name": "",
+            "content": null
+          },
+          {
+            "role": "assistant",
+            "tool_calls": [
+              {
+                "id": "custom",
+                "type": "custom",
+                "custom": {
+                  "name": "apply_patch",
+                  "input": "Patch <>&"
+                }
+              }
+            ]
+          }
+        ],
+        "tools": [
+          {
+            "type": "custom",
+            "custom": {
+              "name": "apply_patch",
+              "description": "Patch <>&",
+              "format": {
+                "type": "text"
+              }
+            }
+          }
+        ],
+        "max_tokens": 64
+      },
+      "request_body": "{\"model\":\"gpt-4o-mini\",\"messages\":[{\"role\":\"system\",\"content\":null,\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"dynamic\",\"parameters\":{\"type\":\"object\"}}}]},{\"role\":\"user\",\"name\":\"\",\"content\":null},{\"role\":\"assistant\",\"tool_calls\":[{\"id\":\"custom\",\"type\":\"custom\",\"custom\":{\"name\":\"apply_patch\",\"input\":\"Patch <>&\"}}]}],\"tools\":[{\"type\":\"custom\",\"custom\":{\"name\":\"apply_patch\",\"description\":\"Patch <>&\",\"format\":{\"type\":\"text\"}}}],\"max_tokens\":64}",
+      "options": {
+        "model": "claude-opus-4-7"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 89,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 28,
+        "meta": {
+          "combine_text": "system\nuser\nassistant\n{\"name\":\"apply_patch\",\"input\":\"Patch <>&\"}\ndynamic\n{\"type\":\"object\"}\n{\"name\":\"apply_patch\",\"description\":\"Patch <>&\",\"format\":{\"type\":\"text\"}}",
+          "tools_count": 2,
+          "messages_count": 3,
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 117
+      }
+    }
+  },
+  {
+    "name": "chat-dynamic-custom-tool-null-name-gemini-2.0-flash",
+    "request_body": "{\"model\":\"gpt-4o-mini\",\"messages\":[{\"role\":\"system\",\"content\":null,\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"dynamic\",\"parameters\":{\"type\":\"object\"}}}]},{\"role\":\"user\",\"name\":\"\",\"content\":null},{\"role\":\"assistant\",\"tool_calls\":[{\"id\":\"custom\",\"type\":\"custom\",\"custom\":{\"name\":\"apply_patch\",\"input\":\"Patch <>&\"}}]}],\"tools\":[{\"type\":\"custom\",\"custom\":{\"name\":\"apply_patch\",\"description\":\"Patch <>&\",\"format\":{\"type\":\"text\"}}}],\"max_tokens\":64}",
+    "input": {
+      "kind": "token_request",
+      "from": "chat",
+      "request": {
+        "model": "gpt-4o-mini",
+        "messages": [
+          {
+            "role": "system",
+            "content": null,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "dynamic",
+                  "parameters": {
+                    "type": "object"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "name": "",
+            "content": null
+          },
+          {
+            "role": "assistant",
+            "tool_calls": [
+              {
+                "id": "custom",
+                "type": "custom",
+                "custom": {
+                  "name": "apply_patch",
+                  "input": "Patch <>&"
+                }
+              }
+            ]
+          }
+        ],
+        "tools": [
+          {
+            "type": "custom",
+            "custom": {
+              "name": "apply_patch",
+              "description": "Patch <>&",
+              "format": {
+                "type": "text"
+              }
+            }
+          }
+        ],
+        "max_tokens": 64
+      },
+      "request_body": "{\"model\":\"gpt-4o-mini\",\"messages\":[{\"role\":\"system\",\"content\":null,\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"dynamic\",\"parameters\":{\"type\":\"object\"}}}]},{\"role\":\"user\",\"name\":\"\",\"content\":null},{\"role\":\"assistant\",\"tool_calls\":[{\"id\":\"custom\",\"type\":\"custom\",\"custom\":{\"name\":\"apply_patch\",\"input\":\"Patch <>&\"}}]}],\"tools\":[{\"type\":\"custom\",\"custom\":{\"name\":\"apply_patch\",\"description\":\"Patch <>&\",\"format\":{\"type\":\"text\"}}}],\"max_tokens\":64}",
+      "options": {
+        "model": "gemini-2.0-flash"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 65,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 28,
+        "meta": {
+          "combine_text": "system\nuser\nassistant\n{\"name\":\"apply_patch\",\"input\":\"Patch <>&\"}\ndynamic\n{\"type\":\"object\"}\n{\"name\":\"apply_patch\",\"description\":\"Patch <>&\",\"format\":{\"type\":\"text\"}}",
+          "tools_count": 2,
+          "messages_count": 3,
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 93
+      }
+    }
+  },
+  {
+    "name": "claude-html-schema-escape-gpt-4o-mini",
+    "request_body": "{\"model\":\"claude-sonnet-4-20250514\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}],\"tools\":[{\"name\":\"schema\",\"description\":\"<>&\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"x\":{\"type\":\"string\",\"description\":\"a < b & c > d\"}}}}],\"max_tokens\":64}",
+    "input": {
+      "kind": "token_request",
+      "from": "claude",
+      "request": {
+        "model": "claude-sonnet-4-20250514",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello"
+          }
+        ],
+        "tools": [
+          {
+            "name": "schema",
+            "description": "<>&",
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "x": {
+                  "type": "string",
+                  "description": "a < b & c > d"
+                }
+              }
+            }
+          }
+        ],
+        "max_tokens": 64
+      },
+      "request_body": "{\"model\":\"claude-sonnet-4-20250514\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}],\"tools\":[{\"name\":\"schema\",\"description\":\"<>&\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"x\":{\"type\":\"string\",\"description\":\"a < b & c > d\"}}}}],\"max_tokens\":64}",
+      "options": {
+        "model": "gpt-4o-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 42,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 0,
+        "meta": {
+          "token_type": "tokenizer",
+          "combine_text": "user\nHello\nschema\n<>&\n{\"properties\":{\"x\":{\"description\":\"a \\u003c b \\u0026 c \\u003e d\",\"type\":\"string\"}},\"type\":\"object\"}",
+          "tools_count": 1,
+          "messages_count": 1,
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 42
+      }
+    }
+  },
+  {
+    "name": "claude-html-schema-escape-claude-opus-4-7",
+    "request_body": "{\"model\":\"claude-sonnet-4-20250514\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}],\"tools\":[{\"name\":\"schema\",\"description\":\"<>&\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"x\":{\"type\":\"string\",\"description\":\"a < b & c > d\"}}}}],\"max_tokens\":64}",
+    "input": {
+      "kind": "token_request",
+      "from": "claude",
+      "request": {
+        "model": "claude-sonnet-4-20250514",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello"
+          }
+        ],
+        "tools": [
+          {
+            "name": "schema",
+            "description": "<>&",
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "x": {
+                  "type": "string",
+                  "description": "a < b & c > d"
+                }
+              }
+            }
+          }
+        ],
+        "max_tokens": 64
+      },
+      "request_body": "{\"model\":\"claude-sonnet-4-20250514\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}],\"tools\":[{\"name\":\"schema\",\"description\":\"<>&\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"x\":{\"type\":\"string\",\"description\":\"a < b & c > d\"}}}}],\"max_tokens\":64}",
+      "options": {
+        "model": "claude-opus-4-7"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 76,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 0,
+        "meta": {
+          "token_type": "tokenizer",
+          "combine_text": "user\nHello\nschema\n<>&\n{\"properties\":{\"x\":{\"description\":\"a \\u003c b \\u0026 c \\u003e d\",\"type\":\"string\"}},\"type\":\"object\"}",
+          "tools_count": 1,
+          "messages_count": 1,
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 76
+      }
+    }
+  },
+  {
+    "name": "claude-html-schema-escape-gemini-2.0-flash",
+    "request_body": "{\"model\":\"claude-sonnet-4-20250514\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}],\"tools\":[{\"name\":\"schema\",\"description\":\"<>&\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"x\":{\"type\":\"string\",\"description\":\"a < b & c > d\"}}}}],\"max_tokens\":64}",
+    "input": {
+      "kind": "token_request",
+      "from": "claude",
+      "request": {
+        "model": "claude-sonnet-4-20250514",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello"
+          }
+        ],
+        "tools": [
+          {
+            "name": "schema",
+            "description": "<>&",
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "x": {
+                  "type": "string",
+                  "description": "a < b & c > d"
+                }
+              }
+            }
+          }
+        ],
+        "max_tokens": 64
+      },
+      "request_body": "{\"model\":\"claude-sonnet-4-20250514\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}],\"tools\":[{\"name\":\"schema\",\"description\":\"<>&\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"x\":{\"type\":\"string\",\"description\":\"a < b & c > d\"}}}}],\"max_tokens\":64}",
+      "options": {
+        "model": "gemini-2.0-flash"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 56,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 0,
+        "meta": {
+          "token_type": "tokenizer",
+          "combine_text": "user\nHello\nschema\n<>&\n{\"properties\":{\"x\":{\"description\":\"a \\u003c b \\u0026 c \\u003e d\",\"type\":\"string\"}},\"type\":\"object\"}",
+          "tools_count": 1,
+          "messages_count": 1,
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 56
+      }
+    }
+  },
+  {
+    "name": "chat-numeric-schema-map-float64-gpt-4o-mini",
+    "request_body": "{\"model\":\"gpt-4o-mini\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}],\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"numeric\",\"parameters\":{\"whole\":1.0,\"small_plain\":1e-6,\"small_exp\":1e-7,\"large_plain\":1e20,\"large_exp\":1e21,\"beyond_uint\":18446744073709551615}}}],\"max_tokens\":64}",
+    "input": {
+      "kind": "token_request",
+      "from": "chat",
+      "request": {
+        "model": "gpt-4o-mini",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "numeric",
+              "parameters": {
+                "whole": 1,
+                "small_plain": 0.000001,
+                "small_exp": 1e-7,
+                "large_plain": 100000000000000000000,
+                "large_exp": 1e+21,
+                "beyond_uint": 18446744073709552000
+              }
+            }
+          }
+        ],
+        "max_tokens": 64
+      },
+      "request_body": "{\"model\":\"gpt-4o-mini\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}],\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"numeric\",\"parameters\":{\"whole\":1.0,\"small_plain\":1e-6,\"small_exp\":1e-7,\"large_plain\":1e20,\"large_exp\":1e21,\"beyond_uint\":18446744073709551615}}}],\"max_tokens\":64}",
+      "options": {
+        "model": "gpt-4o-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 58,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 14,
+        "meta": {
+          "combine_text": "user\nHello\nnumeric\n{\"beyond_uint\":18446744073709552000,\"large_exp\":1e+21,\"large_plain\":100000000000000000000,\"small_exp\":1e-7,\"small_plain\":0.000001,\"whole\":1}",
+          "tools_count": 1,
+          "messages_count": 1,
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 72
+      }
+    }
+  },
+  {
+    "name": "chat-numeric-schema-map-float64-claude-opus-4-7",
+    "request_body": "{\"model\":\"gpt-4o-mini\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}],\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"numeric\",\"parameters\":{\"whole\":1.0,\"small_plain\":1e-6,\"small_exp\":1e-7,\"large_plain\":1e20,\"large_exp\":1e21,\"beyond_uint\":18446744073709551615}}}],\"max_tokens\":64}",
+    "input": {
+      "kind": "token_request",
+      "from": "chat",
+      "request": {
+        "model": "gpt-4o-mini",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "numeric",
+              "parameters": {
+                "whole": 1,
+                "small_plain": 0.000001,
+                "small_exp": 1e-7,
+                "large_plain": 100000000000000000000,
+                "large_exp": 1e+21,
+                "beyond_uint": 18446744073709552000
+              }
+            }
+          }
+        ],
+        "max_tokens": 64
+      },
+      "request_body": "{\"model\":\"gpt-4o-mini\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}],\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"numeric\",\"parameters\":{\"whole\":1.0,\"small_plain\":1e-6,\"small_exp\":1e-7,\"large_plain\":1e20,\"large_exp\":1e21,\"beyond_uint\":18446744073709551615}}}],\"max_tokens\":64}",
+      "options": {
+        "model": "claude-opus-4-7"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 78,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 14,
+        "meta": {
+          "combine_text": "user\nHello\nnumeric\n{\"beyond_uint\":18446744073709552000,\"large_exp\":1e+21,\"large_plain\":100000000000000000000,\"small_exp\":1e-7,\"small_plain\":0.000001,\"whole\":1}",
+          "tools_count": 1,
+          "messages_count": 1,
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 92
+      }
+    }
+  },
+  {
+    "name": "chat-numeric-schema-map-float64-gemini-2.0-flash",
+    "request_body": "{\"model\":\"gpt-4o-mini\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}],\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"numeric\",\"parameters\":{\"whole\":1.0,\"small_plain\":1e-6,\"small_exp\":1e-7,\"large_plain\":1e20,\"large_exp\":1e21,\"beyond_uint\":18446744073709551615}}}],\"max_tokens\":64}",
+    "input": {
+      "kind": "token_request",
+      "from": "chat",
+      "request": {
+        "model": "gpt-4o-mini",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "numeric",
+              "parameters": {
+                "whole": 1,
+                "small_plain": 0.000001,
+                "small_exp": 1e-7,
+                "large_plain": 100000000000000000000,
+                "large_exp": 1e+21,
+                "beyond_uint": 18446744073709552000
+              }
+            }
+          }
+        ],
+        "max_tokens": 64
+      },
+      "request_body": "{\"model\":\"gpt-4o-mini\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}],\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"numeric\",\"parameters\":{\"whole\":1.0,\"small_plain\":1e-6,\"small_exp\":1e-7,\"large_plain\":1e20,\"large_exp\":1e21,\"beyond_uint\":18446744073709551615}}}],\"max_tokens\":64}",
+      "options": {
+        "model": "gemini-2.0-flash"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 66,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 14,
+        "meta": {
+          "combine_text": "user\nHello\nnumeric\n{\"beyond_uint\":18446744073709552000,\"large_exp\":1e+21,\"large_plain\":100000000000000000000,\"small_exp\":1e-7,\"small_plain\":0.000001,\"whole\":1}",
+          "tools_count": 1,
+          "messages_count": 1,
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 80
+      }
+    }
+  },
+  {
+    "name": "gemini-numeric-function-arguments-float64-gpt-4o-mini",
+    "request_body": "{\"contents\":[{\"role\":\"model\",\"parts\":[{\"functionCall\":{\"name\":\"numeric\",\"args\":{\"whole\":1.0,\"small_plain\":1e-6,\"small_exp\":1e-7,\"large_plain\":1e20,\"large_exp\":1e21,\"beyond_uint\":18446744073709551615}}}]}],\"generationConfig\":{\"maxOutputTokens\":64}}",
+    "input": {
+      "kind": "token_request",
+      "from": "gemini",
+      "request": {
+        "contents": [
+          {
+            "role": "model",
+            "parts": [
+              {
+                "functionCall": {
+                  "name": "numeric",
+                  "args": {
+                    "whole": 1,
+                    "small_plain": 0.000001,
+                    "small_exp": 1e-7,
+                    "large_plain": 100000000000000000000,
+                    "large_exp": 1e+21,
+                    "beyond_uint": 18446744073709552000
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 64
+        }
+      },
+      "request_body": "{\"contents\":[{\"role\":\"model\",\"parts\":[{\"functionCall\":{\"name\":\"numeric\",\"args\":{\"whole\":1.0,\"small_plain\":1e-6,\"small_exp\":1e-7,\"large_plain\":1e20,\"large_exp\":1e21,\"beyond_uint\":18446744073709551615}}}]}],\"generationConfig\":{\"maxOutputTokens\":64}}",
+      "options": {
+        "model": "gpt-4o-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 54,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 0,
+        "meta": {
+          "combine_text": "numeric\n{\"beyond_uint\":18446744073709552000,\"large_exp\":1e+21,\"large_plain\":100000000000000000000,\"small_exp\":1e-7,\"small_plain\":0.000001,\"whole\":1}",
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 54
+      }
+    }
+  },
+  {
+    "name": "gemini-numeric-function-arguments-float64-claude-opus-4-7",
+    "request_body": "{\"contents\":[{\"role\":\"model\",\"parts\":[{\"functionCall\":{\"name\":\"numeric\",\"args\":{\"whole\":1.0,\"small_plain\":1e-6,\"small_exp\":1e-7,\"large_plain\":1e20,\"large_exp\":1e21,\"beyond_uint\":18446744073709551615}}}]}],\"generationConfig\":{\"maxOutputTokens\":64}}",
+    "input": {
+      "kind": "token_request",
+      "from": "gemini",
+      "request": {
+        "contents": [
+          {
+            "role": "model",
+            "parts": [
+              {
+                "functionCall": {
+                  "name": "numeric",
+                  "args": {
+                    "whole": 1,
+                    "small_plain": 0.000001,
+                    "small_exp": 1e-7,
+                    "large_plain": 100000000000000000000,
+                    "large_exp": 1e+21,
+                    "beyond_uint": 18446744073709552000
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 64
+        }
+      },
+      "request_body": "{\"contents\":[{\"role\":\"model\",\"parts\":[{\"functionCall\":{\"name\":\"numeric\",\"args\":{\"whole\":1.0,\"small_plain\":1e-6,\"small_exp\":1e-7,\"large_plain\":1e20,\"large_exp\":1e21,\"beyond_uint\":18446744073709551615}}}]}],\"generationConfig\":{\"maxOutputTokens\":64}}",
+      "options": {
+        "model": "claude-opus-4-7"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 72,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 0,
+        "meta": {
+          "combine_text": "numeric\n{\"beyond_uint\":18446744073709552000,\"large_exp\":1e+21,\"large_plain\":100000000000000000000,\"small_exp\":1e-7,\"small_plain\":0.000001,\"whole\":1}",
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 72
+      }
+    }
+  },
+  {
+    "name": "gemini-numeric-function-arguments-float64-gemini-2.0-flash",
+    "request_body": "{\"contents\":[{\"role\":\"model\",\"parts\":[{\"functionCall\":{\"name\":\"numeric\",\"args\":{\"whole\":1.0,\"small_plain\":1e-6,\"small_exp\":1e-7,\"large_plain\":1e20,\"large_exp\":1e21,\"beyond_uint\":18446744073709551615}}}]}],\"generationConfig\":{\"maxOutputTokens\":64}}",
+    "input": {
+      "kind": "token_request",
+      "from": "gemini",
+      "request": {
+        "contents": [
+          {
+            "role": "model",
+            "parts": [
+              {
+                "functionCall": {
+                  "name": "numeric",
+                  "args": {
+                    "whole": 1,
+                    "small_plain": 0.000001,
+                    "small_exp": 1e-7,
+                    "large_plain": 100000000000000000000,
+                    "large_exp": 1e+21,
+                    "beyond_uint": 18446744073709552000
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 64
+        }
+      },
+      "request_body": "{\"contents\":[{\"role\":\"model\",\"parts\":[{\"functionCall\":{\"name\":\"numeric\",\"args\":{\"whole\":1.0,\"small_plain\":1e-6,\"small_exp\":1e-7,\"large_plain\":1e20,\"large_exp\":1e21,\"beyond_uint\":18446744073709551615}}}]}],\"generationConfig\":{\"maxOutputTokens\":64}}",
+      "options": {
+        "model": "gemini-2.0-flash"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 61,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 0,
+        "meta": {
+          "combine_text": "numeric\n{\"beyond_uint\":18446744073709552000,\"large_exp\":1e+21,\"large_plain\":100000000000000000000,\"small_exp\":1e-7,\"small_plain\":0.000001,\"whole\":1}",
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 61
+      }
+    }
+  },
+  {
+    "name": "claude-numeric-schema-raw-message-gpt-4o-mini",
+    "request_body": "{\"model\":\"claude-sonnet-4-20250514\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}],\"tools\":[{\"name\":\"numeric\",\"input_schema\":{\"whole\":1.0,\"small_plain\":1e-6,\"small_exp\":1e-7,\"large_plain\":1e20,\"large_exp\":1e21,\"beyond_uint\":18446744073709551615}}],\"max_tokens\":64}",
+    "input": {
+      "kind": "token_request",
+      "from": "claude",
+      "request": {
+        "model": "claude-sonnet-4-20250514",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello"
+          }
+        ],
+        "tools": [
+          {
+            "name": "numeric",
+            "input_schema": {
+              "whole": 1,
+              "small_plain": 0.000001,
+              "small_exp": 1e-7,
+              "large_plain": 100000000000000000000,
+              "large_exp": 1e+21,
+              "beyond_uint": 18446744073709552000
+            }
+          }
+        ],
+        "max_tokens": 64
+      },
+      "request_body": "{\"model\":\"claude-sonnet-4-20250514\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}],\"tools\":[{\"name\":\"numeric\",\"input_schema\":{\"whole\":1.0,\"small_plain\":1e-6,\"small_exp\":1e-7,\"large_plain\":1e20,\"large_exp\":1e21,\"beyond_uint\":18446744073709551615}}],\"max_tokens\":64}",
+      "options": {
+        "model": "gpt-4o-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 58,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 0,
+        "meta": {
+          "token_type": "tokenizer",
+          "combine_text": "user\nHello\nnumeric\n{\"beyond_uint\":18446744073709552000,\"large_exp\":1e+21,\"large_plain\":100000000000000000000,\"small_exp\":1e-7,\"small_plain\":0.000001,\"whole\":1}",
+          "tools_count": 1,
+          "messages_count": 1,
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 58
+      }
+    }
+  },
+  {
+    "name": "claude-numeric-schema-raw-message-claude-opus-4-7",
+    "request_body": "{\"model\":\"claude-sonnet-4-20250514\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}],\"tools\":[{\"name\":\"numeric\",\"input_schema\":{\"whole\":1.0,\"small_plain\":1e-6,\"small_exp\":1e-7,\"large_plain\":1e20,\"large_exp\":1e21,\"beyond_uint\":18446744073709551615}}],\"max_tokens\":64}",
+    "input": {
+      "kind": "token_request",
+      "from": "claude",
+      "request": {
+        "model": "claude-sonnet-4-20250514",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello"
+          }
+        ],
+        "tools": [
+          {
+            "name": "numeric",
+            "input_schema": {
+              "whole": 1,
+              "small_plain": 0.000001,
+              "small_exp": 1e-7,
+              "large_plain": 100000000000000000000,
+              "large_exp": 1e+21,
+              "beyond_uint": 18446744073709552000
+            }
+          }
+        ],
+        "max_tokens": 64
+      },
+      "request_body": "{\"model\":\"claude-sonnet-4-20250514\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}],\"tools\":[{\"name\":\"numeric\",\"input_schema\":{\"whole\":1.0,\"small_plain\":1e-6,\"small_exp\":1e-7,\"large_plain\":1e20,\"large_exp\":1e21,\"beyond_uint\":18446744073709551615}}],\"max_tokens\":64}",
+      "options": {
+        "model": "claude-opus-4-7"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 78,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 0,
+        "meta": {
+          "token_type": "tokenizer",
+          "combine_text": "user\nHello\nnumeric\n{\"beyond_uint\":18446744073709552000,\"large_exp\":1e+21,\"large_plain\":100000000000000000000,\"small_exp\":1e-7,\"small_plain\":0.000001,\"whole\":1}",
+          "tools_count": 1,
+          "messages_count": 1,
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 78
+      }
+    }
+  },
+  {
+    "name": "claude-numeric-schema-raw-message-gemini-2.0-flash",
+    "request_body": "{\"model\":\"claude-sonnet-4-20250514\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}],\"tools\":[{\"name\":\"numeric\",\"input_schema\":{\"whole\":1.0,\"small_plain\":1e-6,\"small_exp\":1e-7,\"large_plain\":1e20,\"large_exp\":1e21,\"beyond_uint\":18446744073709551615}}],\"max_tokens\":64}",
+    "input": {
+      "kind": "token_request",
+      "from": "claude",
+      "request": {
+        "model": "claude-sonnet-4-20250514",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello"
+          }
+        ],
+        "tools": [
+          {
+            "name": "numeric",
+            "input_schema": {
+              "whole": 1,
+              "small_plain": 0.000001,
+              "small_exp": 1e-7,
+              "large_plain": 100000000000000000000,
+              "large_exp": 1e+21,
+              "beyond_uint": 18446744073709552000
+            }
+          }
+        ],
+        "max_tokens": 64
+      },
+      "request_body": "{\"model\":\"claude-sonnet-4-20250514\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}],\"tools\":[{\"name\":\"numeric\",\"input_schema\":{\"whole\":1.0,\"small_plain\":1e-6,\"small_exp\":1e-7,\"large_plain\":1e20,\"large_exp\":1e21,\"beyond_uint\":18446744073709551615}}],\"max_tokens\":64}",
+      "options": {
+        "model": "gemini-2.0-flash"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 66,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 0,
+        "meta": {
+          "token_type": "tokenizer",
+          "combine_text": "user\nHello\nnumeric\n{\"beyond_uint\":18446744073709552000,\"large_exp\":1e+21,\"large_plain\":100000000000000000000,\"small_exp\":1e-7,\"small_plain\":0.000001,\"whole\":1}",
+          "tools_count": 1,
+          "messages_count": 1,
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 66
+      }
+    }
+  },
+  {
+    "name": "responses-numeric-raw-responses-metadata-gpt-4o-mini",
+    "request_body": "{\"model\":\"gpt-4o-mini\",\"input\":\"Hello\",\"metadata\": {\"whole\":1.0,\"small_plain\":1e-6,\"small_exp\":1e-7,\"large_plain\":1e20,\"large_exp\":1e21,\"beyond_uint\":18446744073709551615},\"max_output_tokens\":64}",
+    "input": {
+      "kind": "token_request",
+      "from": "responses",
+      "request": {
+        "model": "gpt-4o-mini",
+        "input": "Hello",
+        "metadata": {
+          "whole": 1,
+          "small_plain": 0.000001,
+          "small_exp": 1e-7,
+          "large_plain": 100000000000000000000,
+          "large_exp": 1e+21,
+          "beyond_uint": 18446744073709552000
+        },
+        "max_output_tokens": 64
+      },
+      "request_body": "{\"model\":\"gpt-4o-mini\",\"input\":\"Hello\",\"metadata\": {\"whole\":1.0,\"small_plain\":1e-6,\"small_exp\":1e-7,\"large_plain\":1e20,\"large_exp\":1e21,\"beyond_uint\":18446744073709551615},\"max_output_tokens\":64}",
+      "options": {
+        "model": "gpt-4o-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 51,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 0,
+        "meta": {
+          "combine_text": "Hello\n{\"whole\":1.0,\"small_plain\":1e-6,\"small_exp\":1e-7,\"large_plain\":1e20,\"large_exp\":1e21,\"beyond_uint\":18446744073709551615}",
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 51
+      }
+    }
+  },
+  {
+    "name": "responses-numeric-raw-responses-metadata-claude-opus-4-7",
+    "request_body": "{\"model\":\"gpt-4o-mini\",\"input\":\"Hello\",\"metadata\": {\"whole\":1.0,\"small_plain\":1e-6,\"small_exp\":1e-7,\"large_plain\":1e20,\"large_exp\":1e21,\"beyond_uint\":18446744073709551615},\"max_output_tokens\":64}",
+    "input": {
+      "kind": "token_request",
+      "from": "responses",
+      "request": {
+        "model": "gpt-4o-mini",
+        "input": "Hello",
+        "metadata": {
+          "whole": 1,
+          "small_plain": 0.000001,
+          "small_exp": 1e-7,
+          "large_plain": 100000000000000000000,
+          "large_exp": 1e+21,
+          "beyond_uint": 18446744073709552000
+        },
+        "max_output_tokens": 64
+      },
+      "request_body": "{\"model\":\"gpt-4o-mini\",\"input\":\"Hello\",\"metadata\": {\"whole\":1.0,\"small_plain\":1e-6,\"small_exp\":1e-7,\"large_plain\":1e20,\"large_exp\":1e21,\"beyond_uint\":18446744073709551615},\"max_output_tokens\":64}",
+      "options": {
+        "model": "claude-opus-4-7"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 78,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 0,
+        "meta": {
+          "combine_text": "Hello\n{\"whole\":1.0,\"small_plain\":1e-6,\"small_exp\":1e-7,\"large_plain\":1e20,\"large_exp\":1e21,\"beyond_uint\":18446744073709551615}",
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 78
+      }
+    }
+  },
+  {
+    "name": "responses-numeric-raw-responses-metadata-gemini-2.0-flash",
+    "request_body": "{\"model\":\"gpt-4o-mini\",\"input\":\"Hello\",\"metadata\": {\"whole\":1.0,\"small_plain\":1e-6,\"small_exp\":1e-7,\"large_plain\":1e20,\"large_exp\":1e21,\"beyond_uint\":18446744073709551615},\"max_output_tokens\":64}",
+    "input": {
+      "kind": "token_request",
+      "from": "responses",
+      "request": {
+        "model": "gpt-4o-mini",
+        "input": "Hello",
+        "metadata": {
+          "whole": 1,
+          "small_plain": 0.000001,
+          "small_exp": 1e-7,
+          "large_plain": 100000000000000000000,
+          "large_exp": 1e+21,
+          "beyond_uint": 18446744073709552000
+        },
+        "max_output_tokens": 64
+      },
+      "request_body": "{\"model\":\"gpt-4o-mini\",\"input\":\"Hello\",\"metadata\": {\"whole\":1.0,\"small_plain\":1e-6,\"small_exp\":1e-7,\"large_plain\":1e20,\"large_exp\":1e21,\"beyond_uint\":18446744073709551615},\"max_output_tokens\":64}",
+      "options": {
+        "model": "gemini-2.0-flash"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 68,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 0,
+        "meta": {
+          "combine_text": "Hello\n{\"whole\":1.0,\"small_plain\":1e-6,\"small_exp\":1e-7,\"large_plain\":1e20,\"large_exp\":1e21,\"beyond_uint\":18446744073709551615}",
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 68
+      }
+    }
+  },
+  {
+    "name": "chat-numeric-assistant-content-objects-gpt-4o-mini",
+    "request_body": "{\"model\":\"gpt-4o-mini\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]},{\"role\":\"assistant\",\"tool_calls\":[{\"id\":\"n\",\"type\":\"function\",\"function\":{\"name\":\"numeric\",\"arguments\":\"{\\\"whole\\\":1.0}\"}}]}],\"max_tokens\":64}",
+    "input": {
+      "kind": "token_request",
+      "from": "chat",
+      "request": {
+        "model": "gpt-4o-mini",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Hello"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "tool_calls": [
+              {
+                "id": "n",
+                "type": "function",
+                "function": {
+                  "name": "numeric",
+                  "arguments": "{\"whole\":1.0}"
+                }
+              }
+            ]
+          }
+        ],
+        "max_tokens": 64
+      },
+      "request_body": "{\"model\":\"gpt-4o-mini\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]},{\"role\":\"assistant\",\"tool_calls\":[{\"id\":\"n\",\"type\":\"function\",\"function\":{\"name\":\"numeric\",\"arguments\":\"{\\\"whole\\\":1.0}\"}}]}],\"max_tokens\":64}",
+      "options": {
+        "model": "gpt-4o-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 15,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 9,
+        "meta": {
+          "combine_text": "user\nHello\nassistant\nnumeric\n{\"whole\":1.0}",
+          "messages_count": 2,
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 24
+      }
+    }
+  },
+  {
+    "name": "chat-numeric-assistant-content-objects-claude-opus-4-7",
+    "request_body": "{\"model\":\"gpt-4o-mini\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]},{\"role\":\"assistant\",\"tool_calls\":[{\"id\":\"n\",\"type\":\"function\",\"function\":{\"name\":\"numeric\",\"arguments\":\"{\\\"whole\\\":1.0}\"}}]}],\"max_tokens\":64}",
+    "input": {
+      "kind": "token_request",
+      "from": "chat",
+      "request": {
+        "model": "gpt-4o-mini",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Hello"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "tool_calls": [
+              {
+                "id": "n",
+                "type": "function",
+                "function": {
+                  "name": "numeric",
+                  "arguments": "{\"whole\":1.0}"
+                }
+              }
+            ]
+          }
+        ],
+        "max_tokens": 64
+      },
+      "request_body": "{\"model\":\"gpt-4o-mini\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]},{\"role\":\"assistant\",\"tool_calls\":[{\"id\":\"n\",\"type\":\"function\",\"function\":{\"name\":\"numeric\",\"arguments\":\"{\\\"whole\\\":1.0}\"}}]}],\"max_tokens\":64}",
+      "options": {
+        "model": "claude-opus-4-7"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 23,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 9,
+        "meta": {
+          "combine_text": "user\nHello\nassistant\nnumeric\n{\"whole\":1.0}",
+          "messages_count": 2,
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 32
+      }
+    }
+  },
+  {
+    "name": "chat-numeric-assistant-content-objects-gemini-2.0-flash",
+    "request_body": "{\"model\":\"gpt-4o-mini\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]},{\"role\":\"assistant\",\"tool_calls\":[{\"id\":\"n\",\"type\":\"function\",\"function\":{\"name\":\"numeric\",\"arguments\":\"{\\\"whole\\\":1.0}\"}}]}],\"max_tokens\":64}",
+    "input": {
+      "kind": "token_request",
+      "from": "chat",
+      "request": {
+        "model": "gpt-4o-mini",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Hello"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "tool_calls": [
+              {
+                "id": "n",
+                "type": "function",
+                "function": {
+                  "name": "numeric",
+                  "arguments": "{\"whole\":1.0}"
+                }
+              }
+            ]
+          }
+        ],
+        "max_tokens": 64
+      },
+      "request_body": "{\"model\":\"gpt-4o-mini\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]},{\"role\":\"assistant\",\"tool_calls\":[{\"id\":\"n\",\"type\":\"function\",\"function\":{\"name\":\"numeric\",\"arguments\":\"{\\\"whole\\\":1.0}\"}}]}],\"max_tokens\":64}",
+      "options": {
+        "model": "gemini-2.0-flash"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 19,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 9,
+        "meta": {
+          "combine_text": "user\nHello\nassistant\nnumeric\n{\"whole\":1.0}",
+          "messages_count": 2,
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 28
+      }
+    }
+  },
+  {
+    "name": "gemini-numeric-function-response-values-gpt-4o-mini",
+    "request_body": "{\"contents\":[{\"role\":\"user\",\"parts\":[{\"functionResponse\":{\"name\":\"numeric\",\"response\":{\"whole\":1.0,\"small_plain\":1e-6,\"small_exp\":1e-7,\"large_plain\":1e20,\"large_exp\":1e21,\"beyond_uint\":18446744073709551615}}}]}],\"generationConfig\":{\"maxOutputTokens\":64}}",
+    "input": {
+      "kind": "token_request",
+      "from": "gemini",
+      "request": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "functionResponse": {
+                  "name": "numeric",
+                  "response": {
+                    "whole": 1,
+                    "small_plain": 0.000001,
+                    "small_exp": 1e-7,
+                    "large_plain": 100000000000000000000,
+                    "large_exp": 1e+21,
+                    "beyond_uint": 18446744073709552000
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 64
+        }
+      },
+      "request_body": "{\"contents\":[{\"role\":\"user\",\"parts\":[{\"functionResponse\":{\"name\":\"numeric\",\"response\":{\"whole\":1.0,\"small_plain\":1e-6,\"small_exp\":1e-7,\"large_plain\":1e20,\"large_exp\":1e21,\"beyond_uint\":18446744073709551615}}}]}],\"generationConfig\":{\"maxOutputTokens\":64}}",
+      "options": {
+        "model": "gpt-4o-mini"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 34,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 0,
+        "meta": {
+          "combine_text": "numeric\n18446744073709552000\n1e+21\n100000000000000000000\n1e-7\n0.000001\n1",
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 34
+      }
+    }
+  },
+  {
+    "name": "gemini-numeric-function-response-values-claude-opus-4-7",
+    "request_body": "{\"contents\":[{\"role\":\"user\",\"parts\":[{\"functionResponse\":{\"name\":\"numeric\",\"response\":{\"whole\":1.0,\"small_plain\":1e-6,\"small_exp\":1e-7,\"large_plain\":1e20,\"large_exp\":1e21,\"beyond_uint\":18446744073709551615}}}]}],\"generationConfig\":{\"maxOutputTokens\":64}}",
+    "input": {
+      "kind": "token_request",
+      "from": "gemini",
+      "request": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "functionResponse": {
+                  "name": "numeric",
+                  "response": {
+                    "whole": 1,
+                    "small_plain": 0.000001,
+                    "small_exp": 1e-7,
+                    "large_plain": 100000000000000000000,
+                    "large_exp": 1e+21,
+                    "beyond_uint": 18446744073709552000
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 64
+        }
+      },
+      "request_body": "{\"contents\":[{\"role\":\"user\",\"parts\":[{\"functionResponse\":{\"name\":\"numeric\",\"response\":{\"whole\":1.0,\"small_plain\":1e-6,\"small_exp\":1e-7,\"large_plain\":1e20,\"large_exp\":1e21,\"beyond_uint\":18446744073709551615}}}]}],\"generationConfig\":{\"maxOutputTokens\":64}}",
+      "options": {
+        "model": "claude-opus-4-7"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 32,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 0,
+        "meta": {
+          "combine_text": "numeric\n18446744073709552000\n1e+21\n100000000000000000000\n1e-7\n0.000001\n1",
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 32
+      }
+    }
+  },
+  {
+    "name": "gemini-numeric-function-response-values-gemini-2.0-flash",
+    "request_body": "{\"contents\":[{\"role\":\"user\",\"parts\":[{\"functionResponse\":{\"name\":\"numeric\",\"response\":{\"whole\":1.0,\"small_plain\":1e-6,\"small_exp\":1e-7,\"large_plain\":1e20,\"large_exp\":1e21,\"beyond_uint\":18446744073709551615}}}]}],\"generationConfig\":{\"maxOutputTokens\":64}}",
+    "input": {
+      "kind": "token_request",
+      "from": "gemini",
+      "request": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "functionResponse": {
+                  "name": "numeric",
+                  "response": {
+                    "whole": 1,
+                    "small_plain": 0.000001,
+                    "small_exp": 1e-7,
+                    "large_plain": 100000000000000000000,
+                    "large_exp": 1e+21,
+                    "beyond_uint": 18446744073709552000
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 64
+        }
+      },
+      "request_body": "{\"contents\":[{\"role\":\"user\",\"parts\":[{\"functionResponse\":{\"name\":\"numeric\",\"response\":{\"whole\":1.0,\"small_plain\":1e-6,\"small_exp\":1e-7,\"large_plain\":1e20,\"large_exp\":1e21,\"beyond_uint\":18446744073709551615}}}]}],\"generationConfig\":{\"maxOutputTokens\":64}}",
+      "options": {
+        "model": "gemini-2.0-flash"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "count": 35,
+        "media_tokens_included": false,
+        "message_overhead_tokens": 0,
+        "meta": {
+          "combine_text": "numeric\n18446744073709552000\n1e+21\n100000000000000000000\n1e-7\n0.000001\n1",
+          "max_tokens": 64
+        },
+        "text_and_message_tokens": 35
+      }
+    }
+  }
+]

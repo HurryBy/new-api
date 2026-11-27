@@ -36,6 +36,12 @@ function DropdownMenuPortal({ ...props }: MenuPrimitive.Portal.Props) {
   return <MenuPrimitive.Portal data-slot='dropdown-menu-portal' {...props} />
 }
 
+function DropdownMenuBackdrop(props: MenuPrimitive.Backdrop.Props) {
+  return (
+    <MenuPrimitive.Backdrop data-slot='dropdown-menu-backdrop' {...props} />
+  )
+}
+
 function DropdownMenuTrigger({ ...props }: MenuPrimitive.Trigger.Props) {
   return <MenuPrimitive.Trigger data-slot='dropdown-menu-trigger' {...props} />
 }
@@ -46,20 +52,27 @@ function DropdownMenuContent({
   side = 'bottom',
   sideOffset = 4,
   className,
+  backdrop,
+  positionerProps,
   ...props
 }: MenuPrimitive.Popup.Props &
   Pick<
     MenuPrimitive.Positioner.Props,
     'align' | 'alignOffset' | 'side' | 'sideOffset'
-  >) {
+  > & {
+    backdrop?: React.ReactNode
+    positionerProps?: Omit<MenuPrimitive.Positioner.Props, 'children'>
+  }) {
   return (
     <MenuPrimitive.Portal>
+      {backdrop}
       <MenuPrimitive.Positioner
         className='isolate z-50 outline-none'
         align={align}
         alignOffset={alignOffset}
         side={side}
         sideOffset={sideOffset}
+        {...positionerProps}
       >
         <MenuPrimitive.Popup
           data-slot='dropdown-menu-content'
@@ -293,6 +306,7 @@ function DropdownMenuShortcut({
 export {
   DropdownMenu,
   DropdownMenuPortal,
+  DropdownMenuBackdrop,
   DropdownMenuTrigger,
   DropdownMenuContent,
   DropdownMenuGroup,

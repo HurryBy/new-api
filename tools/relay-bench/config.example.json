@@ -1,0 +1,16 @@
+{
+  "mockBaseUrl": "http://127.0.0.1:18100",
+  "engines": [
+    { "name": "go", "baseUrl": "http://127.0.0.1:18120", "apiKeyEnv": "RELAY_BENCH_API_KEY", "processes": [{ "name": "go", "pid": 1 }] },
+    { "name": "rust", "baseUrl": "http://127.0.0.1:18121", "apiKeyEnv": "RELAY_BENCH_API_KEY", "processes": [{ "name": "rust-host", "pid": 2 }, { "name": "rust-engine", "pid": 3 }] }
+  ],
+  "concurrencies": [100, 500, 1000],
+  "protocols": ["chat", "responses", "claude", "gemini"],
+  "tokenCount": 64,
+  "repeats": 3,
+  "waves": 2,
+  "clientWorkers": 4,
+  "launchRampMs": 300,
+  "sampleIntervalMs": 200,
+  "timeoutMs": 30000
+}

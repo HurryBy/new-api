@@ -33,12 +33,23 @@ type DataTableRowActionMenuProps = {
   trigger?: React.ReactElement
   contentClassName?: string
   modal?: boolean
-  onOpenChange?: (open: boolean) => void
+  open?: boolean
+  onOpenChange?: React.ComponentProps<typeof DropdownMenu>['onOpenChange']
+  actionsRef?: React.ComponentProps<typeof DropdownMenu>['actionsRef']
+  contentProps?: Omit<
+    React.ComponentProps<typeof DropdownMenuContent>,
+    'children' | 'className'
+  >
 }
 
 export function DataTableRowActionMenu(props: DataTableRowActionMenuProps) {
   return (
-    <DropdownMenu modal={props.modal} onOpenChange={props.onOpenChange}>
+    <DropdownMenu
+      modal={props.modal}
+      open={props.open}
+      onOpenChange={props.onOpenChange}
+      actionsRef={props.actionsRef}
+    >
       <DropdownMenuTrigger
         render={
           props.trigger ?? (
@@ -56,6 +67,7 @@ export function DataTableRowActionMenu(props: DataTableRowActionMenuProps) {
       <DropdownMenuContent
         align='end'
         className={cn('w-48', props.contentClassName)}
+        {...props.contentProps}
       >
         {props.children}
       </DropdownMenuContent>

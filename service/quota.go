@@ -483,6 +483,12 @@ func postConsumeQuotaWithResult(relayInfo *relaycommon.RelayInfo, quota int, pre
 	return result, nil
 }
 
+// NotifyNativeSettlement sends the low-balance reminder for a wallet charge the
+// native relay settled, using the same threshold rule as Go settlement.
+func NotifyNativeSettlement(relayInfo *relaycommon.RelayInfo, quota int, preConsumedQuota int) {
+	checkAndSendQuotaNotify(relayInfo, quota, preConsumedQuota)
+}
+
 func checkAndSendQuotaNotify(relayInfo *relaycommon.RelayInfo, quota int, preConsumedQuota int) {
 	gopool.Go(func() {
 		userSetting := relayInfo.UserSetting

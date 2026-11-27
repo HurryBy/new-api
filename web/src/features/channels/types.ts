@@ -107,15 +107,31 @@ export interface ChannelSettings {
 /**
  * Upstream pin of one model on a Cline (type 64) channel: `upstreams` is ordered by
  * priority, `pin_mode` decides whether the gateway fails over to the next candidate,
- * and `sort` reorders candidates before sending. Mirrors the backend
- * `cline_upstream_pins` setting.
+ * and `sort` reorders candidates before sending. `capabilities` is the gateway
+ * capability filter sent next to the pin, which narrows the public candidates;
+ * `inference_region` controls the region rule that actually makes the pin stick
+ * (only the literal `off` disables it, and pinning the private upstream always
+ * omits it). Mirrors the backend `cline_upstream_pins` setting.
  */
 export interface ClineUpstreamPin {
   upstreams?: string[]
+  capabilities?: ClinePinCapability[]
   exclude?: string[]
   pin_mode?: 'strict' | 'preferred'
   sort?: 'cost' | 'ttft' | 'tps' | 'none'
+  inference_region?: 'off'
 }
+
+/** Capability names the Cline gateway accepts in `providerOptions.gateway.has`. */
+export const CLINE_PIN_CAPABILITIES = [
+  'implicit-caching',
+  'tool-use',
+  'vision',
+  'reasoning',
+  'structured-output',
+] as const
+
+export type ClinePinCapability = (typeof CLINE_PIN_CAPABILITIES)[number]
 
 export interface ChannelOtherSettings {
   azure_responses_version?: string

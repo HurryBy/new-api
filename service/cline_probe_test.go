@@ -59,6 +59,7 @@ func TestProbeClineChannelReportsHeldPin(t *testing.T) {
 			ProviderOptions struct {
 				Gateway struct {
 					Only []string `json:"only"`
+					Has  []string `json:"has"`
 				} `json:"gateway"`
 			} `json:"providerOptions"`
 		}
@@ -67,6 +68,9 @@ func TestProbeClineChannelReportsHeldPin(t *testing.T) {
 		// Honour the pin the way a working gateway would: the reported provider
 		// is exactly the one that was requested.
 		if pinned := body.ProviderOptions.Gateway.Only; len(pinned) > 0 {
+			// The capability filter must accompany the pin, or the gateway
+			// silently falls back to its own choice for subscription models.
+			require.NotEmpty(t, body.ProviderOptions.Gateway.Has)
 			require.NoError(t, json.NewEncoder(w).Encode(map[string]any{
 				"data": gatewayReply(pinned[0], []string{"fireworks", "baseten", "deepseek"}),
 			}))
@@ -280,6 +284,19 @@ func TestNormalizeClineUpstreamPins(t *testing.T) {
 			"m": {Upstreams: []string{"a"}, Sort: "latency"},
 		})
 		require.Error(t, err)
+	})
+
+	t.Run("keeps capability filters and rejects unknown ones", func(t *testing.T) {
+		pins, err := NormalizeClineUpstreamPins(map[string]dto.ClineUpstreamPin{
+			"m": {Upstreams: []string{"a"}, Capabilities: []string{" tool-use ", "tool-use", "vision"}},
+		})
+		require.NoError(t, err)
+		assert.Equal(t, []string{"tool-use", "vision"}, pins["m"].Capabilities)
+
+		_, err = NormalizeClineUpstreamPins(map[string]dto.ClineUpstreamPin{
+			"m": {Upstreams: []string{"a"}, Capabilities: []string{"telepathy"}},
+		})
+		require.Error(t, err, "an unknown capability must fail instead of being forwarded upstream")
 	})
 
 	t.Run("returns nil for empty and contentless pins", func(t *testing.T) {

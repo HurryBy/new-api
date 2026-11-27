@@ -29,6 +29,7 @@ import { MultiSelect } from '@/components/multi-select'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
+import { Switch } from '@/components/ui/switch'
 import { handleServerError } from '@/lib/handle-server-error'
 import { cn } from '@/lib/utils'
 
@@ -46,6 +47,12 @@ import {
   type ClineUpstreamStatus,
 } from '../../lib/cline-probe'
 import { resolveModelMappingTargets } from '../../lib/model-mapping-validation'
+import { CLINE_PIN_CAPABILITIES, type ClinePinCapability } from '../../types'
+
+/** The private Cline upstream never declares a region, so the rule is not sent for it. */
+const PRIVATE_UPSTREAM = 'openai-compatible-private'
+
+const isPrivateUpstream = (upstream: string) => upstream === PRIVATE_UPSTREAM
 
 interface ClineProbePanelProps {
   channelId?: number
@@ -194,8 +201,12 @@ function CandidateUpstreamButton(props: {
 function ModelPinSection(props: {
   snapshot: ClineProbeModelSnapshot
   pinnedUpstreams: string[]
+  capabilities: ClinePinCapability[]
+  regionDisabled: boolean
   onToggleUpstream: (upstream: string) => void
   onChangeUpstreams: (upstreams: string[]) => void
+  onChangeCapabilities: (capabilities: ClinePinCapability[]) => void
+  onChangeRegionDisabled: (disabled: boolean) => void
   disabled?: boolean
 }) {
   const { t } = useTranslation()
@@ -273,6 +284,72 @@ function ModelPinSection(props: {
               disabled={props.disabled}
             />
           ))}
+        </div>
+      )}
+
+      {props.pinnedUpstreams.length > 0 && (
+        <div className='space-y-1.5'>
+          <Label className='text-xs'>
+            {t('Capability filter for {{model}}', {
+              model: props.snapshot.model,
+            })}
+          </Label>
+          <div className='flex flex-wrap items-center gap-2'>
+            {CLINE_PIN_CAPABILITIES.map((capability) => {
+              const selected = props.capabilities.includes(capability)
+              return (
+                <Button
+                  key={capability}
+                  type='button'
+                  variant={selected ? 'secondary' : 'outline'}
+                  size='sm'
+                  aria-pressed={selected}
+                  onClick={() =>
+                    props.onChangeCapabilities(
+                      selected
+                        ? props.capabilities.filter(
+                            (item) => item !== capability
+                          )
+                        : [...props.capabilities, capability]
+                    )
+                  }
+                  disabled={props.disabled}
+                  className='rounded-md px-2 py-1 font-mono text-xs'
+                >
+                  {capability}
+                </Button>
+              )
+            })}
+          </div>
+          <p className='text-muted-foreground text-xs'>
+            {t(
+              'Leave empty to use the default filter. The filter narrows the public candidates; the region rule sent with the pin is what keeps the request on the pinned upstream.'
+            )}
+          </p>
+        </div>
+      )}
+
+      {props.pinnedUpstreams.length > 0 && (
+        <div className='flex items-center justify-between gap-3'>
+          <div className='space-y-1'>
+            <Label htmlFor={`${inputId}-region`} className='text-xs'>
+              {t('Region rule')}
+            </Label>
+            <p className='text-muted-foreground text-xs'>
+              {t(
+                'Excludes the private upstream by requiring it inside a zone. Turning it off only leaves the capability filter, which no longer holds the pin.'
+              )}
+            </p>
+          </div>
+          <Switch
+            id={`${inputId}-region`}
+            aria-label={t('Region rule')}
+            checked={!props.regionDisabled}
+            onCheckedChange={(checked) =>
+              props.onChangeRegionDisabled(!checked)
+            }
+            disabled={props.disabled || props.pinnedUpstreams.every(isPrivateUpstream)}
+          />
         </div>
       )}
 
@@ -378,6 +455,10 @@ export function ClineProbePanel(props: ClineProbePanelProps) {
   }
   const pinnedFor = (model: string): string[] =>
     pins[pinKeys.get(model) ?? model]?.upstreams ?? []
+  const capabilitiesFor = (model: string): ClinePinCapability[] =>
+    pins[pinKeys.get(model) ?? model]?.capabilities ?? []
+  const regionDisabledFor = (model: string): boolean =>
+    pins[pinKeys.get(model) ?? model]?.inference_region === 'off'
 
   const changeUpstreams = (model: string, nextUpstreams: string[]) => {
     const pinKey = pinKeys.get(model) ?? model
@@ -391,6 +472,34 @@ export function ClineProbePanel(props: ClineProbePanelProps) {
         delete base[pinKey]
       } else {
         base[pinKey] = { ...base[pinKey], upstreams: nextUpstreams }
+      }
+      return base
+    })
+  }
+
+  const changeCapabilities = (
+    model: string,
+    nextCapabilities: ClinePinCapability[]
+  ) => {
+    const pinKey = pinKeys.get(model) ?? model
+    setDraftPins((current) => {
+      const base: ClineUpstreamPins = { ...(current ?? savedPins) }
+      base[pinKey] = {
+        ...base[pinKey],
+        capabilities:
+          nextCapabilities.length > 0 ? nextCapabilities : undefined,
+      }
+      return base
+    })
+  }
+
+  const changeRegionDisabled = (model: string, disabled: boolean) => {
+    const pinKey = pinKeys.get(model) ?? model
+    setDraftPins((current) => {
+      const base: ClineUpstreamPins = { ...(current ?? savedPins) }
+      base[pinKey] = {
+        ...base[pinKey],
+        inference_region: disabled ? 'off' : undefined,
       }
       return base
     })
@@ -534,6 +643,8 @@ export function ClineProbePanel(props: ClineProbePanelProps) {
               key={model.model}
               snapshot={model}
               pinnedUpstreams={pinnedFor(model.model)}
+              capabilities={capabilitiesFor(model.model)}
+              regionDisabled={regionDisabledFor(model.model)}
               onToggleUpstream={(upstream) =>
                 changeUpstreams(
                   model.model,
@@ -544,6 +655,12 @@ export function ClineProbePanel(props: ClineProbePanelProps) {
               }
               onChangeUpstreams={(upstreams) =>
                 changeUpstreams(model.model, upstreams)
+              }
+              onChangeCapabilities={(capabilities) =>
+                changeCapabilities(model.model, capabilities)
+              }
+              onChangeRegionDisabled={(disabled) =>
+                changeRegionDisabled(model.model, disabled)
               }
               disabled={editingDisabled}
             />

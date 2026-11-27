@@ -23,6 +23,7 @@ import (
 	"github.com/QuantumNous/new-api/relaykit/types"
 	"github.com/QuantumNous/new-api/service"
 	"github.com/QuantumNous/new-api/setting/operation_setting"
+	"github.com/QuantumNous/new-api/setting/redact_setting"
 
 	"github.com/gin-gonic/gin"
 	"github.com/gorilla/websocket"
@@ -610,6 +611,35 @@ func newTestWebSocketPair(t *testing.T) (*websocket.Conn, *websocket.Conn, func(
 		server.Close()
 	}
 	return target, serverConn, cleanup
+}
+
+func TestResponsesWSClientEventsCarryTheLockedModel(t *testing.T) {
+	previous := redact_setting.GetRedactSetting()
+	t.Cleanup(func() { redact_setting.ApplySetting(previous) })
+	setting := previous
+	setting.UnifyClientModelName = true
+	redact_setting.ApplySetting(setting)
+
+	client, server, cleanup := newTestWebSocketPair(t)
+	defer cleanup()
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	s := &responsesWSSession{ctx: ctx, cancel: cancel, client: server, lockedModel: "deepseek-v4.1-flash"}
+
+	event := `{"type":"response.created","response":{"id":"resp_1","model":"vmc/deepseek-v4p1-flash-1017-contributor-fallbacks"}}`
+	require.NoError(t, s.writeClient(websocket.TextMessage, []byte(event)))
+	require.NoError(t, client.SetReadDeadline(time.Now().Add(time.Second)))
+	_, message, err := client.ReadMessage()
+	require.NoError(t, err)
+	assert.JSONEq(t, `{"type":"response.created","response":{"id":"resp_1","model":"deepseek-v4.1-flash"}}`, string(message))
+
+	setting.UnifyClientModelName = false
+	redact_setting.ApplySetting(setting)
+	require.NoError(t, s.writeClient(websocket.TextMessage, []byte(event)))
+	require.NoError(t, client.SetReadDeadline(time.Now().Add(time.Second)))
+	_, message, err = client.ReadMessage()
+	require.NoError(t, err)
+	assert.JSONEq(t, event, string(message))
 }
 
 func TestResponsesWSMessageSizeLimit(t *testing.T) {

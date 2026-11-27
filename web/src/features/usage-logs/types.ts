@@ -147,6 +147,24 @@ export interface LogOtherData {
     // Reject / intercept reason (admin only)
     reject_reason?: string
     task_plugin?: TaskPluginInfo
+    // The channel's mapped upstream model and the upstream's own declared model
+    // (admin only: the name identifies the provider behind the channel).
+    upstream_model_name?: string
+    response_model?: {
+      requested_model: string
+      upstream_model: string
+      returned_model: string
+    }
+    // Upstream the Cline gateway reported serving this request, together with
+    // the pin that was sent (admin only: it names the provider behind the channel).
+    cline_upstream?: {
+      requested?: string[]
+      capabilities?: string[]
+      final_provider?: string
+      canonical_slug?: string
+      fallbacks?: string[]
+      pinned?: boolean
+    }
   }
   root_info?: {
     task_plugin?: TaskPluginRuntimeInfo
@@ -204,9 +222,11 @@ export interface LogOtherData {
   cache_creation_ratio_1h?: number
   cache_creation_ratio_12h?: number
   is_model_mapped?: boolean
-  upstream_model_name?: string
   // Diagnostic only. Whether the names disagree is derived in the UI via
   // isResponseModelMismatch so old rows follow the current comparison rule.
+  // Both fields live in admin_info now; the top-level shape stays so rows
+  // written by older releases still render.
+  upstream_model_name?: string
   response_model?: {
     requested_model: string
     upstream_model: string

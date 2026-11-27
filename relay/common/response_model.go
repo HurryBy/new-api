@@ -1,6 +1,10 @@
 package common
 
-import "strings"
+import (
+	"strings"
+
+	"github.com/QuantumNous/new-api/setting/redact_setting"
+)
 
 // ResponseModel records upstream declarations before response conversion. It is
 // diagnostic only: it must never change routing, pricing, or downstream output.
@@ -61,9 +65,10 @@ func (info *RelayInfo) ObserveResponseModel(model string) {
 // ClientModelName is the model name a response must expose to the client: the
 // model the caller asked for, never the upstream's own declaration. It falls back
 // to the observed name only when the request carried no model at all, so a
-// response is never left without one.
+// response is never left without one. With client model unification turned off
+// the upstream declaration is kept unchanged.
 func (info *RelayInfo) ClientModelName(observed string) string {
-	if info == nil {
+	if info == nil || !redact_setting.UnifyClientModelNames() {
 		return observed
 	}
 	if requested := strings.TrimSpace(info.OriginModelName); requested != "" {

@@ -126,6 +126,7 @@ func GenerateTextOtherInfo(ctx *gin.Context, relayInfo *relaycommon.RelayInfo, m
 
 	AppendRelayLogAdminInfo(ctx, relayInfo, other)
 	AppendResponseModelLogInfo(relayInfo, other)
+	AppendClineUpstreamLogInfo(relayInfo, other)
 	appendRequestPath(ctx, relayInfo, other)
 	appendRequestConversionChain(relayInfo, other)
 	appendFinalRequestFormat(relayInfo, other)
@@ -146,6 +147,16 @@ func AppendResponseModelLogInfo(relayInfo *relaycommon.RelayInfo, other *model.L
 		return
 	}
 	other.SetAdmin("response_model", *observation)
+}
+
+// AppendClineUpstreamLogInfo records which upstream the Cline gateway reported
+// serving one request. It stays in the administrator scope: the upstream name
+// identifies the provider behind the channel, so ordinary users must not see it.
+func AppendClineUpstreamLogInfo(relayInfo *relaycommon.RelayInfo, other *model.LogOther) {
+	if relayInfo == nil || relayInfo.ClineUpstream == nil || other == nil {
+		return
+	}
+	other.SetAdmin("cline_upstream", *relayInfo.ClineUpstream)
 }
 
 func appendParamOverrideInfo(relayInfo *relaycommon.RelayInfo, other *model.LogOther) {

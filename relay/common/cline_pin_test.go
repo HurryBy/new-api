@@ -179,6 +179,13 @@ func TestApplyClineUpstreamPinStrict(t *testing.T) {
 	if got := strSlice(t, gateway["only"]); !equalStrings(got, []string{"alibaba"}) {
 		t.Fatalf("gateway.only 期望 [alibaba], 实际 %v", got)
 	}
+	// only 必须带上 has 与区域规则：真正让 only 生效的是 inferenceRegion。
+	if got := strSlice(t, gateway["has"]); len(got) == 0 {
+		t.Fatalf("gateway.has 必须随钉选下发: %s", out)
+	}
+	if _, ok := gateway["inferenceRegion"].(map[string]any); !ok {
+		t.Fatalf("gateway.inferenceRegion 必须随钉选下发: %s", out)
+	}
 
 	// 原有字段必须保留
 	if body["model"] != "cline-pass/glm-5.2" {
@@ -187,6 +194,60 @@ func TestApplyClineUpstreamPinStrict(t *testing.T) {
 	if _, exists := body["messages"]; !exists {
 		t.Fatalf("原有 messages 字段被破坏: %s", out)
 	}
+}
+
+// 显式配置的能力过滤覆盖默认值，且只影响 gateway.has。
+func TestApplyClineUpstreamPinExplicitCapabilities(t *testing.T) {
+	info := newClineRelayInfo("cline-pass/glm-5.2", map[string]dto.ClineUpstreamPin{
+		"cline-pass/glm-5.2": {
+			Upstreams:    []string{"alibaba"},
+			Capabilities: []string{" tool-use ", "tool-use", ""},
+			PinMode:      "strict",
+		},
+	})
+	out, err := ApplyClineUpstreamPin([]byte(`{"model":"cline-pass/glm-5.2"}`), info)
+	require.NoError(t, err)
+	gateway := decodeBody(t, out)["providerOptions"].(map[string]any)["gateway"].(map[string]any)
+	assert.Equal(t, []string{"tool-use"}, strSlice(t, gateway["has"]))
+
+	// 请求级别的观测记录与下发的钉选一致。
+	require.NotNil(t, info.ClineUpstream)
+	assert.Equal(t, []string{"alibaba"}, info.ClineUpstream.Requested)
+	assert.Equal(t, []string{"tool-use"}, info.ClineUpstream.Capabilities)
+}
+
+// 网关自报真实上游后，命中钉选才算 pinned。
+func TestObserveClineUpstreamMarksPinned(t *testing.T) {
+	info := newClineRelayInfo("cline-pass/glm-5.2", map[string]dto.ClineUpstreamPin{
+		"cline-pass/glm-5.2": {Upstreams: []string{"alibaba"}, PinMode: "strict"},
+	})
+	_, err := ApplyClineUpstreamPin([]byte(`{"model":"cline-pass/glm-5.2"}`), info)
+	require.NoError(t, err)
+
+	info.ObserveClineUpstream([]byte(`{"choices":[{"delta":{"provider_metadata":{"gateway":{"routing":{"finalProvider":"alibaba","canonicalSlug":"deepseek/deepseek-v4.1-flash","fallbacksAvailable":["baseten"]}}}}}]}`))
+	require.NotNil(t, info.ClineUpstream)
+	assert.Equal(t, "alibaba", info.ClineUpstream.FinalProvider)
+	assert.Equal(t, "deepseek/deepseek-v4.1-flash", info.ClineUpstream.CanonicalSlug)
+	assert.Equal(t, []string{"baseten"}, info.ClineUpstream.Fallbacks)
+	assert.True(t, info.ClineUpstream.Pinned)
+
+	// 网关落到别的上游时不能报告为钉住。
+	info.ObserveClineUpstream([]byte(`{"choices":[{"message":{"provider_metadata":{"gateway":{"routing":{"finalProvider":"fireworks"}}}}}]}`))
+	assert.Equal(t, "fireworks", info.ClineUpstream.FinalProvider)
+	assert.False(t, info.ClineUpstream.Pinned)
+}
+
+// 非 Cline 渠道或没有路由元数据的分片不产生观测。
+func TestObserveClineUpstreamIgnoresUnrelatedPayloads(t *testing.T) {
+	info := &RelayInfo{}
+	info.ChannelMeta = &ChannelMeta{ChannelType: constant.ChannelTypeCline}
+	info.ObserveClineUpstream([]byte(`{"choices":[{"delta":{"content":"hi"}}]}`))
+	assert.Nil(t, info.ClineUpstream)
+
+	other := &RelayInfo{}
+	other.ChannelMeta = &ChannelMeta{ChannelType: constant.ChannelTypeOpenAI}
+	other.ObserveClineUpstream([]byte(`{"choices":[{"delta":{"provider_metadata":{"gateway":{"routing":{"finalProvider":"alibaba"}}}}}]}`))
+	assert.Nil(t, other.ClineUpstream)
 }
 
 // preferred：按顺序下发 order + only（收窄到配置集合），两种管道都要
@@ -323,4 +384,58 @@ func TestApplyClineUpstreamPinInvalidJSONIsPassedThrough(t *testing.T) {
 	if string(out) != string(input) {
 		t.Fatalf("非法 JSON 应原样放行, got %s", out)
 	}
+}
+
+// 钉回私有落点时不能带 has 或区域规则：该落点不声明任何能力，带了就再也匹配不到。
+func TestApplyClineUpstreamPinToPrivateUpstreamOmitsCapabilities(t *testing.T) {
+	info := newClineRelayInfo("cline-pass/model-a", map[string]dto.ClineUpstreamPin{
+		"cline-pass/model-a": {Upstreams: []string{ClinePrivateUpstream}, PinMode: "strict"},
+	})
+	out, err := ApplyClineUpstreamPin([]byte(`{"model":"cline-pass/model-a"}`), info)
+	require.NoError(t, err)
+	gateway := decodeBody(t, out)["providerOptions"].(map[string]any)["gateway"].(map[string]any)
+	assert.Equal(t, []string{ClinePrivateUpstream}, strSlice(t, gateway["only"]))
+	assert.NotContains(t, gateway, "has")
+	assert.NotContains(t, gateway, "inferenceRegion")
+	require.NotNil(t, info.ClineUpstream)
+	assert.Empty(t, info.ClineUpstream.Capabilities)
+	assert.False(t, info.ClineUpstream.Region)
+}
+
+// 显式 inference_region=off 时不发区域规则，其余取值仍然照常下发。
+func TestApplyClineUpstreamPinInferenceRegionToggle(t *testing.T) {
+	off := newClineRelayInfo("cline-pass/model-a", map[string]dto.ClineUpstreamPin{
+		"cline-pass/model-a": {Upstreams: []string{"deepseek"}, InferenceRegion: ClineInferenceRegionOff},
+	})
+	out, err := ApplyClineUpstreamPin([]byte(`{"model":"cline-pass/model-a"}`), off)
+	require.NoError(t, err)
+	gateway := decodeBody(t, out)["providerOptions"].(map[string]any)["gateway"].(map[string]any)
+	assert.NotContains(t, gateway, "inferenceRegion")
+	assert.False(t, off.ClineUpstream.Region)
+
+	on := newClineRelayInfo("cline-pass/model-a", map[string]dto.ClineUpstreamPin{
+		"cline-pass/model-a": {Upstreams: []string{"deepseek"}},
+	})
+	out, err = ApplyClineUpstreamPin([]byte(`{"model":"cline-pass/model-a"}`), on)
+	require.NoError(t, err)
+	gateway = decodeBody(t, out)["providerOptions"].(map[string]any)["gateway"].(map[string]any)
+	assert.Equal(t, map[string]any{
+		"scope": "global",
+		"providers": map[string]any{
+			ClinePrivateUpstream: map[string]any{"scope": "zone", "geoRegion": "us"},
+		},
+	}, gateway["inferenceRegion"])
+	assert.True(t, on.ClineUpstream.Region)
+}
+
+// 普通上游仍然要带 has，否则订阅模型会忽略 only；默认值不能与共享切片共用底层数组。
+func TestApplyClineUpstreamPinToNamedUpstreamKeepsCapabilities(t *testing.T) {
+	info := newClineRelayInfo("cline-pass/model-a", map[string]dto.ClineUpstreamPin{
+		"cline-pass/model-a": {Upstreams: []string{"deepseek"}, PinMode: "strict"},
+	})
+	out, err := ApplyClineUpstreamPin([]byte(`{"model":"cline-pass/model-a"}`), info)
+	require.NoError(t, err)
+	gateway := decodeBody(t, out)["providerOptions"].(map[string]any)["gateway"].(map[string]any)
+	assert.Equal(t, ClinePinCapabilities, strSlice(t, gateway["has"]))
+	assert.NotSame(t, &ClinePinCapabilities[0], &info.ClineUpstream.Capabilities[0])
 }
