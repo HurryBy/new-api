@@ -75,6 +75,33 @@ type ChannelMeta struct {
 	SupportStreamOptions bool // 是否支持流式选项
 }
 
+// HasNativeOpenAIRoles distinguishes the official protocol from gateways that
+// reuse OpenAI model names but accept only the traditional system role.
+func (info *RelayInfo) HasNativeOpenAIRoles() bool {
+	if info == nil || info.ChannelMeta == nil {
+		return false
+	}
+	if info.ChannelType == constant.ChannelTypeAzure {
+		return true
+	}
+	if info.ChannelType != constant.ChannelTypeOpenAI {
+		return false
+	}
+	base := strings.TrimSuffix(info.ChannelBaseUrl, "/")
+	officialBase := constant.GetChannelBaseURL(constant.ChannelTypeOpenAI)
+	return base == "" || base == officialBase || base == officialBase+"/v1"
+}
+
+// UseSystemInstructionRoles preserves the order and content of instructions for
+// upstream chat APIs that do not recognize the developer role.
+func UseSystemInstructionRoles(messages []dto.Message) {
+	for i := range messages {
+		if messages[i].Role == "developer" {
+			messages[i].Role = "system"
+		}
+	}
+}
+
 type TokenCountMeta struct {
 	//promptTokens int
 	estimatePromptTokens int

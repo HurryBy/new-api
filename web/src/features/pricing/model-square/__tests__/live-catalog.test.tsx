@@ -76,8 +76,8 @@ const catalog: PricingData = {
   vendors: [{ id: 7, name: 'Gateway Lab' }],
   group_ratio: { default: 1, premium: 2 },
   usable_group: {
-    default: { desc: 'Default', ratio: 1 },
-    premium: { desc: 'Premium', ratio: 2 },
+    default: { desc: 'Standard access for everyday use.', ratio: 1 },
+    premium: 'Priority access for longer conversations.',
   },
   supported_endpoint: {
     openai: { path: '/v1/chat/completions', method: 'POST' },
@@ -227,9 +227,7 @@ describe('model square catalog', () => {
     expect(await within(card).findByText('98.50%')).toBeVisible()
     expect(screen.getAllByRole('article')).toHaveLength(2)
     expect(screen.queryByText(/Preview only/)).not.toBeInTheDocument()
-    expect(
-      screen.queryByRole('link', { name: 'Original version' })
-    ).toBeNull()
+    expect(screen.queryByRole('link', { name: 'Original version' })).toBeNull()
     expect(screen.queryByText('miuix')).not.toBeInTheDocument()
   })
 
@@ -331,22 +329,11 @@ describe('model square catalog', () => {
     expect(trigger).toHaveFocus()
   })
 
-  it('uses server metadata for capability filters and resets an empty favorites selection', async () => {
+  it('shows all model capabilities together and resets an empty favorites selection', async () => {
     const user = await renderCatalog()
     await screen.findByRole('article', { name: 'gateway-live-text' })
-    await user.click(
-      within(screen.getByRole('group', { name: 'Capabilities' })).getByRole(
-        'button',
-        { name: 'Reasoning' }
-      )
-    )
-    expect(screen.getAllByRole('article')).toHaveLength(1)
-    await user.click(
-      within(screen.getByRole('group', { name: 'Capabilities' })).getByRole(
-        'button',
-        { name: 'All models' }
-      )
-    )
+    expect(screen.queryByRole('group', { name: 'Capabilities' })).toBeNull()
+    expect(screen.getAllByRole('article')).toHaveLength(2)
     const toggle = screen.getByRole('button', { name: 'Filters' })
     expect(toggle).toHaveAttribute('aria-expanded', 'false')
     expect(
@@ -366,6 +353,30 @@ describe('model square catalog', () => {
     expect(
       screen.getByRole('article', { name: 'gateway-live-text' })
     ).toBeVisible()
+  })
+
+  it('shows the selected group description and clears it for all groups', async () => {
+    const user = await renderCatalog('/pricing/?group=premium')
+    expect(
+      await screen.findByText('Priority access for longer conversations.')
+    ).toBeVisible()
+    await user.click(screen.getByRole('button', { name: 'Filters' }))
+    await user.click(screen.getByRole('button', { name: /^default/i }))
+    expect(
+      await screen.findByText('Standard access for everyday use.')
+    ).toBeVisible()
+    expect(
+      screen.queryByText('Priority access for longer conversations.')
+    ).toBeNull()
+    await user.click(screen.getByRole('button', { name: 'All Groups' }))
+    expect(screen.queryByText('Standard access for everyday use.')).toBeNull()
+  })
+
+  it('explains when the selected group has no configured description', async () => {
+    pricingResponse = async () => ({ data: { ...catalog, usable_group: { premium: '  ' } } })
+    await renderCatalog('/pricing/?group=premium')
+    const summary = await screen.findByText('Group description')
+    expect(summary.closest('[role="status"]')).toHaveTextContent('No description available.')
   })
 
   it('updates real group, recharge and token-unit prices without changing the selected model', async () => {
@@ -402,5 +413,4 @@ describe('model square catalog', () => {
       await screen.findByRole('article', { name: 'gateway-live-text' })
     ).toBeVisible()
   })
-
 })

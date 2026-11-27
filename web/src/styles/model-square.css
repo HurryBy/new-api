@@ -21,14 +21,14 @@ For commercial licensing, please contact support@quantumnous.com
 .miuix-preview,
 .miuix-preview-dialog,
 .miuix-dropdown-menu {
-  --preview-paper: #f5f6f8;
-  --preview-ink: #202329;
-  --preview-muted: #626b78;
-  --preview-line: #e5e9ef;
+  --preview-paper: #e6effc;
+  --preview-ink: #132d50;
+  --preview-muted: #455e7b;
+  --preview-line: #b9cfea;
   --preview-blue: #2165d5;
-  --preview-blue-soft: #ebf2ff;
+  --preview-blue-soft: #cfdef7;
   --preview-positive: #168659;
-  --preview-surface: #fff;
+  --preview-surface: #f5f9ff;
   --preview-display:
     'Manrope Variable', 'Public Sans Variable', 'PingFang SC',
     'Microsoft YaHei', sans-serif;
@@ -66,14 +66,14 @@ For commercial licensing, please contact support@quantumnous.com
 .dark .miuix-live,
 .dark .miuix-preview-dialog,
 .dark .miuix-dropdown-menu {
-  --preview-paper: #14171d;
+  --preview-paper: #101d32;
   --preview-ink: #edf0f6;
   --preview-muted: #a2abbb;
-  --preview-line: #313742;
+  --preview-line: #344e70;
   --preview-blue: #83afff;
-  --preview-blue-soft: #27354e;
+  --preview-blue-soft: #253f61;
   --preview-positive: #6acb9e;
-  --preview-surface: #20252d;
+  --preview-surface: #192b44;
   --primary-foreground: #142441;
 }
 
@@ -244,6 +244,7 @@ For commercial licensing, please contact support@quantumnous.com
   font-size: 11px;
 }
 .miuix-search-section {
+  margin-bottom: 18px;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -641,6 +642,38 @@ For commercial licensing, please contact support@quantumnous.com
 .miuix-live .miuix-page {
   padding-top: 64px;
 }
+.miuix-live .miuix-hero {
+  margin-block: 20px;
+  padding: clamp(18px, 3vw, 38px);
+  border-radius: 22px;
+  background: linear-gradient(110deg, #123d78, #215eb1);
+  color: #fff;
+}
+.miuix-live .miuix-hero-description,
+.miuix-live .miuix-hero-stats > span {
+  color: #dbeaff;
+}
+.miuix-live .miuix-hero-stats strong {
+  color: #fff;
+}
+.miuix-live .miuix-results-toolbar,
+.miuix-live .miuix-live-filter-card {
+  background: var(--preview-blue-soft);
+}
+.miuix-result-summary {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+.miuix-group-description {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.miuix-group-description strong {
+  color: var(--preview-blue);
+  margin-inline-end: 0.4em;
+}
 .miuix-live-search {
   flex: 1;
   min-width: 0;
@@ -675,7 +708,7 @@ For commercial licensing, please contact support@quantumnous.com
 .miuix-live .miuix-live-model {
   position: relative;
   overflow: hidden;
-  border: 1px solid transparent;
+  border: 1px solid var(--preview-line);
   border-radius: 22px;
   background: var(--preview-surface);
   transition:

@@ -109,6 +109,11 @@ func TextHelper(c *gin.Context, info *relaycommon.RelayInfo) (newAPIError *types
 		}
 		requestBody = common.NewReplayableBodyReader(storage)
 	} else {
+		// Non-OpenAI adaptors may implement their own role switch rather than
+		// using the shared protocol converters. Never turn instructions into user text.
+		if info.ApiType != constant.APITypeOpenAI {
+			relaycommon.UseSystemInstructionRoles(request.Messages)
+		}
 		convertedRequest, err := adaptor.ConvertOpenAIRequest(c, info, request)
 		if err != nil {
 			return newConvertRequestFailedError(c, info, err)

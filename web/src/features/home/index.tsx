@@ -123,7 +123,7 @@ export function Home() {
   }
 
   return (
-    <div className='astral-home dark'>
+    <div className='astral-home'>
       <PublicLayout showMainContainer={false}>
         <AstralLanding isAuthenticated={isAuthenticated} />
         <Footer className='astral-footer' />

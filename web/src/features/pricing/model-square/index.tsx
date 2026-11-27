@@ -41,7 +41,7 @@ import { LoadingSkeleton } from '@/features/pricing/components/loading-skeleton'
 import { ModelCardGrid } from '@/features/pricing/components/model-card-grid'
 import { PricingSidebar } from '@/features/pricing/components/pricing-sidebar'
 import { SearchBar } from '@/features/pricing/components/search-bar'
-import { EXCLUDED_GROUPS } from '@/features/pricing/constants'
+import { EXCLUDED_GROUPS, FILTER_ALL } from '@/features/pricing/constants'
 import { useFilters } from '@/features/pricing/hooks/use-filters'
 import { usePricingData } from '@/features/pricing/hooks/use-pricing-data'
 import type { PricingModel } from '@/features/pricing/types'
@@ -50,9 +50,7 @@ import { toIntlLocale } from '@/i18n/languages'
 import { formatNumber } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
-import { MiuixCategories } from './live-categories'
 import { MiuixModelDetails } from './live-details'
-import { matchesModelCategory, type ModelCategory } from './model-category'
 import { MiuixDisplayControls } from './preview-controls'
 
 import '@/styles/model-square.css'
@@ -68,7 +66,6 @@ export function ModelSquare() {
   const locale = toIntlLocale(i18n.resolvedLanguage || i18n.language)
   const data = usePricingData()
   const filters = useFilters(data.models)
-  const [category, setCategory] = useState<ModelCategory>('all')
   const [favorites, setFavorites] = useState<ReadonlySet<string>>(
     () => new Set()
   )
@@ -90,18 +87,21 @@ export function ModelSquare() {
   )
   const models = useMemo(
     () =>
-      filters.filteredModels.filter(
-        (model) =>
-          matchesModelCategory(model, category) &&
-          (!favoritesOnly || favorites.has(model.model_name))
-      ),
-    [filters.filteredModels, category, favoritesOnly, favorites]
+      favoritesOnly
+        ? filters.filteredModels.filter((model) =>
+            favorites.has(model.model_name)
+          )
+        : filters.filteredModels,
+    [filters.filteredModels, favoritesOnly, favorites]
   )
   const hasFilters =
-    filters.hasActiveFilters ||
-    Boolean(filters.searchInput) ||
-    category !== 'all' ||
-    favoritesOnly
+    filters.hasActiveFilters || Boolean(filters.searchInput) || favoritesOnly
+  const selectedGroup =
+    filters.groupFilter === FILTER_ALL
+      ? undefined
+      : data.usableGroup[filters.groupFilter]
+  const description =
+    typeof selectedGroup === 'string' ? selectedGroup : selectedGroup?.desc
 
   const openDetails = useCallback((modelName: string) => {
     detailsTrigger.current =
@@ -113,7 +113,6 @@ export function ModelSquare() {
   const resetFilters = () => {
     filters.clearFilters()
     filters.clearSearch()
-    setCategory('all')
     setFavoritesOnly(false)
   }
   const renderModelCard = useCallback(
@@ -260,7 +259,6 @@ export function ModelSquare() {
               {t('Filters')}
             </Button>
           </section>
-          <MiuixCategories value={category} onChange={setCategory} />
           <div className='miuix-catalog-layout'>
             <Collapsible open={desktop || filtersOpen} className='contents'>
               <CollapsibleContent
@@ -304,12 +302,22 @@ export function ModelSquare() {
             </Collapsible>
             <section className='miuix-results' aria-label={t('Models')}>
               <div className='miuix-results-toolbar'>
-                <div className='miuix-result-count'>
-                  <span role='status' aria-live='polite'>
-                    {t('{{count}} models', { count: models.length })}
-                  </span>
-                  {hasFilters && (
-                    <span>/ {formatNumber(data.models.length, locale)}</span>
+                <div className='miuix-result-summary' role='status'>
+                  <div className='miuix-result-count'>
+                    <span>
+                      {t('{{count}} models', { count: models.length })}
+                    </span>
+                    {hasFilters && (
+                      <span>/ {formatNumber(data.models.length, locale)}</span>
+                    )}
+                  </div>
+                  {selectedGroup !== undefined && (
+                    <p className='miuix-group-description'>
+                      <strong>{t('Group description')}</strong>{' '}
+                      <span>
+                        {description?.trim() || t('No description available.')}
+                      </span>
+                    </p>
                   )}
                 </div>
                 <div className='miuix-result-controls'>

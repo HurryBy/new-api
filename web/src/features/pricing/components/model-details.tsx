@@ -98,6 +98,7 @@ import {
 import type {
   ModelCapability,
   PriceType,
+  PricingData,
   PricingModel,
   TokenUnit,
 } from '../types'
@@ -990,7 +991,7 @@ function getDynamicFormattedPricesByTier(
 type GroupPricingSectionProps = {
   model: PricingModel
   groupRatio: Record<string, number>
-  usableGroup: Record<string, { desc: string; ratio: number }>
+  usableGroup: PricingData['usable_group']
   autoGroups: string[]
   priceRate: number
   usdExchangeRate: number
@@ -1460,7 +1461,7 @@ const TAB_META: Record<
 export interface ModelDetailsContentProps {
   model: PricingModel
   groupRatio: Record<string, number>
-  usableGroup: Record<string, { desc: string; ratio: number }>
+  usableGroup: PricingData['usable_group']
   endpointMap: Record<string, { path?: string; method?: string }>
   autoGroups: string[]
   priceRate: number

@@ -333,3 +333,34 @@ func requireOrderedSubstrings(t *testing.T, s string, parts ...string) {
 		offset += idx + len(part)
 	}
 }
+
+func TestDeveloperRoleCompatibility(t *testing.T) {
+	for _, tc := range []struct {
+		name, base, model, first, dev, responsesRole string
+		channel                                      int
+	}{
+		{"compatible vendor", "https://api.cline.bot", "gpt-5", "system", "system", "system", constant.ChannelTypeCline},
+		{"custom OpenAI endpoint", "https://gateway.example", "gpt-5", "system", "system", "system", constant.ChannelTypeOpenAI},
+		{"legacy chat on native endpoint", "https://api.openai.com", "gpt-3.5-turbo", "system", "system", "developer", constant.ChannelTypeOpenAI},
+		{"native reasoning model", "https://api.openai.com", "gpt-5", "developer", "developer", "developer", constant.ChannelTypeOpenAI},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			c, _, _, info := newResponsesChatTestContext(t, "", false)
+			info.ChannelType, info.ChannelBaseUrl, info.UpstreamModelName = tc.channel, tc.base, tc.model
+			req := dto.GeneralOpenAIRequest{Model: tc.model, Messages: []dto.Message{{Role: "system", Content: "rules"}, {Role: "user", Content: "developer"}, {Role: "developer", Content: "second rule"}}}
+			converted, err := (&Adaptor{}).ConvertOpenAIRequest(c, info, &req)
+			require.NoError(t, err)
+			msgs := converted.(*dto.GeneralOpenAIRequest).Messages
+			require.Len(t, msgs, 3)
+			assert.Equal(t, tc.first, msgs[0].Role)
+			assert.Equal(t, "user", msgs[1].Role)
+			assert.Equal(t, "developer", msgs[1].Content)
+			assert.Equal(t, tc.dev, msgs[2].Role)
+			assert.Equal(t, "second rule", msgs[2].Content)
+			request := dto.OpenAIResponsesRequest{Model: tc.model, Input: []byte(`[{"role":"developer","content":[{"type":"input_text","text":"developer"}]},{"type":"function_call_output","call_id":"c","output":"developer"}]`)}
+			resp, err := (&Adaptor{}).ConvertOpenAIResponsesRequest(c, info, request)
+			require.NoError(t, err)
+			assert.JSONEq(t, `[{"role":"`+tc.responsesRole+`","content":[{"type":"input_text","text":"developer"}]},{"type":"function_call_output","call_id":"c","output":"developer"}]`, string(resp.(dto.OpenAIResponsesRequest).Input))
+		})
+	}
+}

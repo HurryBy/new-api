@@ -16,7 +16,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-.astral-home.dark {
+.dark .astral-home {
   --background: #03000a;
   --foreground: #faf9fc;
   --card: #121017;
@@ -35,11 +35,25 @@ For commercial licensing, please contact support@quantumnous.com
   --input: #33293e;
   --ring: #c084fc;
   color-scheme: dark;
+}
+.astral-home {
   font-family:
     'Inter', 'Public Sans Variable', 'PingFang SC', 'Microsoft YaHei',
     sans-serif;
   background: var(--background);
   color: var(--foreground);
+}
+
+.light .astral-home {
+  color-scheme: light;
+  --background: #f7f7ff;
+  --foreground: #211c3b;
+  --card: #fff;
+  --muted-foreground: #55566d;
+  --primary: #5844a0;
+  --primary-foreground: #fff;
+  --border: #d6d4e6;
+  --ring: #6854ad;
 }
 
 .astral-main {
@@ -183,7 +197,7 @@ For commercial licensing, please contact support@quantumnous.com
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #d0adf2;
+  color: light-dark(#60458e, #d0adf2);
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.05em;
@@ -201,7 +215,12 @@ For commercial licensing, please contact support@quantumnous.com
   text-wrap: balance;
 }
 .astral-gradient-text {
-  background: linear-gradient(95deg, #ffb381 4%, #ec8daf 50%, #bd83ff 100%);
+  background: linear-gradient(
+    95deg,
+    light-dark(#9b4523, #ffb381) 4%,
+    light-dark(#993968, #ec8daf) 50%,
+    light-dark(#653c9a, #bd83ff) 100%
+  );
   background-clip: text;
   color: transparent;
 }
@@ -209,7 +228,7 @@ For commercial licensing, please contact support@quantumnous.com
   max-width: 440px;
   font-size: 15px;
   line-height: 1.9;
-  color: #a9a4b2;
+  color: light-dark(#55566d, #a9a4b2);
   text-wrap: pretty;
 }
 .astral-actions {
@@ -223,13 +242,13 @@ For commercial licensing, please contact support@quantumnous.com
   padding: 0 23px;
   gap: 16px;
   border-radius: 999px;
-  color: #17111d;
-  background: #f5effc;
+  color: light-dark(#ffffff, #17111d);
+  background: light-dark(#513884, #f5effc);
   font-size: 13px;
   box-shadow: 0 0 30px #c084fc12;
 }
 .astral-home .astral-primary-button:hover {
-  background: #e7d4fa;
+  background: light-dark(#402a70, #e7d4fa);
   transform: translateY(-2px);
 }
 .astral-home .astral-secondary-button {
@@ -237,13 +256,13 @@ For commercial licensing, please contact support@quantumnous.com
   padding: 0 20px;
   gap: 13px;
   border-radius: 999px;
-  background: #ffffff04;
-  border-color: #ffffff20;
-  color: #ded9e5;
+  background: light-dark(#ffffffaa, #ffffff04);
+  border-color: light-dark(#61538266, #ffffff20);
+  color: light-dark(#29223e, #ded9e5);
   font-size: 13px;
 }
 .astral-home .astral-secondary-button:hover {
-  background: #ffffff0c;
+  background: light-dark(#5140781b, #ffffff0c);
   border-color: #c084fc60;
 }
 .astral-hero-footnote {
@@ -251,7 +270,7 @@ For commercial licensing, please contact support@quantumnous.com
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #97909f;
+  color: light-dark(#55566d, #97909f);
   font-size: 11px;
   line-height: 1.6;
 }
@@ -270,7 +289,7 @@ For commercial licensing, please contact support@quantumnous.com
 }
 .astral-provider-rail > p {
   font-family: 'JetBrains Mono', Consolas, monospace;
-  color: #918998;
+  color: light-dark(#55566d, #918998);
   font-size: 10px;
   letter-spacing: 0.12em;
   margin-bottom: 24px;
@@ -287,19 +306,20 @@ For commercial licensing, please contact support@quantumnous.com
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #a5a0ae;
+  color: light-dark(#55566d, #a5a0ae);
   font-size: 18px;
   font-weight: 500;
   letter-spacing: -0.035em;
 }
 .astral-provider-rail > div > .astral-provider-more {
-  color: #8f829b;
+  color: light-dark(#55566d, #8f829b);
   font-size: 13px;
   letter-spacing: 0;
 }
 
 /* The stationary scene provides stable pointer bounds; only its inner plane tilts. */
 .gateway-scene {
+  color: light-dark(#27213e, #faf9fc);
   position: relative;
   perspective: 1200px;
   min-width: 0;
@@ -357,9 +377,13 @@ For commercial licensing, please contact support@quantumnous.com
   flex-direction: column;
   border: 1px solid #a18ab53c;
   border-radius: 14px;
-  background: linear-gradient(140deg, #211b29f7, #100e17fa 70%);
+  background: linear-gradient(
+    140deg,
+    light-dark(#fffffffa, #211b29f7),
+    light-dark(#f4f1fc, #100e17fa) 70%
+  );
   box-shadow:
-    0 40px 110px #000b,
+    0 40px 110px light-dark(#35214c33, #000b),
     0 0 50px #a55efa0b,
     inset 0 1px #ffffff0a;
   overflow: hidden;
@@ -380,10 +404,10 @@ For commercial licensing, please contact support@quantumnous.com
   display: flex;
   align-items: center;
   gap: 15px;
-  border-bottom: 1px solid #ffffff09;
+  border-bottom: 1px solid light-dark(#51396621, #ffffff09);
   height: 39px;
   padding: 0 15px;
-  color: #a99daf;
+  color: light-dark(#5c516c, #a99daf);
   font-family: Consolas, monospace;
   font-size: 10px;
 }
@@ -409,7 +433,7 @@ For commercial licensing, please contact support@quantumnous.com
 .gateway-demo-label {
   margin-left: auto;
   padding: 2px 6px;
-  border: 1px solid #ffffff12;
+  border: 1px solid light-dark(#5139662d, #ffffff12);
   border-radius: 4px;
   font-family: inherit;
 }
@@ -423,8 +447,8 @@ For commercial licensing, please contact support@quantumnous.com
   padding: 16px 8px 12px;
   width: 110px;
   flex-shrink: 0;
-  border-right: 1px solid #ffffff09;
-  background: #ffffff02;
+  border-right: 1px solid light-dark(#51396621, #ffffff09);
+  background: light-dark(#f4f0fa, #ffffff02);
 }
 .gateway-sidebar-brand {
   display: flex;
@@ -446,7 +470,7 @@ For commercial licensing, please contact support@quantumnous.com
   white-space: nowrap;
 }
 .gateway-nav-group {
-  color: #a092ab;
+  color: light-dark(#5c516c, #a092ab);
   font-size: 8px;
   padding: 8px 7px 3px;
 }
@@ -457,7 +481,7 @@ For commercial licensing, please contact support@quantumnous.com
   padding: 7px;
   border-radius: 5px;
   font-size: 8px;
-  color: #c0b5cb;
+  color: light-dark(#493e59, #c0b5cb);
   min-width: 0;
 }
 .gateway-nav-item > span {
@@ -470,7 +494,7 @@ For commercial licensing, please contact support@quantumnous.com
 }
 .gateway-sidebar-active {
   background: #a966e623;
-  color: #d7a5ff;
+  color: light-dark(#603590, #d7a5ff);
   box-shadow: inset 0 0 0 1px #c084fc15;
 }
 .gateway-sidebar-bottom {
@@ -508,14 +532,14 @@ For commercial licensing, please contact support@quantumnous.com
   justify-content: space-between;
   gap: 8px;
   margin-bottom: 14px;
-  color: #b7a5c5;
+  color: light-dark(#5c516c, #b7a5c5);
 }
 .gateway-view-tabs {
   display: flex;
   align-items: center;
   gap: 9px;
   font-size: 7px;
-  background: #ffffff05;
+  background: light-dark(#e9e3f2, #ffffff05);
   border-radius: 20px;
   padding: 4px;
   min-width: 0;
@@ -526,13 +550,13 @@ For commercial licensing, please contact support@quantumnous.com
 }
 .gateway-view-tabs span:first-child {
   background: #b378e618;
-  color: #e2c6fa;
+  color: light-dark(#61368c, #e2c6fa);
   border-radius: 12px;
 }
 .gateway-metrics {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  border: 1px solid #ffffff0d;
+  border: 1px solid light-dark(#51396625, #ffffff0d);
   border-radius: 8px;
   overflow: hidden;
   margin-bottom: 12px;
@@ -540,7 +564,7 @@ For commercial licensing, please contact support@quantumnous.com
 .gateway-metrics > div {
   padding: 11px 7px;
   min-width: 0;
-  border-right: 1px solid #ffffff09;
+  border-right: 1px solid light-dark(#51396621, #ffffff09);
 }
 .gateway-metrics > div:last-child {
   border-right: 0;
@@ -549,7 +573,7 @@ For commercial licensing, please contact support@quantumnous.com
   display: flex;
   align-items: center;
   gap: 4px;
-  color: #c0b0cc;
+  color: light-dark(#5c516c, #c0b0cc);
   font-size: 7px;
   min-height: 24px;
 }
@@ -570,13 +594,13 @@ For commercial licensing, please contact support@quantumnous.com
   font:
     600 clamp(10px, 1.05vw, 16px)/1.3 Consolas,
     monospace;
-  color: #f0e6f9;
+  color: light-dark(#302541, #f0e6f9);
   margin: 7px 0 5px;
   overflow-wrap: anywhere;
 }
 .gateway-metrics small {
   display: block;
-  color: #a496b1;
+  color: light-dark(#5c516c, #a496b1);
   font-size: 6px;
   line-height: 1.5;
 }
@@ -586,11 +610,11 @@ For commercial licensing, please contact support@quantumnous.com
   align-items: center;
   gap: 6px 10px;
   padding: 10px;
-  border: 1px solid #ffffff0b;
+  border: 1px solid light-dark(#51396625, #ffffff0b);
   border-radius: 7px;
   margin-bottom: 12px;
   font-size: 6px;
-  color: #b6a6c5;
+  color: light-dark(#5c516c, #b6a6c5);
 }
 .gateway-health strong {
   display: flex;
@@ -598,22 +622,22 @@ For commercial licensing, please contact support@quantumnous.com
   gap: 4px;
   font-size: 7px;
   font-weight: 500;
-  color: #a5d7c3;
+  color: light-dark(#196347, #a5d7c3);
 }
 .gateway-health b {
-  color: #a7dbc5;
+  color: light-dark(#196347, #a7dbc5);
   font-family: Consolas, monospace;
   font-weight: 500;
   white-space: nowrap;
 }
 .gateway-health > span:nth-child(3) b {
-  color: #edba8f;
+  color: light-dark(#88481e, #edba8f);
 }
 .gateway-consumption {
-  border: 1px solid #ffffff0c;
+  border: 1px solid light-dark(#51396625, #ffffff0c);
   border-radius: 8px;
   padding: 10px;
-  background: #ffffff02;
+  background: light-dark(#f4f0fa, #ffffff02);
 }
 .gateway-panel-label {
   display: flex;
@@ -621,7 +645,7 @@ For commercial licensing, please contact support@quantumnous.com
   justify-content: space-between;
   gap: 8px;
   font-size: 8px;
-  color: #d5c7e2;
+  color: light-dark(#403348, #d5c7e2);
 }
 .gateway-panel-label > span {
   display: flex;
@@ -630,7 +654,7 @@ For commercial licensing, please contact support@quantumnous.com
   gap: 5px;
 }
 .gateway-panel-label small {
-  color: #a494b4;
+  color: light-dark(#5c516c, #a494b4);
   font-size: 6px;
 }
 .gateway-panel-label .size-5 {
@@ -654,7 +678,7 @@ For commercial licensing, please contact support@quantumnous.com
   font:
     7px Consolas,
     monospace;
-  color: #a393b3;
+  color: light-dark(#5c516c, #a393b3);
   padding-bottom: 17px;
 }
 .gateway-chart-plot {
@@ -667,10 +691,10 @@ For commercial licensing, please contact support@quantumnous.com
   inset: 0 0 17px;
   background: repeating-linear-gradient(
     to top,
-    #ffffff08 0 1px,
+    light-dark(#5139661c, #ffffff08) 0 1px,
     transparent 1px 50%
   );
-  border-bottom: 1px solid #ffffff16;
+  border-bottom: 1px solid light-dark(#51396634, #ffffff16);
 }
 .gateway-chart-bars {
   position: absolute;
@@ -686,22 +710,22 @@ For commercial licensing, please contact support@quantumnous.com
   justify-content: flex-end;
   border-radius: 2px 2px 0 0;
   overflow: hidden;
-  background: #bb80ea;
+  background: light-dark(#8550b6, #bb80ea);
 }
 .gateway-chart-bars i:first-child {
   height: 18%;
-  background: #eaad89;
+  background: light-dark(#b96f52, #eaad89);
 }
 .gateway-chart-bars i:last-child {
   height: 12%;
-  background: #819ed9;
+  background: light-dark(#627cba, #819ed9);
 }
 .gateway-chart-times {
   position: absolute;
   inset: auto 0 0;
   display: flex;
   justify-content: space-between;
-  color: #a99ab7;
+  color: light-dark(#5c516c, #a99ab7);
   font:
     6px Consolas,
     monospace;
@@ -711,7 +735,7 @@ For commercial licensing, please contact support@quantumnous.com
   justify-content: center;
   flex-wrap: wrap;
   gap: 10px;
-  color: #b7a8c4;
+  color: light-dark(#5c516c, #b7a8c4);
   font-size: 7px;
 }
 .gateway-chart-legend span {
@@ -722,24 +746,24 @@ For commercial licensing, please contact support@quantumnous.com
 .gateway-chart-legend i {
   width: 5px;
   height: 5px;
-  background: #bb80ea;
+  background: light-dark(#8550b6, #bb80ea);
 }
 .gateway-chart-legend span:nth-child(2) i {
-  background: #eaad89;
+  background: light-dark(#b96f52, #eaad89);
 }
 .gateway-chart-legend span:nth-child(3) i {
-  background: #819ed9;
+  background: light-dark(#627cba, #819ed9);
 }
 .gateway-mini-trend {
   margin-top: 11px;
-  border: 1px solid #ffffff0b;
+  border: 1px solid light-dark(#51396625, #ffffff0b);
   border-radius: 7px;
   padding: 9px 10px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  color: #bca4d2;
+  color: light-dark(#674d82, #bca4d2);
 }
 .gateway-mini-trend > span {
   display: flex;
@@ -763,10 +787,14 @@ For commercial licensing, please contact support@quantumnous.com
   transform: translateZ(55px);
   border: 1px solid #a17dbe44;
   border-radius: 12px;
-  background: linear-gradient(100deg, #21182bee, #1b1524f7);
+  background: linear-gradient(
+    100deg,
+    light-dark(#fff, #21182bee),
+    light-dark(#f4effc, #1b1524f7)
+  );
   box-shadow:
-    0 16px 45px #0007,
-    inset 0 1px #ffffff08;
+    0 16px 45px light-dark(#41315024, #0007),
+    inset 0 1px light-dark(#5139661c, #ffffff08);
   backdrop-filter: blur(16px);
 }
 .gateway-code-icon {
@@ -777,21 +805,21 @@ For commercial licensing, please contact support@quantumnous.com
   border: 1px solid #b78fdd35;
   border-radius: 8px;
   background: #b78fdd12;
-  color: #caa3e8;
+  color: light-dark(#654187, #caa3e8);
 }
 .gateway-floating-code small {
-  color: #a696b6;
+  color: light-dark(#5c516c, #a696b6);
   display: block;
   font-size: 9px;
   margin-bottom: 4px;
 }
 .gateway-floating-code code {
-  color: #e4d4f0;
+  color: light-dark(#31233e, #e4d4f0);
   font-size: 10px;
 }
 .gateway-code-ok {
   margin-left: auto;
-  color: #a0cdb8;
+  color: light-dark(#196347, #a0cdb8);
   background: #93d4b310;
   border: 1px solid #93d4b31a;
   border-radius: 5px;
@@ -829,18 +857,18 @@ For commercial licensing, please contact support@quantumnous.com
   gap: 14px;
 }
 .astral-value-benefits li > svg {
-  color: #c19bdf;
+  color: light-dark(#60458e, #c19bdf);
   flex-shrink: 0;
   margin-top: 2px;
 }
 .astral-value-benefits strong {
   font-size: 13px;
   font-weight: 500;
-  color: #e8dcee;
+  color: light-dark(#29223e, #e8dcee);
 }
 .astral-value-benefits p {
   font-size: 12px;
-  color: #ac9db8;
+  color: light-dark(#55566d, #ac9db8);
   line-height: 1.8;
   margin-top: 5px;
   max-width: 340px;
@@ -850,7 +878,11 @@ For commercial licensing, please contact support@quantumnous.com
   border-radius: 20px;
   padding: 28px;
   min-width: 0;
-  background: linear-gradient(140deg, #201629d9, #120d1be6 70%);
+  background: linear-gradient(
+    140deg,
+    light-dark(#ffffffed, #201629d9),
+    light-dark(#eeeafb, #120d1be6) 70%
+  );
   box-shadow:
     0 30px 110px #643b8010,
     inset 0 1px #ffffff06;
@@ -860,7 +892,7 @@ For commercial licensing, please contact support@quantumnous.com
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  color: #b58dce;
+  color: light-dark(#60458e, #b58dce);
 }
 .astral-value-caption .astral-eyebrow {
   margin-bottom: 0;
@@ -881,25 +913,25 @@ For commercial licensing, please contact support@quantumnous.com
   align-items: center;
   gap: 10px;
   padding: 12px 13px;
-  border: 1px solid #ffffff12;
+  border: 1px solid light-dark(#53466c27, #ffffff12);
   border-radius: 9px;
-  background: #ffffff03;
+  background: light-dark(#ffffffb3, #ffffff03);
   font-size: 12px;
-  color: #d8c7e6;
+  color: light-dark(#29223e, #d8c7e6);
 }
 .astral-convergence-sources > div:nth-child(2) {
-  color: #e3b397;
+  color: light-dark(#884821, #e3b397);
 }
 .astral-convergence-sources > div:nth-child(3) {
-  color: #a8bbed;
+  color: light-dark(#374f8b, #a8bbed);
 }
 .astral-convergence-sources > div:nth-child(4) {
-  color: #b695ed;
+  color: light-dark(#60458e, #b695ed);
 }
 .astral-convergence-tracks {
   position: relative;
   height: 260px;
-  color: #ba82e2;
+  color: light-dark(#60458e, #ba82e2);
 }
 .astral-convergence-tracks svg {
   width: 100%;
@@ -943,7 +975,11 @@ For commercial licensing, please contact support@quantumnous.com
   margin: 0 auto 14px;
   border: 1px solid #c084fc66;
   border-radius: 22px;
-  background: radial-gradient(circle at 50% 30%, #9a52c533, #1f122d);
+  background: radial-gradient(
+    circle at 50% 30%,
+    #9a52c533,
+    light-dark(#eee4fb, #1f122d)
+  );
   box-shadow:
     0 0 0 8px #c084fc04,
     0 0 40px #b46dea20;
@@ -961,7 +997,7 @@ For commercial licensing, please contact support@quantumnous.com
 }
 .astral-convergence-hub > span {
   display: block;
-  color: #ad96bf;
+  color: light-dark(#55566d, #ad96bf);
   font-size: 10px;
   margin-top: 6px;
 }
@@ -975,7 +1011,7 @@ For commercial licensing, please contact support@quantumnous.com
   background: linear-gradient(110deg, #d3a0740f, #b77ee809);
 }
 .astral-wallet-icon {
-  color: #e8bc98;
+  color: light-dark(#884821, #e8bc98);
   flex-shrink: 0;
 }
 .astral-value-wallet > div {
@@ -985,7 +1021,7 @@ For commercial licensing, please contact support@quantumnous.com
 .astral-value-wallet > div > span {
   display: block;
   font-size: 10px;
-  color: #bda6bf;
+  color: light-dark(#55566d, #bda6bf);
   margin-bottom: 7px;
 }
 .astral-value-wallet strong {
@@ -993,10 +1029,10 @@ For commercial licensing, please contact support@quantumnous.com
   font-size: 14px;
   font-weight: 500;
   line-height: 1.6;
-  color: #f1d9c7;
+  color: light-dark(#884821, #f1d9c7);
 }
 .astral-value-wallet > svg {
-  color: #c3a1d9;
+  color: light-dark(#60458e, #c3a1d9);
   flex-shrink: 0;
 }
 .astral-value-footer {
@@ -1004,7 +1040,7 @@ For commercial licensing, please contact support@quantumnous.com
   align-items: center;
   justify-content: center;
   gap: 7px;
-  color: #b8a4c6;
+  color: light-dark(#55566d, #b8a4c6);
   font-size: 10px;
   line-height: 1.7;
   margin-top: 18px;
@@ -1031,12 +1067,12 @@ For commercial licensing, please contact support@quantumnous.com
   padding: 100px 0;
 }
 .astral-models {
-  border-top: 1px solid #ffffff0c;
+  border-top: 1px solid light-dark(#5140781b, #ffffff0c);
   margin-top: 25px;
   scroll-margin-top: 85px;
 }
 .astral-eyebrow {
-  color: #bca0d5;
+  color: light-dark(#60458e, #bca0d5);
   font-family: 'JetBrains Mono', Consolas, monospace;
   font-size: 10px;
   text-transform: uppercase;
@@ -1052,7 +1088,7 @@ For commercial licensing, please contact support@quantumnous.com
   text-wrap: balance;
 }
 .astral-section h2 span {
-  color: #9f94af;
+  color: light-dark(#55566d, #9f94af);
 }
 .astral-section h2 .astral-gradient-text {
   color: transparent;
@@ -1066,15 +1102,19 @@ For commercial licensing, please contact support@quantumnous.com
 }
 .astral-section-description {
   max-width: 415px;
-  color: #a19aa9;
+  color: light-dark(#55566d, #a19aa9);
   font-size: 14px;
   line-height: 1.9;
   text-wrap: pretty;
 }
 .astral-model-browser {
-  border: 1px solid #ffffff12;
+  border: 1px solid light-dark(#53466c27, #ffffff12);
   border-radius: 17px;
-  background: linear-gradient(130deg, #15111c, #0b0811 65%);
+  background: linear-gradient(
+    130deg,
+    light-dark(#fff, #15111c),
+    light-dark(#f1effb, #0b0811) 65%
+  );
   overflow: hidden;
   gap: 0;
 }
@@ -1086,8 +1126,8 @@ For commercial licensing, please contact support@quantumnous.com
   gap: 5px;
   border-radius: 0;
   padding: 14px;
-  border-bottom: 1px solid #ffffff0d;
-  background: #ffffff02;
+  border-bottom: 1px solid light-dark(#53466c24, #ffffff0d);
+  background: light-dark(#eeebf8, #ffffff02);
 }
 .astral-model-tabs [role='tab'] {
   height: auto;
@@ -1097,10 +1137,10 @@ For commercial licensing, please contact support@quantumnous.com
   font-size: 12px;
   white-space: normal;
   line-height: 1.5;
-  color: #a59aad;
+  color: light-dark(#55566d, #a59aad);
 }
 .astral-model-tabs [role='tab'][data-active] {
-  color: #ddc2f5;
+  color: light-dark(#60458e, #ddc2f5);
   background: #b378e61c;
   box-shadow: inset 0 0 0 1px #b378e625;
   border-color: transparent;
@@ -1114,7 +1154,7 @@ For commercial licensing, please contact support@quantumnous.com
 }
 .astral-model-card {
   padding: 30px 28px 25px;
-  border-right: 1px solid #ffffff0b;
+  border-right: 1px solid light-dark(#53466c24, #ffffff0b);
   transition: background 0.25s;
 }
 .astral-model-card:last-child {
@@ -1128,29 +1168,29 @@ For commercial licensing, please contact support@quantumnous.com
   align-items: flex-start;
   justify-content: space-between;
   margin-bottom: 30px;
-  color: #756682;
+  color: light-dark(#55566d, #756682);
 }
 .astral-provider-icon {
-  color: #ded1eb;
+  color: light-dark(#29223e, #ded1eb);
   height: 36px;
   display: grid;
   align-items: center;
 }
 .astral-model-provider {
-  color: #9f8fab;
+  color: light-dark(#55566d, #9f8fab);
   font:
     10px Consolas,
     monospace;
 }
 .astral-model-card h3 {
-  color: #ece5f2;
+  color: light-dark(#29223e, #ece5f2);
   font-weight: 500;
   font-size: 23px;
   margin: 5px 0 8px;
   letter-spacing: -0.04em;
 }
 .astral-model-card p {
-  color: #a69aac;
+  color: light-dark(#55566d, #a69aac);
   font-size: 12px;
 }
 .astral-model-link {
@@ -1159,7 +1199,7 @@ For commercial licensing, please contact support@quantumnous.com
   gap: 9px;
   margin-top: 32px;
   font-size: 10px;
-  color: #c5a6dc;
+  color: light-dark(#60458e, #c5a6dc);
 }
 .astral-model-browser-footer {
   display: flex;
@@ -1167,15 +1207,15 @@ For commercial licensing, please contact support@quantumnous.com
   align-items: center;
   gap: 20px;
   padding: 14px 22px;
-  border-top: 1px solid #ffffff0c;
+  border-top: 1px solid light-dark(#5140781b, #ffffff0c);
 }
 .astral-model-browser-footer p {
-  color: #95899e;
+  color: light-dark(#55566d, #95899e);
   font-size: 10px;
   line-height: 1.6;
 }
 .astral-model-browser-footer a {
-  color: #c1afd2;
+  color: light-dark(#60458e, #c1afd2);
   font-size: 11px;
 }
 .astral-capabilities {
@@ -1186,11 +1226,11 @@ For commercial licensing, please contact support@quantumnous.com
   padding-bottom: 90px;
 }
 .astral-capabilities > div {
-  border-top: 1px solid #ffffff14;
+  border-top: 1px solid light-dark(#53466c2b, #ffffff14);
   padding-top: 28px;
 }
 .astral-capabilities svg {
-  color: #c2a1dd;
+  color: light-dark(#60458e, #c2a1dd);
   margin-bottom: 23px;
   stroke-width: 1.3;
 }
@@ -1202,7 +1242,7 @@ For commercial licensing, please contact support@quantumnous.com
 .astral-capabilities p {
   font-size: 12px;
   line-height: 1.9;
-  color: #9d93a7;
+  color: light-dark(#55566d, #9d93a7);
   max-width: 310px;
 }
 .astral-final-cta {
@@ -1210,7 +1250,7 @@ For commercial licensing, please contact support@quantumnous.com
   isolation: isolate;
   text-align: center;
   padding: 90px 25px 95px;
-  border-top: 1px solid #ffffff08;
+  border-top: 1px solid light-dark(#53466c20, #ffffff08);
 }
 .astral-cta-halo {
   position: absolute;
@@ -1234,16 +1274,16 @@ For commercial licensing, please contact support@quantumnous.com
     0 -1px #df9c8620;
 }
 .astral-final-cta > p:not(.astral-eyebrow) {
-  color: #a69aac;
+  color: light-dark(#55566d, #a69aac);
   font-size: 14px;
   margin: 18px 0 28px;
 }
 .astral-home .astral-footer {
-  background: #06020c;
-  border-color: #ffffff0d;
+  background: light-dark(#eceaf6, #06020c);
+  border-color: light-dark(#53466c24, #ffffff0d);
 }
 .astral-footer [class*='text-muted-foreground'] {
-  color: #968c9f;
+  color: light-dark(#55566d, #968c9f);
 }
 
 @keyframes astral-arrive {
@@ -1478,7 +1518,7 @@ For commercial licensing, please contact support@quantumnous.com
   }
   .astral-model-card {
     padding: 24px;
-    border-bottom: 1px solid #ffffff0b;
+    border-bottom: 1px solid light-dark(#53466c24, #ffffff0b);
   }
   .astral-model-card:nth-child(2n) {
     border-right: 0;

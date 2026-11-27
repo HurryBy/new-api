@@ -34,11 +34,14 @@ import {
 } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import i18next from 'i18next'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, assert, describe, expect, it, vi } from 'vitest'
 
+import { ThemeProvider } from '@/context/theme-provider'
+import { api } from '@/lib/api'
 import { STATUS_QUERY_KEY } from '@/lib/status-query'
 import { useSystemConfigStore } from '@/stores/system-config-store'
 
+import { Home } from '..'
 import { AstralLanding } from '../components/astral-landing'
 import { GatewayPreview } from '../components/gateway-preview'
 
@@ -52,7 +55,7 @@ afterEach(async () => {
   await i18next.changeLanguage('en')
 })
 
-async function renderLanding(isAuthenticated = false) {
+async function renderLanding(isAuthenticated = false, withHomeShell = false) {
   const client = new QueryClient({
     defaultOptions: { queries: { retry: false, staleTime: Infinity } },
   })
@@ -62,7 +65,14 @@ async function renderLanding(isAuthenticated = false) {
   })
   const router = createRouter({
     routeTree: createRootRoute({
-      component: () => <AstralLanding isAuthenticated={isAuthenticated} />,
+      component: () =>
+        withHomeShell ? (
+          <ThemeProvider defaultTheme='light'>
+            <Home />
+          </ThemeProvider>
+        ) : (
+          <AstralLanding isAuthenticated={isAuthenticated} />
+        ),
     }),
     history: createMemoryHistory({ initialEntries: ['/'] }),
   })
@@ -87,6 +97,37 @@ function renderPreview() {
 }
 
 describe('landing page interactions', () => {
+  it('switches the default home between the same light and dark modes as its header', async () => {
+    const user = userEvent.setup()
+    const originalClasses = document.documentElement.className
+    const get = vi
+      .spyOn(api, 'get')
+      .mockResolvedValue({ data: { success: true, data: '' } })
+    try {
+      localStorage.removeItem('newapi:theme:v1:mode')
+      await renderLanding(false, true)
+      const home = screen
+        .getByRole('heading', { level: 1 })
+        .closest('.astral-home')
+      assert.isNotNull(home)
+      expect(home.closest('.dark')).toBeNull()
+      await user.click(
+        screen.getAllByRole('button', { name: 'Toggle theme' })[0]
+      )
+      await user.click(await screen.findByRole('menuitem', { name: 'Dark' }))
+      expect(home.closest('.dark')).toBe(document.documentElement)
+      await user.click(
+        screen.getAllByRole('button', { name: 'Toggle theme' })[0]
+      )
+      await user.click(await screen.findByRole('menuitem', { name: 'Light' }))
+      expect(home.closest('.dark')).toBeNull()
+    } finally {
+      get.mockRestore()
+      localStorage.removeItem('newapi:theme:v1:mode')
+      document.documentElement.className = originalClasses
+    }
+  })
+
   it('switches model categories with both pointer and keyboard and keeps the selected panel accessible', async () => {
     const user = userEvent.setup()
     await renderLanding()

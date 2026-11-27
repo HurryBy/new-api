@@ -11,8 +11,10 @@ import (
 	"net/textproto"
 	"net/url"
 	"path/filepath"
+	"strconv"
 	"strings"
 
+	"github.com/MoeForge/moego/ojson"
 	"github.com/QuantumNous/new-api/common"
 	"github.com/QuantumNous/new-api/constant"
 	"github.com/QuantumNous/new-api/logger"
@@ -472,7 +474,9 @@ func (a *Adaptor) ConvertOpenAIRequest(c *gin.Context, info *relaycommon.RelayIn
 		request.LogProbs = nil
 		request.TopLogProbs = nil
 	}
-	if capabilities.UseDeveloperRole && len(request.Messages) > 0 && request.Messages[0].Role == "system" {
+	if !info.HasNativeOpenAIRoles() || !capabilities.UseDeveloperRole {
+		relaycommon.UseSystemInstructionRoles(request.Messages)
+	} else if len(request.Messages) > 0 && request.Messages[0].Role == "system" {
 		request.Messages[0].Role = "developer"
 	}
 
@@ -715,6 +719,32 @@ func detectImageMimeType(filename string) string {
 }
 
 func (a *Adaptor) ConvertOpenAIResponsesRequest(c *gin.Context, info *relaycommon.RelayInfo, request dto.OpenAIResponsesRequest) (any, error) {
+	if !info.HasNativeOpenAIRoles() {
+		// Responses input can also be plain text or contain tool/reasoning items.
+		// Edit only message roles; preserve arbitrary item fields and number precision.
+		items := ojson.ParseBytes(request.Input)
+		if items.IsArray() {
+			var doc *ojson.Doc
+			var editErr error
+			items.ForEach(func(index, item ojson.Result) bool {
+				kind := item.Get("type").String()
+				if (kind == "" || kind == "message") && item.Get("role").String() == "developer" {
+					if doc == nil {
+						doc = ojson.NewDoc(request.Input)
+					}
+					editErr = doc.Set(strconv.FormatInt(index.Int(), 10)+".role", "system")
+				}
+				return editErr == nil
+			})
+			if editErr != nil {
+				return nil, editErr
+			}
+			if doc != nil {
+				request.Input = doc.Bytes()
+			}
+		}
+	}
+
 	//  转换模型推理力度后缀
 	effort, originModel := reasoning.ParseOpenAIReasoningEffortFromModelSuffix(request.Model)
 	preserveSuffix := model_setting.ShouldPreserveThinkingSuffix(request.Model) || (info != nil && model_setting.ShouldPreserveThinkingSuffix(info.OriginModelName))
