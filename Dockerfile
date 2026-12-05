@@ -37,6 +37,7 @@ RUN apt-get update \
 
 COPY --from=builder2 /build/new-api /
 COPY LICENSE NOTICE THIRD-PARTY-LICENSES.md /licenses/
+COPY pkg/modelfingerprint/data/LICENSE /licenses/dubias-LICENSE
 EXPOSE 3000
 WORKDIR /data
 ENTRYPOINT ["/new-api"]

@@ -83,6 +83,11 @@ export function SidebarModulesCard() {
       description: t('Data management and log viewing'),
       modules: [
         {
+          key: 'channel_status',
+          title: t('Channel status'),
+          description: t('Pelican tests and model fingerprint results'),
+        },
+        {
           key: 'detail',
           title: t('Dashboard'),
           description: t('System data statistics'),

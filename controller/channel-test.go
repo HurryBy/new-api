@@ -70,7 +70,7 @@ func resolveChannelTestUserID(c *gin.Context) (int, error) {
 	return rootUser.Id, nil
 }
 
-func testChannel(ctx context.Context, channel *model.Channel, testUserID int, testModel string, endpointType string, isStream bool) testResult {
+func testChannel(ctx context.Context, channel *model.Channel, testUserID int, testModel string, endpointType string, isStream bool, probes ...*channelStatusProbe) testResult {
 	if ctx == nil {
 		ctx = context.Background()
 	}
@@ -92,7 +92,14 @@ func testChannel(ctx context.Context, channel *model.Channel, testUserID int, te
 		}
 	}
 	w := httptest.NewRecorder()
-	c, _ := gin.CreateTestContext(w)
+	var writer http.ResponseWriter = w
+	if len(probes) > 0 {
+		var cancel context.CancelFunc
+		ctx, cancel = context.WithCancel(ctx)
+		defer cancel()
+		writer = &channelProbeRecorder{ResponseRecorder: w, cancel: cancel}
+	}
+	c, _ := gin.CreateTestContext(writer)
 
 	testModel = strings.TrimSpace(testModel)
 	if testModel == "" {
@@ -161,6 +168,11 @@ func testChannel(ctx context.Context, channel *model.Channel, testUserID int, te
 	}
 	cache.WriteContext(c)
 	c.Set("id", testUserID)
+	if len(probes) > 0 {
+		c.Set("username", cache.Username)
+		c.Set(common.RequestIdKey, common.NewRequestId())
+		common.SetContextKey(c, constant.ContextKeyRequestStartTime, tik)
+	}
 
 	//c.Request.Header.Set("Authorization", "Bearer "+channel.Key)
 	c.Request.Header.Set("Content-Type", "application/json")
@@ -229,6 +241,11 @@ func testChannel(ctx context.Context, channel *model.Channel, testUserID int, te
 	}
 
 	request := buildTestRequest(testModel, endpointType, channel, isStream)
+	if len(probes) > 0 {
+		if err := probes[0].prepare(request); err != nil {
+			return testResult{localErr: err}
+		}
+	}
 
 	info, err := relaycommon.GenRelayInfo(c, relayFormat, request, nil)
 
@@ -445,6 +462,9 @@ func testChannel(ctx context.Context, channel *model.Channel, testUserID int, te
 	var httpResp *http.Response
 	if resp != nil {
 		httpResp = resp.(*http.Response)
+		if len(probes) > 0 {
+			probes[0].ResponseStatus = httpResp.StatusCode
+		}
 		if httpResp.StatusCode != http.StatusOK {
 			err := service.RelayErrorHandler(c.Request.Context(), httpResp, true)
 			common.SysError(common.LogText(
@@ -463,6 +483,9 @@ func testChannel(ctx context.Context, channel *model.Channel, testUserID int, te
 				newAPIError: types.NewOpenAIError(err, types.ErrorCodeBadResponse, http.StatusInternalServerError),
 			}
 		}
+	}
+	if len(probes) > 0 && httpResp != nil {
+		httpResp.Body = http.MaxBytesReader(nil, httpResp.Body, channelMonitorMaxResponseBytes)
 	}
 	usageA, respErr := adaptor.DoResponse(c, httpResp, info)
 	if respErr != nil {
@@ -496,6 +519,23 @@ func testChannel(ctx context.Context, channel *model.Channel, testUserID int, te
 			newAPIError: types.NewOpenAIError(bodyErr, types.ErrorCodeBadResponseBody, http.StatusInternalServerError),
 		}
 	}
+	if len(probes) > 0 {
+		// Read the complete captured reply, not the 8 KiB stream log excerpt.
+		probes[0].Body = append([]byte(nil), w.Body.Bytes()...)
+		probes[0].Reply, probes[0].ReplyError = channelMonitorReply(probes[0].Body)
+		if ctx.Err() != nil {
+			probes[0].ReplyError = errors.New("The probe timed out before the reply completed")
+		}
+		if info.StreamStatus != nil {
+			outcome := info.StreamStatus.OutcomeSnapshot()
+			if outcome.Response == relaycommon.ResponseOutcomeFailed || outcome.HasErrors {
+				probes[0].ReplyError = errors.New("The probe stream ended before completion")
+			}
+		}
+		if probes[0].ReplyError == nil && probes[0].LogName == "Pelican test" && !strings.Contains(strings.ToLower(probes[0].Reply), "<svg") {
+			probes[0].ReplyError = errors.New("The reply did not contain an SVG")
+		}
+	}
 	info.SetEstimatePromptTokens(usage.PromptTokens)
 
 	quota, tieredResult := settleTestQuota(info, priceData, usage)
@@ -503,20 +543,32 @@ func testChannel(ctx context.Context, channel *model.Channel, testUserID int, te
 	milliseconds := tok.Sub(tik).Milliseconds()
 	consumedTime := float64(milliseconds) / 1000.0
 	other := buildTestLogOther(c, info, priceData, usage, tieredResult)
+	logName := "Model test"
+	content := []*common.Message{common.NewMessage(logName)}
+	if len(probes) > 0 && probes[0].LogName != "" {
+		logName = probes[0].LogName
+		content = []*common.Message{common.NewMessage(logName)}
+		if probes[0].ReplyError != nil {
+			content = append(content, common.NewMessage(probes[0].ReplyError.Error()))
+		}
+		probes[0].LogRecorded = common.LogConsumeEnabled
+	}
 	model.RecordConsumeLog(c, testUserID, model.RecordConsumeLogParams{
 		ChannelId:        channel.Id,
 		PromptTokens:     usage.PromptTokens,
 		CompletionTokens: usage.CompletionTokens,
 		ModelName:        info.OriginModelName,
-		TokenName:        "Model test",
+		TokenName:        logName,
 		Quota:            quota,
-		Content:          []*common.Message{common.NewMessage("Model test")},
+		Content:          content,
 		UseTimeSeconds:   int(consumedTime),
 		IsStream:         info.IsStream,
 		Group:            info.UsingGroup,
 		Other:            other,
 	})
-	common.SysLog(common.LogText("testing channel #%d, response: \n%s", channel.Id, string(respBody)))
+	if len(probes) == 0 {
+		common.SysLog(common.LogText("testing channel #%d, response: \n%s", channel.Id, string(respBody)))
+	}
 	return testResult{
 		context:     c,
 		localErr:    nil,

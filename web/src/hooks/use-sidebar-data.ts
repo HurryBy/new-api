@@ -74,6 +74,11 @@ export function useSidebarData(badges: SidebarBadges = {}): SidebarData {
         title: t('General'),
         items: [
           {
+            title: t('Channel status'),
+            url: '/channel-status',
+            icon: Radio,
+          },
+          {
             title: t('Overview'),
             url: '/dashboard/overview',
             icon: Activity,

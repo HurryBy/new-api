@@ -28,6 +28,14 @@ Keep their upstream license texts with distributed frontend releases.
 | `typescript` (development) | `6.0.3` | Apache-2.0 |
 | `vue-tsc` (development) | `3.3.14` | MIT |
 
+## Channel Status Fingerprint Detection
+
+Channel status uses the MIT-licensed Dubias Go SDK and embeds its reference bank
+and detector from [Ikaleio/dubias](https://github.com/Ikaleio/dubias), revision
+`aa45af3b51486be84e43c47a9c1dda806a1caf36` (Copyright 2026 xqy2006).
+The upstream license is preserved in `pkg/modelfingerprint/data/LICENSE` and
+distributed as `licenses/dubias-LICENSE` with release packages.
+
 ## Dependency Inventory
 
 | Area     | Scope       | Ecosystem | Dependency                                              | Version                              | License                 |
@@ -36,6 +44,7 @@ Keep their upstream license texts with distributed frontend releases.
 | backend  | production  | Go        | `github.com/Calcium-Ion/go-epay`                        | `v0.0.5`                             | MIT                     |
 | backend  | production  | Go        | `github.com/Calcium-Ion/moejs`                          | `v0.1.0-alpha.7`                     | Apache-2.0              |
 | backend  | production  | Go        | `github.com/ClickHouse/clickhouse-go/v2`                | `v2.46.0`                            | Apache-2.0              |
+| backend  | production  | Go        | `github.com/Ikaleio/dubias/sdk/go`                      | `v0.2.3-0.20261205113422-aa45af3b5148` | MIT                     |
 | backend  | production  | Go        | `github.com/MoeForge/moego`                             | `v0.1.0-alpha.1`                     | MIT                     |
 | backend  | production  | Go        | `github.com/abema/go-mp4`                               | `v1.4.1`                             | MIT                     |
 | backend  | test        | Go        | `github.com/alicebob/miniredis/v2`                      | `v2.38.0`                            | MIT                     |

@@ -95,6 +95,28 @@ function sidebarFor(admin?: object, user?: object, canConfigure = true) {
 }
 
 describe('security sidebar visibility', () => {
+  it('shows Channel status in General for legacy users and respects its toggle', () => {
+    const first = sidebarFor({ console: { enabled: true, detail: true } })
+    expect(
+      first.result.current.find((group) => group.id === 'general')?.items
+    ).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          title: 'Channel status',
+          url: '/channel-status',
+        }),
+      ])
+    )
+    first.unmount()
+    const hidden = sidebarFor({
+      console: { enabled: true, channel_status: false },
+    })
+    expect(
+      hidden.result.current
+        .flatMap((group) => group.items)
+        .some((item) => item.title === 'Channel status')
+    ).toBe(false)
+  })
   it('old configurations show Security & Access immediately after Profile and keep API Keys', () => {
     const { result } = sidebarFor(
       { personal: { enabled: true, personal: true, topup: true } },

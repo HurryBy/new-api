@@ -25,6 +25,11 @@ func TestChannelDefaultBaseURLsRequireReadPermission(t *testing.T) {
 }
 
 func TestChannelStatusRoutesUseExpectedPermissions(t *testing.T) {
+	assertChannelRoutePermission(t, http.MethodGet, "/monitors", authz.ChannelRead, controller.GetChannelMonitorConfig)
+	assertChannelRoutePermission(t, http.MethodGet, "/monitors/options", authz.ChannelRead, controller.GetChannelMonitorOptions)
+	assertChannelRoutePermission(t, http.MethodPut, "/monitors", authz.ChannelOperate, controller.SaveChannelMonitor)
+	assertChannelRoutePermission(t, http.MethodDelete, "/monitors/:id", authz.ChannelOperate, controller.DeleteChannelMonitor)
+	assertChannelRoutePermission(t, http.MethodPost, "/monitors/:id/run", authz.ChannelOperate, controller.RunChannelMonitor)
 	assertChannelRoutePermission(t, http.MethodGet, "/priority/order", authz.ChannelRead, controller.GetChannelPriorityOrder)
 	assertChannelRoutePermission(t, http.MethodPost, "/priority/reorder", authz.ChannelWrite, controller.ReorderChannelPriority)
 	assertChannelRoutePermission(t, http.MethodGet, "/:id/vllm/status", authz.ChannelRead, controller.GetVLLMChannelStatus)
@@ -51,6 +56,26 @@ func TestChannelStatusRoutesRegisterWithoutConflict(t *testing.T) {
 	require.NotPanics(t, func() {
 		registerChannelRoutes(api)
 	})
+}
+
+func TestChannelMonitorRoutesRejectAnonymousRequests(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	engine := gin.New()
+	SetApiRouter(engine)
+	for _, route := range []struct{ method, path string }{
+		{http.MethodGet, "/api/channel-status"},
+		{http.MethodGet, "/api/channel/monitors"},
+		{http.MethodGet, "/api/channel/monitors/options"},
+		{http.MethodPut, "/api/channel/monitors"},
+		{http.MethodDelete, "/api/channel/monitors/1"},
+		{http.MethodPost, "/api/channel/monitors/1/run"},
+	} {
+		t.Run(route.method+route.path, func(t *testing.T) {
+			w := httptest.NewRecorder()
+			engine.ServeHTTP(w, httptest.NewRequest(route.method, route.path, nil))
+			assert.Equal(t, http.StatusUnauthorized, w.Code)
+		})
+	}
 }
 
 func assertChannelRoutePermission(t *testing.T, method string, path string, permission authz.Permission, handler any) {

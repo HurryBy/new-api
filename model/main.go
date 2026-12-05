@@ -373,6 +373,7 @@ func migrateDB() error {
 		&SystemInstance{},
 		&SystemTask{},
 		&SystemTaskLock{},
+		&ChannelMonitor{},
 		&CasbinRule{},
 		&AuthzRole{},
 		&UserAccessToken{},
