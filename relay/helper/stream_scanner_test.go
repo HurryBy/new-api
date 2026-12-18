@@ -790,3 +790,83 @@ func TestSetEventStreamHeadersBoundsStreamWritesByBudget(t *testing.T) {
 	assert.False(t, recorder.deadlines[0].Before(before.Add(streamWriteTimeout+450*time.Second)))
 	assert.Contains(t, recorder.Body.String(), "data: AAAA")
 }
+
+// TestStreamScannerHandler_FinishedStreamDoesNotWaitForConnectionReuse covers a
+// real net/http deadlock: an upstream that ends its SSE body but keeps the
+// connection open leaves the transport's read loop waiting to put the connection
+// back into the idle pool. The handler's final Read parks on that handshake, so a
+// cleanup that joins the workers before releasing the request waits for the whole
+// idle-connection timeout. It must return as soon as the last event is delivered.
+func TestStreamScannerHandler_FinishedStreamDoesNotWaitForConnectionReuse(t *testing.T) {
+	// Handlers hold the connection open after the body ends, which is what a
+	// keep-alive upstream does between requests.
+	handlerRelease := make(chan struct{})
+	bodySent := make(chan struct{})
+
+	upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/event-stream")
+		w.WriteHeader(http.StatusOK)
+		flusher, ok := w.(http.Flusher)
+		require.True(t, ok)
+		for _, event := range []string{"data: first\n", "data: [DONE]\n"} {
+			if _, err := io.WriteString(w, event); err != nil {
+				return
+			}
+			flusher.Flush()
+		}
+		close(bodySent)
+		// Hold the request open: the handler returns only when the test is done.
+		<-handlerRelease
+	}))
+	// Release the handler before stopping the server, otherwise Close waits for
+	// the connection the handler is deliberately holding.
+	t.Cleanup(upstream.Close)
+	t.Cleanup(func() { close(handlerRelease) })
+
+	requestContext, cancelRequest := context.WithCancel(context.Background())
+	defer cancelRequest()
+
+	transport := &http.Transport{MaxIdleConnsPerHost: 1, IdleConnTimeout: time.Hour}
+	client := &http.Client{Transport: transport}
+	defer transport.CloseIdleConnections()
+
+	req, err := http.NewRequestWithContext(requestContext, http.MethodGet, upstream.URL, nil)
+	require.NoError(t, err)
+	resp, err := client.Do(req)
+	require.NoError(t, err)
+
+	recorder := httptest.NewRecorder()
+	c, _ := gin.CreateTestContext(recorder)
+	c.Request = httptest.NewRequest(http.MethodPost, "/v1/chat/completions", nil)
+
+	info := &relaycommon.RelayInfo{
+		DisablePing:    true,
+		ChannelMeta:    &relaycommon.ChannelMeta{},
+		UpstreamCancel: cancelRequest,
+	}
+
+	var received []string
+	done := make(chan struct{})
+	go func() {
+		StreamScannerHandler(c, resp, info, func(data string, _ *StreamResult) {
+			received = append(received, data)
+		})
+		close(done)
+	}()
+
+	select {
+	case <-bodySent:
+	case <-time.After(5 * time.Second):
+		t.Fatal("upstream did not deliver the stream body")
+	}
+	select {
+	case <-done:
+	case <-time.After(5 * time.Second):
+		t.Fatal("handler waited for the connection-reuse handshake after the stream ended")
+	}
+
+	assert.Equal(t, []string{"first"}, received)
+	require.NotNil(t, info.StreamStatus)
+	assert.Equal(t, relaycommon.StreamEndReasonDone, info.StreamStatus.EndReason)
+	assert.NoError(t, info.StreamStatus.EndError)
+}

@@ -34,6 +34,12 @@ const (
 	// time a client reading at streamMinClientRate needs for the data.
 	streamWriteTimeout  = 30 * time.Second
 	streamMinClientRate = 8 << 10 // bytes per second
+
+	// upstreamJoinGracePeriod bounds how long cleanup waits for the stream workers
+	// to join before it cancels the upstream request. The scanner exits as soon as
+	// it stops reading, so a healthy exchange joins almost immediately; only one
+	// parked in net/http's connection-reuse handshake needs the cancel.
+	upstreamJoinGracePeriod = 250 * time.Millisecond
 )
 
 func getScannerBufferSize() int {
@@ -213,16 +219,50 @@ func StreamScannerHandler(c *gin.Context, resp *http.Response, info *relaycommon
 		cleanupOnce.Do(func() {
 			cancel()
 			stop()
-			if resp.Body != nil {
-				_ = resp.Body.Close()
-			}
-
 			ticker.Stop()
 			if pingTicker != nil {
 				pingTicker.Stop()
 			}
 
-			wg.Wait()
+			// Stop the upstream exchange before touching its body. Cancelling the
+			// request context interrupts a scanner parked in Read (a client that
+			// went away, or an upstream that stopped sending), so the worker
+			// leaves without this goroutine calling Close concurrently.
+			//
+			// Concurrent Close and Read on a net/http response body can deadlock:
+			// bodyEOFSignal's read path and earlyClose path each wait on the one
+			// eofc handshake the read loop signals once; when Close wins while the
+			// reader is finishing at EOF, the reader is left parked until the
+			// connection is torn down at RELAY_IDLE_CONN_TIMEOUT (90s). Letting
+			// the reader observe the cancel first avoids that race entirely.
+			if info.UpstreamCancel != nil {
+				info.UpstreamCancel()
+				info.UpstreamCancel = nil
+			}
+
+			// Wait for the workers to join, but bounded. Bodies that do not react
+			// to the cancelled context (plain io.Pipe readers in tests) are only
+			// unblocked by Close, so Close is the fallback after the grace period.
+			joined := make(chan struct{})
+			go func() {
+				wg.Wait()
+				close(joined)
+			}()
+			timer := time.NewTimer(upstreamJoinGracePeriod)
+			defer timer.Stop()
+			select {
+			case <-joined:
+			case <-timer.C:
+				if resp.Body != nil {
+					_ = resp.Body.Close()
+				}
+				<-joined
+			}
+			// Release the connection for reuse. The reader has finished, so this
+			// Close cannot race with an in-flight Read.
+			if resp.Body != nil {
+				_ = resp.Body.Close()
+			}
 		})
 	}
 	// Ensure gin.Context is not returned to Gin's pool while any stream goroutine can still use it.

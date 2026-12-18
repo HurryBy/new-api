@@ -1,6 +1,7 @@
 package common
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -144,6 +145,12 @@ type RelayInfo struct {
 	IsFirstRequest     bool
 	AudioUsage         bool
 	ReasoningEffort    string
+	// UpstreamCancel cancels the context of the streaming upstream request. The
+	// scanner calls it once the response body no longer matters, so the HTTP
+	// transport stops holding the handler in its connection-reuse handshake.
+	// Without it a finished SSE stream can block cleanup until the transport's
+	// idle-connection timeout expires (RELAY_IDLE_CONN_TIMEOUT, 90s).
+	UpstreamCancel context.CancelFunc
 	// ReasoningConversion is the suffix-derived reasoning intent attached
 	// after model mapping. Converters read it via ReasoningState().
 	ReasoningConversion *dto.ReasoningConversionState

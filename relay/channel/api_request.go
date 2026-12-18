@@ -1,6 +1,7 @@
 package channel
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"io"
@@ -326,23 +327,52 @@ func DoApiRequest(a Adaptor, c *gin.Context, info *common.RelayInfo, requestBody
 		return nil, fmt.Errorf("get request url failed: %w", err)
 	}
 	logger.LogDebug(c, "fullRequestURL: %s", common.SanitizeURLForLog(fullRequestURL))
-	req, err := http.NewRequestWithContext(c.Request.Context(), c.Request.Method, fullRequestURL, requestBody)
+	requestContext := c.Request.Context()
+	// A streaming upstream exchange outlives the point where its body has been
+	// read: net/http keeps the read loop in a connection-reuse handshake and only
+	// releases the response body's final Read once that handshake finishes. Handing
+	// the scanner a cancel func lets it end that exchange immediately instead of
+	// waiting for the idle-connection timeout, which otherwise delays every stream
+	// handler for up to RELAY_IDLE_CONN_TIMEOUT seconds after the last event.
+	//
+	// The scanner owns the cancel once the response is handed back; every error
+	// path below releases it here so a failed attempt cannot leave the derived
+	// context alive for the rest of the client request.
+	releaseUpstream := func() {
+		if info.UpstreamCancel != nil {
+			info.UpstreamCancel()
+			info.UpstreamCancel = nil
+		}
+	}
+	if info.IsStream {
+		// A retried attempt replaces the previous streaming exchange, whose
+		// cancel must be released or its context outlives the response.
+		releaseUpstream()
+		var cancel context.CancelFunc
+		requestContext, cancel = context.WithCancel(requestContext)
+		info.UpstreamCancel = cancel
+	}
+	req, err := http.NewRequestWithContext(requestContext, c.Request.Method, fullRequestURL, requestBody)
 	if err != nil {
+		releaseUpstream()
 		return nil, fmt.Errorf("new request failed: %w", err)
 	}
 	ApplyUpstreamBodyMetadata(req, requestBody)
 	headers := req.Header
 	err = a.SetupRequestHeader(c, &headers, info)
 	if err != nil {
+		releaseUpstream()
 		return nil, fmt.Errorf("setup request header failed: %w", err)
 	}
 	// 在 SetupRequestHeader 之后应用 Header Override，确保用户设置优先级最高
 	// 这样可以覆盖默认的 Authorization header 设置
 	if err = ApplyHeaderOverride(info, c, req); err != nil {
+		releaseUpstream()
 		return nil, err
 	}
 	resp, err := doRequest(c, req, info)
 	if err != nil {
+		releaseUpstream()
 		return nil, fmt.Errorf("do request failed: %w", err)
 	}
 	return resp, nil
@@ -354,8 +384,22 @@ func DoFormRequest(a Adaptor, c *gin.Context, info *common.RelayInfo, requestBod
 		return nil, fmt.Errorf("get request url failed: %w", err)
 	}
 	logger.LogDebug(c, "fullRequestURL: %s", common.SanitizeURLForLog(fullRequestURL))
-	req, err := http.NewRequestWithContext(c.Request.Context(), c.Request.Method, fullRequestURL, requestBody)
+	requestContext := c.Request.Context()
+	releaseUpstream := func() {
+		if info.UpstreamCancel != nil {
+			info.UpstreamCancel()
+			info.UpstreamCancel = nil
+		}
+	}
+	if info.IsStream {
+		releaseUpstream()
+		var cancel context.CancelFunc
+		requestContext, cancel = context.WithCancel(requestContext)
+		info.UpstreamCancel = cancel
+	}
+	req, err := http.NewRequestWithContext(requestContext, c.Request.Method, fullRequestURL, requestBody)
 	if err != nil {
+		releaseUpstream()
 		return nil, fmt.Errorf("new request failed: %w", err)
 	}
 	ApplyUpstreamBodyMetadata(req, requestBody)
@@ -364,15 +408,18 @@ func DoFormRequest(a Adaptor, c *gin.Context, info *common.RelayInfo, requestBod
 	headers := req.Header
 	err = a.SetupRequestHeader(c, &headers, info)
 	if err != nil {
+		releaseUpstream()
 		return nil, fmt.Errorf("setup request header failed: %w", err)
 	}
 	// 在 SetupRequestHeader 之后应用 Header Override，确保用户设置优先级最高
 	// 这样可以覆盖默认的 Authorization header 设置
 	if err = ApplyHeaderOverride(info, c, req); err != nil {
+		releaseUpstream()
 		return nil, err
 	}
 	resp, err := doRequest(c, req, info)
 	if err != nil {
+		releaseUpstream()
 		return nil, fmt.Errorf("do request failed: %w", err)
 	}
 	return resp, nil
